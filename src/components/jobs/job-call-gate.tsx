@@ -47,11 +47,11 @@ export function JobCallGate({
   }
 
   const btnPrimary = compact
-    ? "mcc-jobs-hub__job-btn mcc-jobs-hub__job-btn--primary mcc-jobs-detail__cta w-full"
+    ? "mcc-jobs-hub__job-btn mcc-jobs-detail__cta mcc-jobs-detail__cta--call w-full"
     : "inline-flex w-full items-center justify-center rounded-xl bg-[var(--accent)] px-5 py-3.5 text-sm font-semibold text-[var(--accent-fg)]";
 
   const btnGhost = compact
-    ? "mcc-jobs-hub__job-btn mcc-jobs-hub__job-btn--ghost mcc-jobs-detail__cta w-full"
+    ? "mcc-jobs-hub__job-btn mcc-jobs-detail__cta mcc-jobs-detail__cta--call w-full"
     : "inline-flex w-full items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--surface)] px-5 py-3.5 text-sm font-semibold text-[var(--foreground)]";
 
   if (employerPhone) {
@@ -103,8 +103,8 @@ export function JobCallGate({
             ? "சேமிக்கிறது…"
             : "Saving…"
           : tamil
-            ? "அழைப்பைத் திற"
-            : "Show call button"}
+            ? "அழை"
+            : "Call"}
       </button>
     </form>
   );

@@ -18,8 +18,20 @@ export type FeaturedJobCampaign = {
   contextTa: string;
 };
 
-/** Assetowns Padur OMR six-pack through 17 Jan 2027. Casting studio through 13 Dec 2026. Guindy office assistant through 1 Dec 2026. Lenskart walk-in through 27 Nov 2026. Wedding Assist Guindy telesales through 23 Feb 2027. */
+/** SOURCECORP Anna Nagar BDE and Team Leader through 29 Dec 2026. Assetowns Padur OMR six-pack through 17 Jan 2027. Casting studio through 13 Dec 2026. Guindy office assistant through 1 Dec 2026. Lenskart walk-in through 27 Nov 2026. Wedding Assist Guindy telesales through 23 Feb 2027. */
 export const FEATURED_JOB_CAMPAIGNS: readonly FeaturedJobCampaign[] = [
+  {
+    id: "sourcecorp-bde-team-leader-anna-nagar-2026-11",
+    englishSlug:
+      "business-development-executive-team-leader-sourcecorp-anna-nagar-november-2026",
+    from: "2026-11-29",
+    until: "2026-12-29",
+    areaHubSlugs: ["ambattur-annanagar"],
+    contextEn:
+      "Business Development Executive and Team Leader — SOURCECORP, Anna Nagar West Extension. Resume to hr@sourcecorp.in. Pay on the job description is ₹15,000–₹50,000 a month.",
+    contextTa:
+      "பிசினஸ் டெவலப்மென்ட் எக்ஸிக்யூட்டிவ் மற்றும் டீம் லீடர் — SOURCECORP, அண்ணா நகர் வெஸ்ட் எக்ஸ்டென்ஷன். ரெஸ்யூமே hr@sourcecorp.in. வேலை விவரத்தில் மாதம் ₹15,000–₹50,000.",
+  },
   {
     id: "wedding-assist-tele-sales-guindy-2026-11",
     englishSlug:
