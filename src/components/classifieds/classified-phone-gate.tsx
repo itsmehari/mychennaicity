@@ -6,10 +6,13 @@ import { formatIndianMobile } from "@/lib/classifieds/phone-gate";
 export function ClassifiedPhoneGate({
   slug,
   mode,
+  enquiryText,
 }: {
   slug: string;
   /** reveal: a poster number is stored and returned after the request is saved. */
   mode: "reveal" | "request";
+  /** Ready WhatsApp message: site, ad, and what the reader wants. */
+  enquiryText?: string;
 }) {
   const baseId = useId();
   const [name, setName] = useState("");
@@ -69,11 +72,13 @@ export function ClassifiedPhoneGate({
           Call {pretty}
         </a>
         <a
-          href={`https://wa.me/91${revealed}`}
+          href={`https://wa.me/91${revealed}${
+            enquiryText ? `?text=${encodeURIComponent(enquiryText)}` : ""
+          }`}
           data-engagement="whatsapp"
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex w-full items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--surface)] px-5 py-3.5 text-sm font-semibold text-[var(--foreground)]"
+          className="inline-flex w-full items-center justify-center rounded-xl bg-[#25D366] px-5 py-3.5 text-sm font-semibold text-white"
         >
           WhatsApp {pretty}
         </a>

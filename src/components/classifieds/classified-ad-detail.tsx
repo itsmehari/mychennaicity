@@ -4,6 +4,7 @@ import { JobPostingProse } from "@/components/jobs/job-posting-prose";
 import { formatClassifiedCategoryLabel } from "@/lib/classifieds/categories";
 import { ClassifiedListingMedia } from "@/components/classifieds/classified-listing-media";
 import { classifiedImageUrls, classifiedVideoSrc } from "@/lib/classifieds/images";
+import { classifiedEnquiryWhatsAppHref, classifiedEnquiryWhatsAppText } from "@/lib/classifieds/enquiry-whatsapp";
 import { normalizeIndianMobile } from "@/lib/classifieds/phone-gate";
 import { engagementAttrForHref } from "@/lib/analytics/engagement-events";
 import { LayoutImageBanner } from "@/components/ads/layout-image-banner";
@@ -45,14 +46,20 @@ function enquiryCopy(category: string | null | undefined, posterName: string) {
 function ContactCta({
   href,
   label,
+  kind = "call",
   className = "",
 }: {
   href: string;
   label: string;
+  kind?: "call" | "whatsapp";
   className?: string;
 }) {
   const isExternal = href.startsWith("http");
   const engagement = engagementAttrForHref(href);
+  const tone =
+    kind === "whatsapp"
+      ? "bg-[#25D366] text-white hover:brightness-[0.97] focus-visible:outline-[#128C7E]"
+      : "bg-[var(--accent)] text-[var(--accent-fg)] hover:opacity-92 focus-visible:outline-[var(--accent)]";
   return (
     <a
       href={href}
@@ -60,7 +67,7 @@ function ContactCta({
       {...(isExternal
         ? { target: "_blank", rel: "noopener noreferrer" }
         : {})}
-      className={`inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[var(--accent)] px-5 py-3.5 text-sm font-semibold text-[var(--accent-fg)] shadow-sm transition hover:opacity-92 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] ${className}`.trim()}
+      className={`inline-flex w-full items-center justify-center gap-2 rounded-xl px-5 py-3.5 text-sm font-semibold shadow-sm transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 ${tone} ${className}`.trim()}
     >
       {label}
     </a>
@@ -118,7 +125,19 @@ export function ClassifiedAdDetail({ listing }: { listing: ClassifiedListingRow 
   const phone = phoneGated ? "" : listing.contactPhone?.trim();
   const localTen = phone ? normalizeIndianMobile(phone) : null;
   const phoneHref = localTen ? `tel:+91${localTen}` : null;
-  const waHref = localTen ? `https://wa.me/91${localTen}` : null;
+  const waHref = localTen
+    ? classifiedEnquiryWhatsAppHref({
+        phone: localTen,
+        title: listing.title,
+        slug: listing.slug,
+        category: listing.category,
+      })
+    : null;
+  const enquiryText = classifiedEnquiryWhatsAppText({
+    title: listing.title,
+    slug: listing.slug,
+    category: listing.category,
+  });
   const posterUrl = listing.posterUrl?.trim() || null;
   const posterName = listing.posterName?.trim() || "Reader";
   const photos = classifiedImageUrls(listing.imageUrls);
@@ -160,7 +179,7 @@ export function ClassifiedAdDetail({ listing }: { listing: ClassifiedListingRow 
         <div className="mt-5 flex flex-col gap-3 lg:hidden">
           <ContactCta href={phoneHref} label="Call to enquire" />
           {waHref ? (
-            <ContactCta href={waHref} label={enquiry.whatsappLabel} />
+            <ContactCta href={waHref} kind="whatsapp" label={enquiry.whatsappLabel} />
           ) : null}
         </div>
       ) : null}
@@ -197,14 +216,18 @@ export function ClassifiedAdDetail({ listing }: { listing: ClassifiedListingRow 
               <div className="mt-5 flex max-w-md flex-col gap-3">
                 {phoneGated ? (
                   <div className="lg:hidden">
-                    <ClassifiedPhoneGate slug={listing.slug} mode={gateMode} />
+                    <ClassifiedPhoneGate
+                      slug={listing.slug}
+                      mode={gateMode}
+                      enquiryText={enquiryText}
+                    />
                   </div>
                 ) : null}
                 {phoneHref ? (
                   <ContactCta href={phoneHref} label="Call to enquire" />
                 ) : null}
                 {waHref ? (
-                  <ContactCta href={waHref} label={enquiry.whatsappLabel} />
+                  <ContactCta href={waHref} kind="whatsapp" label={enquiry.whatsappLabel} />
                 ) : null}
                 {posterUrl ? (
                   <ContactCta
@@ -233,7 +256,11 @@ export function ClassifiedAdDetail({ listing }: { listing: ClassifiedListingRow 
             <AtAGlance listing={listing} />
             {phoneGated ? (
               <div className="hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 lg:block">
-                <ClassifiedPhoneGate slug={listing.slug} mode={gateMode} />
+                <ClassifiedPhoneGate
+                  slug={listing.slug}
+                  mode={gateMode}
+                  enquiryText={enquiryText}
+                />
               </div>
             ) : phoneHref ? (
               <div className="hidden lg:block">
@@ -242,7 +269,7 @@ export function ClassifiedAdDetail({ listing }: { listing: ClassifiedListingRow 
             ) : null}
             {waHref ? (
               <div className="hidden lg:block">
-                <ContactCta href={waHref} label={enquiry.whatsappLabel} />
+                <ContactCta href={waHref} kind="whatsapp" label={enquiry.whatsappLabel} />
               </div>
             ) : null}
             {posterUrl ? (
