@@ -18,11 +18,11 @@ const LANES: { id: Lane; label: string }[] = [
 ];
 
 const COMPARE = [
-  ["Where", "A named Chennai area on the listing", "Often only “Chennai”, or no place at all"],
-  ["Apply", "The employer’s own page, mail, or phone", "A personal number with no company named"],
-  ["Money", "Free to read. We do not charge to show a role", "Often asks for a registration or training fee"],
-  ["Check", "Published after a basic editorial check", "Anyone can forward it"],
-  ["Hiring", "The employer hires. We do not collect your CV", "The sender may be collecting CVs"],
+  ["Place", "The area is named, such as Anna Nagar or Keelkattalai", "Often just “Chennai”, or no place at all"],
+  ["Apply", "You contact the company on their page, email, or phone", "A personal number, and no company name"],
+  ["Fee", "Free to read. We never ask you to pay to see a job", "Often asks you to pay a registration or training fee"],
+  ["Posted by", "We read the notice before it goes up", "Anyone can forward it"],
+  ["Who hires", "The company hires you. We never take your CV", "The person who sent it may be collecting CVs"],
 ] as const;
 
 type Props = {
@@ -117,8 +117,8 @@ export function ChennaiJobsHubStage({
                 </p>
                 {picker.length === 0 ? (
                   <p className="px-2 py-6 text-sm text-[#5c5872]">
-                    No open listings yet. Employers can post a role and it will
-                    show here after a check.
+                    No jobs are open yet. A new one shows here after we look it
+                    over.
                   </p>
                 ) : (
                   <ul className="max-h-[340px] space-y-1 overflow-auto">
@@ -179,10 +179,20 @@ export function ChennaiJobsHubStage({
                       <p className="text-[11px] tracking-[0.12em] uppercase opacity-80">
                         {active.location || "Chennai"}
                       </p>
-                      <p className="mt-2 text-2xl font-semibold tracking-tight">
-                        {active.compensation ?? "Pay on the listing"}
+                      {active.compensation ? (
+                        <p className="mt-2 text-2xl font-semibold tracking-tight">
+                          {active.compensation}
+                        </p>
+                      ) : (
+                        <p className="mt-2 text-lg font-semibold tracking-tight">
+                          Salary not shared
+                        </p>
+                      )}
+                      <p className="mt-1 text-xs text-white/75">
+                        {active.compensation
+                          ? active.employerName
+                          : `${active.employerName} has not shared the salary.`}
                       </p>
-                      <p className="mt-1 text-xs text-white/75">{active.employerName}</p>
                     </div>
                     <h2 className="mt-4 text-lg leading-snug font-semibold text-[#16161d]">
                       {active.title}
@@ -199,7 +209,7 @@ export function ChennaiJobsHubStage({
                   </>
                 ) : (
                   <p className="mt-4 text-sm text-[#5c5872]">
-                    Listings appear here as soon as an opening is published.
+                    New jobs show up here once they are live.
                   </p>
                 )}
               </div>
@@ -224,11 +234,11 @@ export function ChennaiJobsHubStage({
 
       <div className="mt-10">
         <h2 className="text-2xl font-semibold tracking-tight text-[#16161d] sm:text-3xl">
-          Why read a job <span className="text-[#5b4dff] italic">here</span>
+          Why a job <span className="text-[#5b4dff] italic">here</span> is safer
         </h2>
         <p className="mt-2 max-w-2xl text-sm text-[#5c5872]">
-          Same facts as the listing page. This is how a notice on this board
-          differs from a job pasted into a chat.
+          You can see the company and the Chennai area. A job passed around on
+          WhatsApp often leaves both out.
         </p>
         <div className="mt-5 overflow-x-auto rounded-3xl border border-[#eceaf3] bg-white">
           <table className="w-full min-w-[640px] text-left text-sm">
@@ -236,12 +246,12 @@ export function ChennaiJobsHubStage({
               <tr className="border-b border-[#eceaf3] text-xs tracking-wide text-[#6d6886] uppercase">
                 <th className="px-4 py-3 font-semibold sm:px-6"> </th>
                 <th className="bg-[#f6f4ff] px-4 py-3 font-semibold text-[#3d348f] sm:px-6">
-                  This board
+                  On this page
                   <span className="ml-2 rounded-full bg-[#5b4dff] px-2 py-0.5 text-[10px] font-semibold tracking-normal text-white normal-case">
-                    Recommended
+                    Safer
                   </span>
                 </th>
-                <th className="px-4 py-3 font-semibold sm:px-6">A forwarded post</th>
+                <th className="px-4 py-3 font-semibold sm:px-6">A WhatsApp forward</th>
               </tr>
             </thead>
             <tbody>
@@ -260,7 +270,7 @@ export function ChennaiJobsHubStage({
       <div className="mt-10">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <h2 className="text-2xl font-semibold tracking-tight text-[#16161d]">
-            Browse by the kind of work
+            Find a job by type
           </h2>
           <WhatsAppCommunityJoinLink
             utmContent="jobs-hub-stage"
@@ -299,7 +309,7 @@ export function ChennaiJobsHubStage({
             <p className="rounded-2xl border border-dashed border-[#e4e1ee] px-4 py-8 text-sm text-[#5c5872]">
               {lane === "all"
                 ? "No open listings yet."
-                : "Nothing in this lane right now. Try All openings."}
+                : "Nothing in this group right now. Try All openings."}
             </p>
           ) : (
             laneCards.map((card) => (
