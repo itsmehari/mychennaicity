@@ -10,8 +10,8 @@
   --cream-soft: #f0e0d2;
   --sand: #f3e6d4;
   --max: 1120px;
-  --font-sans: var(--font-visu-sans), "Nirmala UI", "Latha", "Segoe UI", sans-serif;
-  --font-serif: var(--font-visu-serif), "Nirmala UI", "Latha", serif;
+  --font-sans: "Noto Sans Tamil", "Nirmala UI", "Latha", "Segoe UI", sans-serif;
+  --font-serif: "Noto Serif Tamil", "Nirmala UI", "Latha", serif;
 
   flex: 1;
   margin: 0;
