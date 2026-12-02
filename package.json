@@ -541,6 +541,8 @@
     "db:seed:chennai-metro-nilgiri-tbm-moolakadai-2026:live": "tsx scripts/seed-chennai-metro-nilgiri-tbm-moolakadai-2026.ts --live",
     "db:seed:chennai-metro-nilgiri-tbm-moolakadai-2026-tamil": "tsx scripts/seed-chennai-metro-nilgiri-tbm-moolakadai-2026-tamil.ts",
     "db:seed:chennai-metro-nilgiri-tbm-moolakadai-2026-tamil:live": "tsx scripts/seed-chennai-metro-nilgiri-tbm-moolakadai-2026-tamil.ts --live",
+    "db:seed:stay:vr-premium-mens-pg-ramapuram": "tsx scripts/seed-stay-vr-premium-mens-pg-ramapuram.ts",
+    "db:seed:stay:vr-premium-mens-pg-ramapuram:live": "tsx scripts/seed-stay-vr-premium-mens-pg-ramapuram.ts --live",
     "db:push:live": "node --env-file=.env.production.local ./node_modules/drizzle-kit/bin.cjs push",
     "db:push:production-env": "drizzle-kit push --force",
     "gsc:submit-sitemap": "tsx scripts/gsc-submit-sitemap.ts",
