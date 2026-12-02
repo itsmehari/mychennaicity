@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { CHENNAI_JOBS_CAREER_RESOURCES } from "@/lib/jobs/chennai-jobs-hub-helpers";
 import { DeskPostAnchor } from "@/components/free-posting/desk-post-context";
-import { CHENNAI_JOBS_HUB_PATH } from "@/lib/routes/chennai-jobs";
+import { CHENNAI_JOBS_OPENINGS_PATH } from "@/lib/routes/chennai-jobs";
 
 export function ChennaiSeekersHubSafety() {
   return (
@@ -50,7 +50,7 @@ export function ChennaiSeekersHubEmployerCta() {
         </DeskPostAnchor>
       </div>
       <p className="mcc-jobs-hub__employer-quiet">
-        <Link href={CHENNAI_JOBS_HUB_PATH}>Browse open jobs</Link>
+        <Link href={CHENNAI_JOBS_OPENINGS_PATH}>Browse open jobs</Link>
         <Link href="/contact">Contact page</Link>
       </p>
     </section>

@@ -9,7 +9,13 @@ export function markdownTwinPath(pathname: string): string | null {
   if (parts.at(-1) === "markdown") return null;
 
   if (parts[0] === "chennai-jobs" && parts.length === 2) {
-    if (parts[1] === "feed.xml" || parts[1] === "looking-for-work") return null;
+    if (
+      parts[1] === "feed.xml" ||
+      parts[1] === "looking-for-work" ||
+      parts[1] === "openings"
+    ) {
+      return null;
+    }
     return `/${parts[0]}/${parts[1]}/markdown`;
   }
   if (

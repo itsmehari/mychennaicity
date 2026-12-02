@@ -2,8 +2,8 @@
 
 import Link from "next/link";
 import {
-  CHENNAI_JOBS_HUB_PATH,
   CHENNAI_JOBS_LOOKING_PATH,
+  CHENNAI_JOBS_OPENINGS_PATH,
 } from "@/lib/routes/chennai-jobs";
 
 export type ChennaiJobsHubTab = "openings" | "seeking";
@@ -23,7 +23,7 @@ const TABS: {
 }[] = [
   {
     id: "openings",
-    href: CHENNAI_JOBS_HUB_PATH,
+    href: CHENNAI_JOBS_OPENINGS_PATH,
     label: "Open jobs",
     shortLabel: "Jobs",
     description: "Employers hiring now",

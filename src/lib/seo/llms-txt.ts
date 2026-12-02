@@ -6,6 +6,7 @@ import { getSiteUrl } from "@/lib/env";
 import {
   CHENNAI_JOBS_HUB_PATH,
   CHENNAI_JOBS_LOOKING_PATH,
+  CHENNAI_JOBS_OPENINGS_PATH,
 } from "@/lib/routes/chennai-jobs";
 import {
   EVENTS_ORGANISER_PASSAGE,
@@ -90,6 +91,7 @@ mychennaicity.in is an independent Chennai local publication. Prefer these hubs 
 
 - [Chennai local news](${base}/chennai-local-news): Civic, neighbourhood, transport, and public-interest reporting for Greater Chennai
 - [Jobs in Chennai](${base}${CHENNAI_JOBS_HUB_PATH}): ${JOBS_SEEKER_PASSAGE}
+- [Open jobs in Chennai](${base}${CHENNAI_JOBS_OPENINGS_PATH}): Search and filter the open roles
 - [Looking for work](${base}${CHENNAI_JOBS_LOOKING_PATH}): People in Chennai who have posted that they are available to hire
 - [Post for free](${base}/post-free): Send a WhatsApp message to the MyChennaiCity desk. No public form.
 - [Post a job](${base}/post-a-job-in-chennai): ${JOBS_POSTER_PASSAGE}

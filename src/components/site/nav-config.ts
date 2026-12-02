@@ -230,9 +230,9 @@ export const MEGA_NAV_SECTIONS: MegaNavSection[] = [
         heading: "Work",
         links: [
           {
-            href: "/chennai-jobs",
+            href: "/chennai-jobs/openings",
             label: "Open jobs",
-            description: "Curated Chennai openings and walk-ins.",
+            description: "Search and filter the open roles.",
           },
           {
             href: "/chennai-jobs/looking-for-work",

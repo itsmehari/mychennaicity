@@ -14,7 +14,7 @@ export function ChennaiJobsDiscoveryGrid({ cards }: { cards: ChennaiJobsHubCard[
         Jobs by Chennai area
       </h2>
       <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#5c5872]">
-        Each link opens notices that name that place. A page joins the sitemap only when several employers have an open match.
+        Each link opens jobs that name that place.
       </p>
       <ul className="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
         {JOB_LOCALITIES.map((locality) => {

@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import type { ChennaiSeekerHubCard } from "@/lib/jobs/chennai-seekers-hub-helpers";
-import { CHENNAI_JOBS_HUB_PATH } from "@/lib/routes/chennai-jobs";
+import { CHENNAI_JOBS_OPENINGS_PATH } from "@/lib/routes/chennai-jobs";
 
 type Props = {
   cards: ChennaiSeekerHubCard[];
@@ -69,7 +69,7 @@ export function ChennaiSeekersHubStage({
                 Post availability
               </Link>
               <Link
-                href={CHENNAI_JOBS_HUB_PATH}
+                href={CHENNAI_JOBS_OPENINGS_PATH}
                 className="inline-flex items-center rounded-full border border-white/25 px-5 py-2.5 text-sm font-semibold text-white hover:border-white/60"
               >
                 Browse open jobs

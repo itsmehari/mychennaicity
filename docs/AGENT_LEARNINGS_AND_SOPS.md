@@ -191,7 +191,8 @@ Three layers — do **not** paste one-off partner markup on a page:
 11. **Multi-role posters** omit `JobPosting` (`schema_eligible` false, or a slug marker in `job-schema-eligibility.ts`). Remote rows set `jobLocationType: TELECOMMUTE`. Salary unit is `salary_unit` when the employer stated MONTH or YEAR; null keeps the old threshold. Apply `drizzle/0020_job_salary_unit_schema_eligible.sql` with `db:jobs:seo-columns` before a deploy that selects those columns.
 12. **Closed vacancies that were public** rewrite to a 410 from middleware. Unpublished drafts stay 404. Indexing API pings run only when `GOOGLE_INDEXING_CLIENT_EMAIL` and `GOOGLE_INDEXING_PRIVATE_KEY` are set, and only for individual job URLs. Employer drafts from `/advertise/jobs` insert `status = draft`. A WhatsApp click is `employer_cta_click`, not a submission.
 13. **Hub preview salary:** the green card on `/chennai-jobs` shows the formatted band only when the employer published one. Otherwise the line is **Salary not shared**, plus the employer name and “has not shared the salary.” Do not write “Pay on the listing” — a new reader reads that as a fee.
-14. **Hub comparison copy:** the table under the stage is for a job seeker, not a desk note. Heading “Why a job here is safer”. Columns “On this page” and “A WhatsApp forward”. Rows say place, how to apply, fee, who posted it, and who hires. Do not use “editorial check”, “this board”, “forwarded post”, or “listing page” in that table.
+14. **Hub comparison copy:** the table on `/chennai-jobs/openings#why-safer` is for a job seeker, not a desk note. Heading “Why a job here is safer”. Columns “On this page” and “A WhatsApp forward”. Rows say place, how to apply, fee, who posted it, and who hires. Do not use “editorial check”, “this board”, “forwarded post”, or “listing page” in that table.
+15. **Three jobs doors:** `/chennai-jobs` is the short landing (two choices, six roles, counts). `/chennai-jobs/openings` is the filter board. `/chennai-jobs/looking-for-work` is people available. Old `?area=` and `?type=` links on the hub redirect to openings. Do not put the filter list back on the landing. `openings` stays in the middleware reserved-slug set.
 
 ### SOP M — Privacy / “remove my number” classified takedown
 
@@ -258,6 +259,7 @@ Three layers — do **not** paste one-off partner markup on a page:
 
 ## 6. Changelog
 
+- **2026-12-01:** Jobs hub — `/chennai-jobs` is the short landing. The filter board is `/chennai-jobs/openings`. People available stay at `/chennai-jobs/looking-for-work`. Filtered `?area=` and `?type=` links redirect to openings. **Rule:** SOP L item 15.
 - **2026-12-01:** Jobs hub — missing salary says **Salary not shared** and “[employer] has not shared the salary.” The comparison table is “Why a job here is safer”, with “On this page” and “A WhatsApp forward”. **Rule:** SOP L items 13–14.
 
 - **2026-11-30:** Classifieds — **2 BHK for rent, Saligramam** (1,100 sq ft, second floor with lift, ₹27,000 maintenance included, advance ₹2,00,000, families only, two-wheeler parking, corporation water). Via `db:seed:flat-rent-2bhk-saligramam-november-2026(:live)` → `/chennai-classifieds/flat-rent-2bhk-saligramam-november-2026`. Photos under `public/images/classifieds/2bhk-saligramam-november-2026-*.jpg`. `featured: true` so it leads the home Featured listings cards (first three open ads, featured first). Call plus WhatsApp; the WhatsApp prefill names MyChennaiCity, the ad, and leaves family-size and visit-time lines. **Rule:** SOP M item 8.

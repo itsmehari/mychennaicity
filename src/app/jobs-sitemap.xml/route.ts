@@ -7,6 +7,7 @@ import {
 import {
   CHENNAI_JOBS_HUB_PATH,
   CHENNAI_JOBS_LOOKING_PATH,
+  CHENNAI_JOBS_OPENINGS_PATH,
   chennaiJobsDetailPath,
 } from "@/lib/routes/chennai-jobs";
 
@@ -44,6 +45,7 @@ export async function GET() {
   }
   const fixed = [
     CHENNAI_JOBS_HUB_PATH,
+    CHENNAI_JOBS_OPENINGS_PATH,
     CHENNAI_JOBS_LOOKING_PATH,
     ADVERTISE_JOBS_PATH,
     ADVERTISE_JOBS_TAMIL_PATH,

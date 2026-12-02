@@ -16,7 +16,7 @@ import type {
   HomeSpotlightEvent,
   HomeSpotlightJob,
 } from "@/lib/home-feed";
-import { CHENNAI_JOBS_HUB_PATH } from "@/lib/routes/chennai-jobs";
+import { CHENNAI_JOBS_OPENINGS_PATH } from "@/lib/routes/chennai-jobs";
 import { formatIndiaLongDate } from "@/lib/presentation-dates";
 import { HomeExploreChennai } from "./home-explore-chennai";
 
@@ -206,7 +206,7 @@ export function HomeJobsSpotlight({
       eyebrow="Careers"
       title="Jobs spotlight"
       subtitle={`${total} open role${total === 1 ? "" : "s"} in Chennai (${asOf}). Read the full post on mychennaicity.in — apply on the employer’s site when listed.`}
-      action={{ href: CHENNAI_JOBS_HUB_PATH, label: "Browse Chennai jobs" }}
+      action={{ href: CHENNAI_JOBS_OPENINGS_PATH, label: "Browse Chennai jobs" }}
     >
       <JobsSpotlightList jobs={jobs} />
     </Section>

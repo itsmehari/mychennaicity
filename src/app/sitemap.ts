@@ -17,7 +17,7 @@ import { CHENNAI_GOLD_RATE_HUB_PATH, CHENNAI_GOLD_RATE_HISTORY_PATH, CHENNAI_BUY
 import { CHENNAI_CLASSIFIEDS_HUB_PATH, chennaiClassifiedDetailPath } from "@/lib/routes/chennai-classifieds";
 import { FREE_POST_SITEMAP_PATHS } from "@/content/free-posting";
 import { bilingualJobSitemapLanguages } from "@/lib/jobs/job-language";
-import { CHENNAI_JOBS_HUB_PATH, CHENNAI_JOBS_LOOKING_PATH, chennaiJobsDetailPath, chennaiJobSeekerDetailPath } from "@/lib/routes/chennai-jobs";
+import { CHENNAI_JOBS_HUB_PATH, CHENNAI_JOBS_LOOKING_PATH, CHENNAI_JOBS_OPENINGS_PATH, chennaiJobsDetailPath, chennaiJobSeekerDetailPath } from "@/lib/routes/chennai-jobs";
 import { directoryDetailPath } from "@/lib/routes/directory";
 import {
   WHATSAPP_ADMINS_TOOLKIT_PATH,
@@ -222,6 +222,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: jobsLastModified,
       changeFrequency: "weekly",
       priority: 0.7,
+    },
+    {
+      url: `${base}${CHENNAI_JOBS_OPENINGS_PATH}`,
+      lastModified: jobsLastModified,
+      changeFrequency: "weekly",
+      priority: 0.69,
     },
     {
       url: `${base}${CHENNAI_JOBS_LOOKING_PATH}`,

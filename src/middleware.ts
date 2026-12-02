@@ -13,6 +13,7 @@ import {
 
 const JOB_PATH_RESERVED = new Set([
   "looking-for-work",
+  "openings",
   "locations",
   "categories",
   "feed.xml",

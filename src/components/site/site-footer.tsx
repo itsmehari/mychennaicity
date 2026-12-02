@@ -2,7 +2,7 @@ import Link from "next/link";
 import { NewsletterFooterTrigger } from "@/components/newsletter/newsletter-footer-trigger";
 import { chennaiZones } from "@/lib/chennai-zones";
 import { getOrgSocialLinks } from "@/lib/env";
-import { CHENNAI_JOBS_HUB_PATH } from "@/lib/routes/chennai-jobs";
+import { CHENNAI_JOBS_HUB_PATH, CHENNAI_JOBS_OPENINGS_PATH } from "@/lib/routes/chennai-jobs";
 import { DeskPostAnchor } from "@/components/free-posting/desk-post-context";
 import type { FreePostKind } from "@/content/free-posting";
 import {
@@ -53,7 +53,7 @@ const discoverLinks = [
 ];
 
 const workLinks: { href: string; label: string; postKind?: FreePostKind }[] = [
-  { href: CHENNAI_JOBS_HUB_PATH, label: "Browse Chennai jobs" },
+  { href: CHENNAI_JOBS_OPENINGS_PATH, label: "Browse Chennai jobs" },
   { href: CHENNAI_SALARY_GUIDE_PATH, label: "Salary guide 2026" },
   { href: "/post-free", label: "Post for free" },
   { href: "/advertise/jobs", label: "Post a job", postKind: "job" },

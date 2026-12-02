@@ -1,7 +1,11 @@
 import { revalidatePath } from "next/cache";
 import { revalidateSitemapSurfaces } from "@/lib/revalidate-sitemap-surfaces";
 import { CHENNAI_CLASSIFIEDS_HUB_PATH } from "@/lib/routes/chennai-classifieds";
-import { CHENNAI_JOBS_HUB_PATH, CHENNAI_JOBS_LOOKING_PATH } from "@/lib/routes/chennai-jobs";
+import {
+  CHENNAI_JOBS_HUB_PATH,
+  CHENNAI_JOBS_LOOKING_PATH,
+  CHENNAI_JOBS_OPENINGS_PATH,
+} from "@/lib/routes/chennai-jobs";
 
 const AI_DISCOVERY_PATHS = [
   "/llms.txt",
@@ -31,6 +35,7 @@ export function revalidateListingsSurfaces(options?: {
   revalidateAiDiscovery();
   revalidatePath("/");
   revalidatePath(CHENNAI_JOBS_HUB_PATH);
+  revalidatePath(CHENNAI_JOBS_OPENINGS_PATH);
   revalidatePath(CHENNAI_JOBS_LOOKING_PATH);
   revalidatePath(CHENNAI_CLASSIFIEDS_HUB_PATH);
   revalidatePath("/chennai-local-events");
