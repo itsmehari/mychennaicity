@@ -1,9 +1,9 @@
 /**
  * Dr. Fabric Premium Garment Care — Steam Ironing Master, Koyambedu.
- * Note (2 Dec 2026): ₹25,000 per month + ₹150 allowance per working day.
+ * Note (2 Dec 2026): ₹22,000–₹25,000 per month. Koyambedu.
  * Place: Baashyaam Crown Residence, basement near E2 Gate, Koyambedu, Chennai 600107.
- * Apply on WhatsApp 81243 21234 with name, pressing experience, and joining date.
- * One role, so JobPosting stays on. The daily allowance stays in the body.
+ * Apply on WhatsApp 93616 96960 with name, pressing experience, and joining date.
+ * One role, so JobPosting stays on.
  *
  * Dev:  `npm run db:seed:chennai-job:dr-fabric-steam-ironing-master`
  * Live: `npm run db:seed:chennai-job:dr-fabric-steam-ironing-master:live`
@@ -43,8 +43,8 @@ const EMPLOYER_SLUG = "dr-fabric-premium-garment-care";
 const EMPLOYER_NAME = "Dr. Fabric Premium Garment Care";
 const JOB_SLUG =
   "steam-ironing-master-dr-fabric-koyambedu-december-2026";
-const PHONE = "8124321234";
-const PHONE_DISPLAY = "81243 21234";
+const PHONE = "9361696960";
+const PHONE_DISPLAY = "93616 96960";
 const TEL = `tel:+91${PHONE}`;
 const LOCATION_LABEL =
   "Baashyaam Crown Residence (basement near E2 Gate), Koyambedu, Chennai 600107";
@@ -68,7 +68,7 @@ const body = `
 | **Tamil line** | ஸ்டீம் அயர்னிங் மாஸ்டர் தேவை |
 | **Employer** | ${EMPLOYER_NAME} |
 | **Place** | ${LOCATION_LABEL} |
-| **Pay** | ₹25,000 per month, plus ₹150 allowance per working day |
+| **Pay** | ₹22,000–₹25,000 per month |
 | **Apply** | WhatsApp **[${PHONE_DISPLAY}](${WA_APPLY})** with your name, pressing experience, and earliest joining date |
 | **Open through** | 1 January 2027, 11:59 PM IST |
 
@@ -171,7 +171,7 @@ async function main() {
     validThrough: VALID_THROUGH,
     applicationUrl: WA_APPLY,
     salaryDisclosed: true,
-    salaryMin: 25_000,
+    salaryMin: 22_000,
     salaryMax: 25_000,
     salaryUnit: "MONTH",
     schemaEligible: true,
