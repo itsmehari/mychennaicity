@@ -92,6 +92,20 @@ export function buildWaMeRedirectUrl(prefill: string | null): string | null {
   return `${base}?text=${encodeURIComponent(t)}`;
 }
 
+/**
+ * Akshayam Travels Shirdi poster. The booking line is the one printed on that file.
+ * Returned only from the same-origin enquiry POST. No campaign tags.
+ */
+const AKSHAYAM_SHIRDI_ENQUIRY_DIGITS = "919944531961";
+
+export function buildAkshayamShirdiEnquiryWaUrl(): string | null {
+  const digits = normalizeBusinessDigits(AKSHAYAM_SHIRDI_ENQUIRY_DIGITS);
+  if (!digits) return null;
+  const text =
+    "Hi Akshayam Travels, I saw the Shirdi trips from Chennai on mychennaicity.in. I would like an enquiry.";
+  return `https://wa.me/${digits}?text=${encodeURIComponent(text)}`;
+}
+
 /** Print-offer banner. Digits stay in the env var. No campaign tags on the wa.me link. */
 export function buildPrintEnquiryWaUrl(): string | null {
   const digits = normalizeBusinessDigits(

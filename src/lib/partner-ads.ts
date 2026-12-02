@@ -428,6 +428,13 @@ export type LayoutImageBanner = {
   width: number;
   height: number;
   alt: string;
+  /** Last day this file may show, inclusive, as YYYY-MM-DD in Asia/Kolkata. */
+  showThrough?: string;
+  /**
+   * Same-origin POST that returns a WhatsApp enquiry.
+   * The public href stays on this site and does not carry the number.
+   */
+  enquiryPath?: string;
 };
 
 /**
@@ -497,23 +504,74 @@ const PARTNER_ARTWORK_SOURCES: readonly LayoutImageBanner[] = [
     width: 1024,
     height: 576,
     alt: "Multicolor single-side print offer. 20% off. 90–130 GSM art paper. 1000 copies ₹2,000–₹2,160. 3000 copies ₹3,600–₹4,800. 24-hour delivery within Chennai when the design file is ready. Enquiry.",
+    enquiryPath: "/api/partner-ads/print-enquiry",
+  },
+  {
+    id: "akshayam-shirdi-16-17",
+    partner: "Akshayam Travels",
+    url: "https://mychennaicity.in/contact",
+    image: "/images/partner-ads/akshayam-shirdi-16-17.webp",
+    width: 720,
+    height: 1200,
+    alt: "Akshayam Travels. Midweek Shirdi direct flight from Chennai, 16–17 December 2026, Wednesday and Thursday. ₹21,900 per person on twin or triple sharing. Flight, transfer, 3-star stay, special darshan, all meals, and taxes. Price lock closes 4 December 2026.",
+    showThrough: "2026-12-04",
+    enquiryPath: "/api/partner-ads/akshayam-shirdi-enquiry",
+  },
+  {
+    id: "akshayam-shirdi-18-19",
+    partner: "Akshayam Travels",
+    url: "https://mychennaicity.in/contact",
+    image: "/images/partner-ads/akshayam-shirdi-18-19.webp",
+    width: 720,
+    height: 1200,
+    alt: "Akshayam Travels. Weekend Shirdi direct flight from Chennai, 18–19 December 2026, Friday and Saturday. ₹23,400 per person on twin or triple sharing. Flight, transfer, 3-star stay, special darshan, all meals, and taxes. Price lock closes 4 December 2026.",
+    showThrough: "2026-12-04",
+    enquiryPath: "/api/partner-ads/akshayam-shirdi-enquiry",
   },
 ];
 
-export function layoutImageBanners(): readonly LayoutImageBanner[] {
-  return PARTNER_ARTWORK_SOURCES;
+/** Calendar day in Asia/Kolkata, YYYY-MM-DD. */
+export function istCalendarDate(now: Date): string {
+  return new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Asia/Kolkata",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).format(now);
+}
+
+export function isLayoutBannerCurrent(
+  banner: LayoutImageBanner,
+  now: Date = new Date(),
+): boolean {
+  if (!banner.showThrough) return true;
+  return banner.showThrough >= istCalendarDate(now);
+}
+
+export function layoutArtworkById(id: string): LayoutImageBanner | undefined {
+  return PARTNER_ARTWORK_SOURCES.find((banner) => banner.id === id);
+}
+
+/** Files still inside their printed close date. */
+export function layoutImageBanners(now: Date = new Date()): readonly LayoutImageBanner[] {
+  return PARTNER_ARTWORK_SOURCES.filter((banner) => isLayoutBannerCurrent(banner, now));
 }
 
 /** Same session and page always get the same file. Another page or session can differ. */
-export function layoutBannerForView(seed: string, pathname: string): LayoutImageBanner {
-  const list = PARTNER_ARTWORK_SOURCES;
+export function layoutBannerForView(
+  seed: string,
+  pathname: string,
+  now: Date = new Date(),
+): LayoutImageBanner {
+  const list = layoutImageBanners(now);
+  const pool = list.length > 0 ? list : PARTNER_ARTWORK_SOURCES;
   const key = `${seed}|${normalizeAdPathname(pathname)}`;
   let hash = 2166136261;
   for (let i = 0; i < key.length; i += 1) {
     hash ^= key.charCodeAt(i);
     hash = Math.imul(hash, 16777619);
   }
-  return list[(hash >>> 0) % list.length];
+  return pool[(hash >>> 0) % pool.length];
 }
 
 const PARTNER_AD_IDS = new Set([

@@ -16,14 +16,19 @@ type Props = {
   className?: string;
 };
 
-function isPrintEnquiry(id: string): boolean {
-  return id === "print-offer";
+function isWhatsAppEnquiry(
+  banner: LayoutImageCreative,
+): banner is LayoutImageCreative & { enquiryPath: string } {
+  return Boolean(banner.enquiryPath);
 }
 
-async function openPrintEnquiry(event: MouseEvent<HTMLAnchorElement>) {
+async function openWhatsAppEnquiry(
+  event: MouseEvent<HTMLAnchorElement>,
+  enquiryPath: string,
+) {
   event.preventDefault();
   try {
-    const res = await fetch("/api/partner-ads/print-enquiry", {
+    const res = await fetch(enquiryPath, {
       method: "POST",
       credentials: "same-origin",
       cache: "no-store",
@@ -87,11 +92,15 @@ export function LayoutImageBanner({ placement, className = "" }: Props) {
       {shown ? (
         <a
           className="layout-banner__link"
-          href={isPrintEnquiry(shown.id) ? shown.url : withPartnerUtm(shown.url, placement)}
+          href={
+            isWhatsAppEnquiry(shown)
+              ? shown.url
+              : withPartnerUtm(shown.url, placement)
+          }
           style={{ aspectRatio: `${shown.width} / ${shown.height}` }}
           target="_blank"
           rel={
-            isPrintEnquiry(shown.id)
+            isWhatsAppEnquiry(shown)
               ? "nofollow noreferrer noopener"
               : "noopener noreferrer"
           }
@@ -99,7 +108,11 @@ export function LayoutImageBanner({ placement, className = "" }: Props) {
           data-partner-id={shown.id}
           data-utm-content={placement}
           aria-label={shown.alt}
-          onClick={isPrintEnquiry(shown.id) ? openPrintEnquiry : undefined}
+          onClick={
+            isWhatsAppEnquiry(shown)
+              ? (event) => openWhatsAppEnquiry(event, shown.enquiryPath)
+              : undefined
+          }
         >
           <img
             src={shown.image}

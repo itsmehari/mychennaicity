@@ -82,8 +82,12 @@ describe("partnerAds", () => {
 });
 
 describe("layout image banners", () => {
+  const duringOffer = new Date("2026-12-02T12:00:00+05:30");
+  const lastDay = new Date("2026-12-04T23:30:00+05:30");
+  const afterClose = new Date("2026-12-05T00:30:00+05:30");
+
   it("picks from the shared pool and stays put for one session and page", () => {
-    const pool = layoutImageBanners();
+    const pool = layoutImageBanners(duringOffer);
     expect(pool.map((banner) => banner.id)).toEqual([
       "vacancychennai",
       "resumedoctor-work",
@@ -92,22 +96,53 @@ describe("layout image banners", () => {
       "bseri-aimsp",
       "agsunwin-solar",
       "print-offer",
+      "akshayam-shirdi-16-17",
+      "akshayam-shirdi-18-19",
     ]);
-    const first = layoutBannerForView("user-a", "/chennai-jobs");
-    expect(layoutBannerForView("user-a", "/chennai-jobs").id).toBe(first.id);
+    const first = layoutBannerForView("user-a", "/chennai-jobs", duringOffer);
+    expect(layoutBannerForView("user-a", "/chennai-jobs", duringOffer).id).toBe(
+      first.id,
+    );
     expect(pool.some((banner) => banner.id === first.id)).toBe(true);
     const seen = new Set(
       Array.from({ length: 24 }, (_, index) =>
-        layoutBannerForView(`user-${index}`, "/chennai-gold-rate").id,
+        layoutBannerForView(`user-${index}`, "/chennai-gold-rate", duringOffer).id,
       ),
     );
     expect(seen.size).toBeGreaterThan(1);
     expect(partnerBannerFrame(1024, 1024)).toBe("square");
     expect(partnerBannerFrame(819, 1024)).toBe("vertical");
+    expect(partnerBannerFrame(791, 1024)).toBe("vertical");
     expect(partnerBannerFrame(1024, 576)).toBe("landscape");
     const printOffer = pool.find((banner) => banner.id === "print-offer");
     expect(printOffer?.url).toBe("https://mychennaicity.in/contact");
+    expect(printOffer?.enquiryPath).toBe("/api/partner-ads/print-enquiry");
     expect(printOffer?.url ?? "").not.toMatch(/wa\.me|\d{10}/);
+    for (const id of ["akshayam-shirdi-16-17", "akshayam-shirdi-18-19"]) {
+      const shirdi = pool.find((banner) => banner.id === id);
+      expect(shirdi?.showThrough).toBe("2026-12-04");
+      expect(shirdi?.url).toBe("https://mychennaicity.in/contact");
+      expect(shirdi?.enquiryPath).toBe("/api/partner-ads/akshayam-shirdi-enquiry");
+      expect(shirdi?.width).toBeLessThan(shirdi?.height ?? 0);
+      expect(`${shirdi?.url ?? ""} ${shirdi?.alt ?? ""}`).not.toMatch(/wa\.me|\d{10}/);
+    }
+    expect(
+      layoutImageBanners(lastDay).some((banner) => banner.id === "akshayam-shirdi-16-17"),
+    ).toBe(true);
+    expect(
+      layoutImageBanners(afterClose).some((banner) =>
+        banner.id.startsWith("akshayam-shirdi"),
+      ),
+    ).toBe(false);
+    expect(
+      layoutBannerForView("user-a", "/chennai-jobs", afterClose).id.startsWith(
+        "akshayam-shirdi",
+      ),
+    ).toBe(false);
+    expect(parseBannerClickSlug("akshayam-shirdi-16-17--site_band")).toEqual({
+      partnerId: "akshayam-shirdi-16-17",
+      placement: "site_band",
+    });
     expect(parseBannerClickSlug("myomr--site_band")).toEqual({
       partnerId: "myomr",
       placement: "site_band",
