@@ -4,6 +4,10 @@ import { jayanthiKumaresh } from "@/content/music/artists/jayanthi-kumaresh";
 import { ramanaBalachandran } from "@/content/music/artists/ramana-balachandran";
 import { kiranNivi } from "@/content/music/artists/kiran-nivi";
 import { spoorthiRao, SPOORTHI_MAHA_UTSAVAM_EVENT_SLUG } from "@/content/music/artists/spoorthi-rao";
+import {
+  subhasreeThanikachalam,
+  SUBHASREE_MAHA_UTSAVAM_EVENT_SLUG,
+} from "@/content/music/artists/subhasree-thanikachalam";
 import { sreeranjaneKaushik } from "@/content/music/artists/sreeranjane-kaushik";
 import { concertEventDescription, concertEventTitle } from "@/content/music/event-copy";
 import {
@@ -47,7 +51,7 @@ describe("music artists", () => {
         .filter((slug): slug is string => Boolean(slug)),
     );
     expect(new Set(eventSlugs).size).toBe(eventSlugs.length);
-    expect(eventSlugs).toHaveLength(65);
+    expect(eventSlugs).toHaveLength(67);
     expect(artistForEventSlug(eventSlugs[0])?.slug).toBe("charumathi-raghuraman");
     expect(getMusicArtist("jayanthi-kumaresh")?.name).toBe("Dr Jayanthi Kumaresh");
   });
@@ -291,6 +295,46 @@ describe("music artists", () => {
     expect(json).not.toContain("endDate");
     expect(musicSitemapEntries().map((entry) => entry.path)).toContain(
       "/music/artist/sai-sisters-kiran-nivi",
+    );
+  });
+
+  it("keeps Subhasree’s nine printed lines and links the existing 11 December listing", () => {
+    expect(subhasreeThanikachalam.concerts).toHaveLength(9);
+    expect(subhasreeThanikachalam.role).toBe("Music season");
+    expect(subhasreeThanikachalam.ticketUrl).toBeNull();
+    const listed = subhasreeThanikachalam.concerts.filter((concert) => concert.eventSlug);
+    expect(listed).toHaveLength(2);
+    const utsavam = subhasreeThanikachalam.concerts.find(
+      (concert) => concert.id === "margazhi-maha-utsavam",
+    );
+    expect(utsavam?.eventSlug).toBe(SUBHASREE_MAHA_UTSAVAM_EVENT_SLUG);
+    expect(utsavam?.startHour).toBe(18);
+    expect(utsavam?.startMinute).toBe(45);
+    expect(utsavam?.withLine).toBe("SAINDHAVI, VIDYA KALAYANRAMAN & VINAYA");
+    const vani = subhasreeThanikachalam.concerts.find((concert) => concert.id === "vani-mahal");
+    expect(vani?.startHour).toBe(9);
+    expect(vani?.withLine).toContain("SAMAVITHA");
+    const untimed = subhasreeThanikachalam.concerts.filter((concert) => !concert.eventSlug);
+    expect(untimed).toHaveLength(7);
+    expect(untimed.every((concert) => concert.startHour == null)).toBe(true);
+    expect(subhasreeThanikachalam.concerts.find((concert) => concert.id === "rkay-covention")?.title).toContain(
+      "Covention",
+    );
+    expect(subhasreeThanikachalam.concerts.find((concert) => concert.id === "rkay-covention")?.withLine).toBeNull();
+    const street = subhasreeThanikachalam.concerts.find(
+      (concert) => concert.id === "desiga-vidya-bhavanam",
+    );
+    expect(street?.venueAddress).toContain("27 Venkatesa Agraharam Road");
+    const description = concertEventDescription(subhasreeThanikachalam, vani!);
+    expect(description).toContain("does not print a ticket link");
+    expect(description).toContain("SAMAVITHA");
+    expect(description).not.toMatch(/₹/);
+    const json = JSON.stringify(buildMusicArtistJsonLd(subhasreeThanikachalam));
+    expect(json).toContain("27 Venkatesa Agraharam Road");
+    expect(json).not.toContain("Offer");
+    expect(json).not.toContain("endDate");
+    expect(musicSitemapEntries().map((entry) => entry.path)).toContain(
+      "/music/artist/subhasree-thanikachalam",
     );
   });
 });

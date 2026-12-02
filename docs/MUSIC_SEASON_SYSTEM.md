@@ -2,13 +2,14 @@
 
 This is the only music-season plan file. The prompts, the progress lines, and the version log are in this document. Do not open a second plan.
 
-Current version: **1.11**  
-Last updated: **2026-11-27 15:16 IST**
+Current version: **1.12**  
+Last updated: **2026-12-01 14:20 IST**
 
 ## Version log
 
 Add a new row at the top when this file changes. Bump the minor number for a prompt or a progress note. Bump the major number when the file is restructured.
 
+- **1.12** — 2026-12-01 14:20 IST — Subhasree Thanikachalam’s music season card is `/music/artist/subhasree-thanikachalam`. Nine lines. Only 11 Dec and 19 Dec print a start. 11 Dec links the existing Margazhi Maha Utsavam row and is not reseeded. The other seven dates stay on the artist page.
 - **1.11** — 2026-11-27 15:16 IST — Kiran & Nivi’s artist page is `/music/artist/sai-sisters-kiran-nivi`. `/music/artist/kiran-nivi` redirects there.
 - **1.10** — 2026-11-27 15:00 IST — Kiran & Nivi, Sai Sisters, have an artist page at `/music/artist/kiran-nivi`. The sheet prints ten lines. Mumbai and the 26 December MDND line (Location TBD, no hall) stay on that page. Eight Chennai lines are event rows.
 - **1.9** — 2026-11-27 00:40 IST — Spoorthi Rao’s Margazhi 2026–27 sheet is an artist page at `/music/artist/spoorthi-rao`. Her 3 December line prints Youth Hostel Auditorium, Adyar, and does not print a programme. The Margazhi Maha Utsavam row for that slot stays Vaishnavam at Indra Nagar, with free entry, and is not seeded again from her sheet.
@@ -31,6 +32,7 @@ Add a new row at the top when this file changes. Bump the minor number for a pro
 Record a published page here and under the prompt that supplied the facts.
 
 - No season page from these prompts has been published yet. The live artist sheets, sabha page, and concert rows listed below were published before this file.
+- **2026-12-01:** Subhasree Thanikachalam — `/music/artist/subhasree-thanikachalam`. Nine lines from her 2026 - 27 card. 19 December at Vani Mahal, 9 am, is the new event row. 11 December links the Margazhi Maha Utsavam listing. Seven lines print no start time and stay on the artist page.
 - **2026-11-27:** Kiran & Nivi, Sai Sisters — `/music/artist/sai-sisters-kiran-nivi`. Eight Chennai dates from the Margazhi Concert Schedule 2026-2027. Mumbai and the unplaced MDND line stay on the artist page.
 
 Document this first. Do not build the later waves until the desk has a source for each fact. The live core stays: `/music/artist`, `/music/sabha`, and `/chennai-local-events`. A new idea becomes a page only when it answers one question and links back into that graph.
@@ -478,10 +480,26 @@ Rules:
 - Before you answer, count the date rows on the poster and count your rows. If the counts differ, list the missing date and say why.
 ```
 
-- **Status:** not started
-- **Collected:**
-- **Implemented:**
+- **Status:** implemented
+- **Collected:** 2026-12-01, Cursor, this section. Source images: `docs/music-season-sources/subhasree-thanikachalam-music-season-2026-27-card-1.png` and `docs/music-season-sources/subhasree-thanikachalam-music-season-2026-27-card-2.png`
+- **Implemented:** 2026-12-01, `src/content/music/artists/subhasree-thanikachalam.ts`, `scripts/seed-event-subhasree-thanikachalam-2026.ts`
 - **Live URL:**
+
+Date rows: 9. The header prints `MUSIC SEASON` and `2026 - 27`. The portrait prints `#qfrlive` and does not name an instrument. Date cells do not print a year. December is 2026 and January is 2027 from that header. No finish, fare, or ticket link is printed.
+
+| # | Date as printed | Start | Programme as printed | withLine | Hall as printed |
+| --- | --- | --- | --- | --- | --- |
+| 1 | 11 Dec | 6.45 pm | பார'தீ - The multifacets of MAHAKAVI | SAINDHAVI, VIDYA KALAYANRAMAN & VINAYA | MARGAZHI MAHA UTSAVAM, Youth Hostel auditorium, Indra Nagar. ALL ARE WELCOME |
+| 2 | 19th DEC | 9 am | காதலாகி கசிந்து… / Romancing with the ragas / A musical conversation and Demonstration #qfrlive | SAMAVITHA, SANTHOSH, VIGNESWAR & VENKAT | VANI MAHAL, T NAGAR. ALL ARE WELCOME |
+| 3 | 21 DEC |  | ARAARO!! ARIRAARO!! - The lullabies of film music / An unplugged musical evening #qfrlive | SANTHOSH & RISHIPRIYA | Sankara Vidyashram, Thiruvanmiyur, Chennai. ALL ARE WELCOME |
+| 4 | 23 Dec |  | CINEMAMUM SINGARAVELANUM - for the Padhatti festival | SAINDHAVI & VINAYA | Desiga Vidya Bhavanam, 27 Venkatesa Agraharam Road, Mylapore. ALL ARE WELCOME |
+| 5 | 25 DEC |  | ANDRUM INDRUM - A fusion with film songs from various years #qfrlive | SANTHOSH, PAVITHRA, DISHA PRAKASH & MAGIZHAN PARITHI | CHENNAIYIL THRIUVAIYARU, Kamarajar Arangam, Chennai. ALL ARE WELCOME |
+| 6 | 26 DEC |  | “மாதர் திரை மாணிக்கங்கள் - திரையிசையில் மின்னிய கர்நாடக இசைக் குயில்கள்” #qfrlive | VIDYA KALAYANARAMAN & SAMANVITHA, Vigneshwar V G and Venkat | GAYATHRI FINE ARTS, KRISHNA SARAS HALL, P S SIVASAMY SALAI, CHENNAI |
+| 7 | 27 DEC |  | NADA BRAHMAM VELACHERY - #qfrlive - CLASSIC CLASSICALS | SANTHOSH, SAMANVITHA & RISHIPRIYA |  |
+| 8 | 9 JAN |  | cosmopolitan club - Private event | SANTHOSH, SAI VIGNESH, PAVITHRA SHYAM, MANI, HARISH, KARTHIK, DURAI, KABILAN, VENKAT, SHRI HARI, LALIT, SHIVA | Chennai Cosmopolitan Club |
+| 9 | jan 14 |  | RKAY Covention, Neelankarai- Channaiyil Sangeet Utsav |  | RKAY Covention, Neelankarai. The names Disha, Magizhan, Samanvitha, Santhosh are printed without the word with |
+
+Desk check: the Margazhi Maha Utsavam poster already lists 11 December 2026 at 6:45 pm as BHARA"THEE" / The Multifacets of Mahakavi, with Vidya, Vinaya & Saindhavi. This card prints பார'தீ, KALAYANRAMAN, and Youth Hostel auditorium. The listing stays the festival poster’s line. Her card links it.
 
 ## 2. Sabha academic or conference programme
 

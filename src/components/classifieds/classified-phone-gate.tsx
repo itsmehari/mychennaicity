@@ -8,6 +8,7 @@ export function ClassifiedPhoneGate({
   mode,
   enquiryText,
   endpoint = "/api/classifieds/reveal-phone",
+  intro,
 }: {
   slug: string;
   /** reveal: a poster number is stored and returned after the request is saved. */
@@ -16,6 +17,8 @@ export function ClassifiedPhoneGate({
   enquiryText?: string;
   /** Stay listings post to `/api/stays/reveal-phone`. */
   endpoint?: string;
+  /** Replaces the default classified sentence. */
+  intro?: string;
 }) {
   const baseId = useId();
   const [name, setName] = useState("");
@@ -105,9 +108,10 @@ export function ClassifiedPhoneGate({
       className="flex flex-col gap-3"
     >
       <p className="text-sm leading-relaxed text-[var(--muted)]">
-        {mode === "reveal"
-          ? "The poster’s number stays hidden until you share your name and mobile. We store both with this ad."
-          : "Share your name and mobile. We store both with this ad so the poster can see who asked."}
+        {intro ??
+          (mode === "reveal"
+            ? "The poster’s number stays hidden until you share your name and mobile. We store both with this ad."
+            : "Share your name and mobile. We store both with this ad so the poster can see who asked.")}
       </p>
       <input type="hidden" name="slug" value={slug} />
       <label className="text-xs font-medium text-[var(--foreground)]" htmlFor={`${baseId}-name`}>

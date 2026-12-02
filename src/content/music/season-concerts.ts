@@ -93,7 +93,7 @@ export const SEASON_SERIES: SeasonSeries[] = [
       slot("kruthi-bhat-raga-ratnamalika-indra-nagar-10-dec-2026", "2026-12-10", 16, 45, "Kruthi Bhat", '"Raga Ratnamalika"', "DEC 10, 2026 THURSDAY"),
       slot("dushyant-sridhar-silapathigaram-indra-nagar-10-dec-2026", "2026-12-10", 18, 45, "Dushyant Sridhar", "'Silapathigaram'", "DEC 10, 2026 THURSDAY", "Adhithya Madhavan"),
       slot("vk-manimaran-chozham-indra-nagar-11-dec-2026", "2026-12-11", 16, 45, "V K Manimaran & Madhusudhanan Kalaichelvan", "Chozham", "DEC 11, 2026 FRIDAY"),
-      slot("subhasree-thanikachalam-bharathee-indra-nagar-11-dec-2026", "2026-12-11", 18, 45, "Subhasree Thanikachalam", 'BHARA"THEE", The Multifacets of Mahakavi', "DEC 11, 2026 FRIDAY", "Vidya, Vinaya & Saindhavi"),
+      slot("subhasree-thanikachalam-bharathee-indra-nagar-11-dec-2026", "2026-12-11", 18, 45, "Subhasree Thanikachalam", 'BHARA"THEE", The Multifacets of Mahakavi', "DEC 11, 2026 FRIDAY", "Vidya, Vinaya & Saindhavi", true, "Her own card prints பார'தீ - The multifacets of MAHAKAVI, SAINDHAVI, VIDYA KALAYANRAMAN & VINAYA, and Youth Hostel auditorium. This poster row keeps BHARA\"THEE\", Vidya, Vinaya & Saindhavi, and Indra Nagar."),
     ],
   },
   {

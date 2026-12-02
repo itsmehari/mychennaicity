@@ -2,7 +2,6 @@ import {
   WhatsAppCommunityJoinLink,
   WhatsAppCommunityPageLink,
 } from "@/components/community/whatsapp-community-join-link";
-import { whatsappRequestCtaLabel } from "@/lib/whatsapp-link";
 
 function WhatsAppMark({ className = "" }: { className?: string }) {
   return (
@@ -59,7 +58,7 @@ export function JobDetailWhatsAppCommunityStrip({
         <p className="sm:shrink-0">
           <WhatsAppCommunityJoinLink utmContent="job-detail" className={joinBtnClass}>
             <WhatsAppMark className="h-4 w-4" />
-            {whatsappRequestCtaLabel("en")}
+            Join WhatsApp group
           </WhatsAppCommunityJoinLink>
           <WhatsAppCommunityPageLink
             src="job-detail"

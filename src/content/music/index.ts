@@ -4,6 +4,7 @@ import { jayanthiKumaresh } from "@/content/music/artists/jayanthi-kumaresh";
 import { ramanaBalachandran } from "@/content/music/artists/ramana-balachandran";
 import { spoorthiRao } from "@/content/music/artists/spoorthi-rao";
 import { sreeranjaneKaushik } from "@/content/music/artists/sreeranjane-kaushik";
+import { subhasreeThanikachalam } from "@/content/music/artists/subhasree-thanikachalam";
 import { musicAcademy } from "@/content/music/sabhas/music-academy";
 import {
   MUSIC_ARTISTS_PATH,
@@ -25,6 +26,7 @@ const ARTISTS: MusicArtist[] = [
   spoorthiRao,
   kiranNivi,
   sreeranjaneKaushik,
+  subhasreeThanikachalam,
 ];
 
 const SABHAS: MusicSabha[] = [musicAcademy];
