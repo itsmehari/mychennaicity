@@ -346,6 +346,8 @@
     "db:seed:chennai-job:airfloa-rail-technology:live": "tsx scripts/seed-chennai-job-airfloa-rail-technology.ts --live",
     "db:seed:chennai-job:sourcecorp-bde-team-leader": "tsx scripts/seed-chennai-job-sourcecorp-bde-team-leader.ts",
     "db:seed:chennai-job:sourcecorp-bde-team-leader:live": "tsx scripts/seed-chennai-job-sourcecorp-bde-team-leader.ts --live",
+    "db:seed:chennai-job:dr-fabric-steam-ironing-master": "tsx scripts/seed-chennai-job-dr-fabric-steam-ironing-master.ts",
+    "db:seed:chennai-job:dr-fabric-steam-ironing-master:live": "tsx scripts/seed-chennai-job-dr-fabric-steam-ironing-master.ts --live",
     "db:seed:chennai-job:earthen-studio-architects": "tsx scripts/seed-chennai-job-earthen-studio-architects-interns.ts",
     "db:seed:chennai-job:earthen-studio-architects:live": "tsx scripts/seed-chennai-job-earthen-studio-architects-interns.ts --live",
     "db:seed:chennai-job:hr-recruiter-sembakkam": "tsx scripts/seed-chennai-job-hr-recruiter-sembakkam.ts",
