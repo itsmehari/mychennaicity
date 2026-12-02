@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { listClassifiedListingsForSitemap } from "@/domains/classifieds";
+import { listStayListingsForSitemap } from "@/domains/stays";
 import { listEventsForSitemap } from "@/domains/events";
 import { listIndexableJobLandings, listJobsForSitemap } from "@/domains/jobs";
 import { listJobSeekerPostsForSitemap } from "@/domains/job-seekers";
@@ -15,6 +16,7 @@ import { categoryToTopicSlug } from "@/lib/news-topics";
 import { getGoldRateLastModifiedForSitemap } from "@/domains/gold-rate";
 import { CHENNAI_GOLD_RATE_HUB_PATH, CHENNAI_GOLD_RATE_HISTORY_PATH, CHENNAI_BUYING_GOLD_GUIDE_PATH } from "@/lib/routes/chennai-gold-rate";
 import { CHENNAI_CLASSIFIEDS_HUB_PATH, chennaiClassifiedDetailPath } from "@/lib/routes/chennai-classifieds";
+import { STAY_HUB_PATHS, stayDetailPath } from "@/lib/routes/chennai-stays";
 import { FREE_POST_SITEMAP_PATHS } from "@/content/free-posting";
 import { bilingualJobSitemapLanguages } from "@/lib/jobs/job-language";
 import { CHENNAI_JOBS_HUB_PATH, CHENNAI_JOBS_LOOKING_PATH, CHENNAI_JOBS_OPENINGS_PATH, chennaiJobsDetailPath, chennaiJobSeekerDetailPath } from "@/lib/routes/chennai-jobs";
@@ -93,6 +95,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   let jobLandingRows: { path: string; lastModified: Date }[] = [];
   let jobSeekerRows: { slug: string; lastModified: Date }[] = [];
   let classifiedRows: { slug: string; lastModified: Date }[] = [];
+  let stayRows: { slug: string; kind: "pg" | "hostel" | "homestay"; lastModified: Date }[] = [];
   let directoryRows: {
     type: string;
     slug: string;
@@ -107,6 +110,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     jobLandingRows = await listIndexableJobLandings();
     jobSeekerRows = await listJobSeekerPostsForSitemap();
     classifiedRows = await listClassifiedListingsForSitemap();
+    stayRows = await listStayListingsForSitemap();
     directoryRows = await listDirectoryEntriesForSitemap();
     goldRateLastModified = await getGoldRateLastModifiedForSitemap();
   } catch (err) {
@@ -240,6 +244,36 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: classifiedsLastModified,
       changeFrequency: "weekly",
       priority: 0.66,
+    },
+    {
+      url: `${base}${STAY_HUB_PATHS.all}`,
+      lastModified: latestModified(
+        stayRows.map((row) => row.lastModified),
+        now,
+      ),
+      changeFrequency: "weekly",
+      priority: 0.67,
+    },
+    {
+      url: `${base}${STAY_HUB_PATHS.pg}`,
+      lastModified: latestModified(
+        stayRows.map((row) => row.lastModified),
+        now,
+      ),
+      changeFrequency: "weekly",
+      priority: 0.67,
+    },
+    {
+      url: `${base}${STAY_HUB_PATHS.hostel}`,
+      lastModified: now,
+      changeFrequency: "weekly",
+      priority: 0.64,
+    },
+    {
+      url: `${base}${STAY_HUB_PATHS.homestay}`,
+      lastModified: now,
+      changeFrequency: "weekly",
+      priority: 0.64,
     },
     ...FREE_POST_SITEMAP_PATHS.map((path) => ({
       url: `${base}${path}`,
@@ -559,6 +593,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.64,
   }));
 
+  const stayEntries: MetadataRoute.Sitemap = stayRows.map((row) => ({
+    url: `${base}${stayDetailPath(row.kind, row.slug)}`,
+    lastModified: row.lastModified,
+    changeFrequency: "weekly" as const,
+    priority: 0.64,
+  }));
+
   const classifiedEntries: MetadataRoute.Sitemap = classifiedRows.map((c) => ({
     url: `${base}${chennaiClassifiedDetailPath(c.slug)}`,
     lastModified: c.lastModified,
@@ -576,6 +617,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...jobLandingEntries,
     ...jobSeekerEntries,
     ...classifiedEntries,
+    ...stayEntries,
     ...directoryEntries,
   ];
 }

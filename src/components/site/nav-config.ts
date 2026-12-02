@@ -131,6 +131,11 @@ export const MEGA_NAV_SECTIONS: MegaNavSection[] = [
             description: "Tuition, services, and wanted posts.",
           },
           {
+            href: "/chennai-stays",
+            label: "PG, hostels, and homestays",
+            description: "Owner listings for a bed, a room, or a homestay.",
+          },
+          {
             href: "/chennai-gold-rate",
             label: "Chennai gold rate",
             description: "Today's 24K and 22K plus calculator.",

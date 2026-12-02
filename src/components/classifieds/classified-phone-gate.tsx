@@ -7,12 +7,15 @@ export function ClassifiedPhoneGate({
   slug,
   mode,
   enquiryText,
+  endpoint = "/api/classifieds/reveal-phone",
 }: {
   slug: string;
   /** reveal: a poster number is stored and returned after the request is saved. */
   mode: "reveal" | "request";
   /** Ready WhatsApp message: site, ad, and what the reader wants. */
   enquiryText?: string;
+  /** Stay listings post to `/api/stays/reveal-phone`. */
+  endpoint?: string;
 }) {
   const baseId = useId();
   const [name, setName] = useState("");
@@ -27,7 +30,7 @@ export function ClassifiedPhoneGate({
     setError(null);
     setPending(true);
     try {
-      const res = await fetch("/api/classifieds/reveal-phone", {
+      const res = await fetch(endpoint, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ slug, name, phone }),
@@ -97,7 +100,7 @@ export function ClassifiedPhoneGate({
   return (
     <form
       method="post"
-      action="/api/classifieds/reveal-phone"
+      action={endpoint}
       onSubmit={onSubmit}
       className="flex flex-col gap-3"
     >

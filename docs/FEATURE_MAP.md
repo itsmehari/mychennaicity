@@ -14,7 +14,7 @@ Legend: **P0** ship first, **P1** next, **Later** backlog.
 | Unified directory | Multiple `omr_*` tables | **P1** | `directory_entries` (+ typed enum) in schema; public UI still mock-first. |
 | Buy/sell | `omr_buy_sell_*` | **P1** | Images JSON → structured media table preferred. |
 | Classifieds | `omr_classified_ads_*` | **Later** | Expiry + reports + optional OTP. |
-| Property (hostels / rent / coworking) | Module pattern | **Later** | Same listing core with `vertical` enum. |
+| Property (hostels / rent / coworking) | Module pattern | **P1** | PG, hostel, and homestay board is live as `stay_listings`. Rent and coworking sales stay on classifieds. |
 | GA4 in app | gtag + optional Data API | **P1** | Measurement ID in env; Data API for internal dashboards only. |
 | Elections / campaign hubs | `elections-2026` | **Later** | Only if editorial priority. |
 | Civic interactive tools (hub + live apps) | Zone/ward finder, maps, router | **P0** | `/civic-tools/*` — 15 live apps. Area Sabha lists meetings only when verified; zone dashboard leaves unpublished GCC stats blank. |

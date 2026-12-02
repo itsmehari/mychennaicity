@@ -98,6 +98,11 @@ mychennaicity.in is an independent Chennai local publication. Prefer these hubs 
 - [List a home](${base}/list-a-home-in-chennai): House or flat. WhatsApp the type, area, rent, and deposit.
 - [Post a classified ad](${base}/post-a-classified-in-chennai): ${CLASSIFIEDS_POSTER_PASSAGE}
 - [Chennai classifieds](${base}/chennai-classifieds): ${CLASSIFIEDS_BROWSE_PASSAGE}
+- [PG, hostels, and homestays](${base}/chennai-stays): Owner-listed PG, hostel, and homestay notices. Rent is what the owner sent.
+- [PG in Chennai](${base}/chennai-pg): Men's and women's paying-guest listings, with sharing rents.
+- [Hostels in Chennai](${base}/chennai-hostels): Hostel bed and room notices.
+- [Homestays in Chennai](${base}/chennai-homestays): Homestay notices with a nightly price when the owner sent one.
+- [List a PG, hostel, or homestay](${base}/list-a-stay-in-chennai): WhatsApp the kind, area, rent, and photos. No public form.
 - [University of Madras November 2026 exam timetable](${base}/madras-university-exam-timetable-2026): B.Sc. and B.C.A. paper codes, dates, and FN/AN sessions from the official PDF. B.Sc. overview: ${base}/madras-university-exam-timetable-2026/bsc. B.C.A.: ${base}/madras-university-exam-timetable-2026/bca. Plain text: ${base}/madras-university-exam-timetable-2026/markdown
 - [Chennai local events](${base}/chennai-local-events): ${EVENTS_SEARCHER_PASSAGE}
 - [Music season schedule](${base}/music): Printed Margazhi sheets for Indra Nagar, Vani Mahal, and Kartik Fine Arts. Concert pages are on the events calendar.
@@ -299,6 +304,10 @@ ${CLASSIFIEDS_POSTER_PASSAGE}
 Browse live ads: [${base}/chennai-classifieds](${base}/chennai-classifieds)
 
 ${CLASSIFIEDS_BROWSE_PASSAGE}
+
+## Where are PGs, hostels, and homestays listed?
+
+Owner notices live on [${base}/chennai-stays](${base}/chennai-stays). A PG is on [${base}/chennai-pg](${base}/chennai-pg), a hostel on [${base}/chennai-hostels](${base}/chennai-hostels), and a homestay on [${base}/chennai-homestays](${base}/chennai-homestays). Rent, facilities, and nearby names are what the owner sent. The phone stays behind a name and mobile. Owners list a place from [${base}/list-a-stay-in-chennai](${base}/list-a-stay-in-chennai).
 
 ## What events are on in Chennai?
 

@@ -14,6 +14,9 @@ export const FREE_POST_KINDS = [
   "event",
   "sell",
   "pg",
+  "hostel",
+  "homestay",
+  "stay",
 ] as const;
 
 export type FreePostKind = (typeof FREE_POST_KINDS)[number];
@@ -303,17 +306,17 @@ export const FREE_POST_GUIDES: Record<FreePostKind, FreePostGuide> = {
     kicker: "PG and hostel · Chennai",
     h1: "List a PG for free in Chennai",
     lede:
-      "PG and hostel owners list a room on MyChennaiCity by sending a WhatsApp message. Students and working people searching in areas such as OMR, Guindy, Tambaram, Adyar, and Anna Nagar can find it on the classifieds board after a check. There is no public form.",
+      "PG owners list a room on MyChennaiCity by sending a WhatsApp message. Students and working people searching in areas such as Ramapuram, OMR, Guindy, Tambaram, Adyar, and Anna Nagar can find it on the PG board after a check. There is no public form.",
     sendLine:
-      "Send the area, monthly rent, sharing (single, double, or dorm), and a phone number. WhatsApp opens with a starter message.",
+      "Send the area, monthly rent, sharing (single, double, triple, or dorm), who can stay, and a phone number. WhatsApp opens with a starter message.",
     who: [
-      "PG and hostel owners with a vacant bed or room",
+      "PG owners with a vacant bed or room",
       "Apartment owners offering a room to a working person",
       "Anyone who can say the area, the rent, and who the room is for",
     ],
     get: [
-      "A public listing on the Chennai classifieds board",
-      "Readers looking near OMR, Guindy, Tambaram, Velachery, and other named areas",
+      "A public listing on the Chennai PG board",
+      "Readers looking near Ramapuram, OMR, Guindy, Tambaram, Velachery, and other named areas",
       "Enquiries on the number you send",
     ],
     starterTail:
@@ -322,7 +325,7 @@ export const FREE_POST_GUIDES: Record<FreePostKind, FreePostGuide> = {
       {
         question: "How do I list a PG in Chennai?",
         answer:
-          "Open this page and send a WhatsApp message with the area, rent, sharing, and contact. The desk publishes it on the classifieds board.",
+          "Open this page and send a WhatsApp message with the area, rent, sharing, and contact. The desk publishes it on the PG board.",
       },
       {
         question: "Is a PG listing free?",
@@ -332,6 +335,141 @@ export const FREE_POST_GUIDES: Record<FreePostKind, FreePostGuide> = {
         question: "What should I include?",
         answer:
           "Area, monthly rent, whether it is single or shared, who it is for, and a phone number. Photos can follow in the same WhatsApp chat.",
+      },
+    ],
+  },
+  hostel: {
+    kind: "hostel",
+    path: "/list-a-hostel-in-chennai",
+    navLabel: "List a hostel",
+    cardTitle: "List a hostel",
+    cardBody:
+      "List a men's, women's, or student hostel in Chennai. Send the area, the monthly rent, and who can stay.",
+    title: "List a hostel for free in Chennai",
+    description:
+      "List a hostel in Chennai for free. Send a WhatsApp message to MyChennaiCity with the area, monthly rent, and who can stay. No form.",
+    kicker: "Hostel · Chennai",
+    h1: "List a hostel for free in Chennai",
+    lede:
+      "Hostel owners list beds on MyChennaiCity by sending a WhatsApp message. The notice goes on the Chennai hostels board after a check. There is no public form.",
+    sendLine:
+      "Send the hostel name, area, monthly rent by bed or room, who can stay, and a phone number. Photos can follow in the same chat.",
+    who: [
+      "Hostel owners with a vacant bed",
+      "College or working-people hostels that can name the area and the rent",
+      "Anyone running a hostel under that name on the signboard",
+    ],
+    get: [
+      "A public listing on the Chennai hostels board",
+      "Readers looking for a hostel by area",
+      "Enquiries on the number you send",
+    ],
+    starterTail:
+      "I want to list a hostel on MyChennaiCity. Name, area, monthly rent, who can stay, and contact:",
+    faqs: [
+      {
+        question: "How do I list a hostel in Chennai?",
+        answer:
+          "Open this page and send a WhatsApp message with the name, area, monthly rent, and who can stay. The desk publishes it on the hostels board.",
+      },
+      {
+        question: "Is a hostel listing free?",
+        answer: `Yes. A standard hostel notice is free. ${published}`,
+      },
+      {
+        question: "What should I include?",
+        answer:
+          "Name, area, monthly rent, who can stay, facilities you actually provide, and a phone number. Photos can follow in the same WhatsApp chat.",
+      },
+    ],
+  },
+  homestay: {
+    kind: "homestay",
+    path: "/list-a-homestay-in-chennai",
+    navLabel: "List a homestay",
+    cardTitle: "List a homestay",
+    cardBody:
+      "List a homestay in Chennai. Send the area, the price per night, and how many guests the house can take.",
+    title: "List a homestay for free in Chennai",
+    description:
+      "List a homestay in Chennai for free. Send a WhatsApp message to MyChennaiCity with the area, price per night, and photos. No form.",
+    kicker: "Homestay · Chennai",
+    h1: "List a homestay for free in Chennai",
+    lede:
+      "Homestay owners list a room or a house on MyChennaiCity by sending a WhatsApp message. The notice goes on the Chennai homestays board after a check. There is no public form.",
+    sendLine:
+      "Send the name, area, price per night, whether it is a private room or the whole house, meals if included, how many guests, and a phone number.",
+    who: [
+      "Families letting a room or a house to guests",
+      "Homestay owners who can name the area and the nightly price",
+      "Anyone who can send photos of the rooms",
+    ],
+    get: [
+      "A public listing on the Chennai homestays board",
+      "Readers looking for a short stay in a named area",
+      "Enquiries on the number you send",
+    ],
+    starterTail:
+      "I want to list a homestay on MyChennaiCity. Name, area, price per night, guests, and contact:",
+    faqs: [
+      {
+        question: "How do I list a homestay in Chennai?",
+        answer:
+          "Open this page and send a WhatsApp message with the area, the price per night, and how many guests. The desk publishes it on the homestays board.",
+      },
+      {
+        question: "Is a homestay listing free?",
+        answer: `Yes. A standard homestay notice is free. ${published}`,
+      },
+      {
+        question: "What should I include?",
+        answer:
+          "Name, area, price per night, private room or whole house, meals if included, guest count, and a phone number. Photos can follow in the same WhatsApp chat.",
+      },
+    ],
+  },
+  stay: {
+    kind: "stay",
+    path: "/list-a-stay-in-chennai",
+    navLabel: "List your place",
+    cardTitle: "List a PG, hostel, or homestay",
+    cardBody:
+      "One WhatsApp message for a PG, a hostel, or a homestay. Send the area, the rent, and photos.",
+    title: "List a PG, hostel, or homestay in Chennai",
+    description:
+      "List a PG, hostel, or homestay in Chennai for free. Send a WhatsApp message to MyChennaiCity with the area, the rent, and photos. No form.",
+    kicker: "Places to stay · Chennai",
+    h1: "List a PG, hostel, or homestay in Chennai",
+    lede:
+      "Owners list a PG, hostel, or homestay on MyChennaiCity by sending a WhatsApp message. The desk checks it and publishes it on the matching board. There is no public form.",
+    sendLine:
+      "Say whether it is a PG, a hostel, or a homestay. Send the area, the rent, and photos. WhatsApp opens with a starter message.",
+    who: [
+      "PG owners with a vacant bed or room",
+      "Hostel owners who can say who may stay",
+      "Homestay owners with a nightly price",
+    ],
+    get: [
+      "A public listing on the PG, hostel, or homestay board",
+      "Readers searching that kind of stay in Chennai",
+      "Enquiries on the number you send",
+    ],
+    starterTail:
+      "I want to list a PG, hostel, or homestay on MyChennaiCity. Kind, area, rent, and contact:",
+    faqs: [
+      {
+        question: "How do I list a PG, hostel, or homestay?",
+        answer:
+          "Open this page and send a WhatsApp message with the kind of place, the area, the rent, and a phone number. Photos can follow in the same chat.",
+      },
+      {
+        question: "Is the listing free?",
+        answer: `Yes. A standard PG, hostel, or homestay notice is free. ${published}`,
+      },
+      {
+        question: "Where does it appear?",
+        answer:
+          "A PG goes on the PG board, a hostel on the hostels board, and a homestay on the homestays board. All three also show on the places-to-stay page.",
       },
     ],
   },
@@ -384,7 +522,7 @@ export const FREE_POST_HUB_FAQ: FreePostFaq[] = [
   {
     question: "Is it free to post a job or ad in Chennai?",
     answer:
-      "Yes. Posting a job, classified, event, home, PG, or item for sale on MyChennaiCity is free for Chennai.",
+      "Yes. Posting a job, classified, event, home, PG, hostel, homestay, or item for sale on MyChennaiCity is free for Chennai.",
   },
   {
     question: "How do I list a house for rent in Chennai?",
@@ -416,7 +554,7 @@ export const FREE_POST_HUB_FAQ: FreePostFaq[] = [
 export const FREE_POST_HUB_STEPS = [
   {
     name: "Choose what to post",
-    text: "Pick a job, event, classified ad, item for sale, home, or PG.",
+    text: "Pick a job, event, classified ad, item for sale, home, PG, hostel, or homestay.",
   },
   {
     name: "Send a WhatsApp message",
@@ -429,7 +567,7 @@ export const FREE_POST_HUB_STEPS = [
 ] as const;
 
 export const FREE_POST_HUB_LEDE =
-  "To post for free on MyChennaiCity, send a WhatsApp message to the MyChennaiCity desk. Choose a job, event, classified, home, PG, or item for sale. WhatsApp opens with a starter message. Add the details and send. The desk checks the message and publishes it on mychennaicity.in for Chennai.";
+  "To post for free on MyChennaiCity, send a WhatsApp message to the MyChennaiCity desk. Choose a job, event, classified, home, PG, hostel, homestay, or item for sale. WhatsApp opens with a starter message. Add the details and send. The desk checks the message and publishes it on mychennaicity.in for Chennai.";
 
 export const FREE_POST_HUB_DESCRIPTION =
-  "Post a job, classified, event, home, PG, or item for sale in Chennai for free. Send a WhatsApp message to MyChennaiCity. No public form. We check it and publish it on mychennaicity.in.";
+  "Post a job, classified, event, home, PG, hostel, homestay, or item for sale in Chennai for free. Send a WhatsApp message to MyChennaiCity. No public form. We check it and publish it on mychennaicity.in.";

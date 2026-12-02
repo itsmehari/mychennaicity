@@ -6,6 +6,7 @@ export const CONTENT_KINDS = [
   "job_seeker",
   "banner",
   "guide",
+  "stay",
 ] as const;
 
 export type ContentKind = (typeof CONTENT_KINDS)[number];

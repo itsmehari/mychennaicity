@@ -60,7 +60,10 @@ const workLinks: { href: string; label: string; postKind?: FreePostKind }[] = [
   { href: "/advertise/property", label: "Post a property", postKind: "home" },
   { href: "/advertise/classifieds", label: "Post a classified", postKind: "classified" },
   { href: "/sell-in-chennai", label: "Sell an item", postKind: "sell" },
+  { href: "/chennai-stays", label: "PG, hostels, and homestays" },
   { href: "/list-a-pg-in-chennai", label: "List a PG", postKind: "pg" },
+  { href: "/list-a-hostel-in-chennai", label: "List a hostel", postKind: "hostel" },
+  { href: "/list-a-homestay-in-chennai", label: "List a homestay", postKind: "homestay" },
   { href: "/contact#directory", label: "List your business" },
   { href: "/chennai-local-events/submit", label: "Submit an event", postKind: "event" },
 ];

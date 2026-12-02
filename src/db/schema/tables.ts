@@ -45,6 +45,14 @@ export const classifiedListingStatusEnum = pgEnum("classified_listing_status", [
   "closed",
 ]);
 
+export const stayKindEnum = pgEnum("stay_kind", ["pg", "hostel", "homestay"]);
+
+export const stayListingStatusEnum = pgEnum("stay_listing_status", [
+  "draft",
+  "open",
+  "closed",
+]);
+
 export const whatsappJoinStatusEnum = pgEnum("whatsapp_join_status", [
   "submitted",
   "approved",
@@ -384,6 +392,70 @@ export const classifiedPhoneReveals = pgTable(
   },
   (t) => ({
     listingPhone: uniqueIndex("classified_phone_reveals_listing_phone_uidx").on(
+      t.listingId,
+      t.enquirerPhone,
+    ),
+  }),
+);
+
+/** Owner-supplied PG, hostel, and homestay listings. */
+export const stayListings = pgTable(
+  "stay_listings",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    cityId: uuid("city_id")
+      .notNull()
+      .references(() => cities.id, { onDelete: "restrict" }),
+    slug: text("slug").notNull(),
+    kind: stayKindEnum("kind").notNull(),
+    title: text("title").notNull(),
+    summary: text("summary").notNull(),
+    body: text("body").notNull(),
+    /** Men, Women, or All — only when the owner said so. */
+    audience: text("audience"),
+    locationLabel: text("location_label"),
+    areaHubSlug: text("area_hub_slug"),
+    nearby: jsonb("nearby").$type<string[] | null>(),
+    facilities: jsonb("facilities").$type<string[] | null>(),
+    /** `{ label, amountInr, period: "month" | "night" }` lines the owner sent. */
+    rates: jsonb("rates").$type<
+      { label: string; amountInr: number; period: "month" | "night" }[] | null
+    >(),
+    contactPhone: text("contact_phone"),
+    contactPhoneGated: boolean("contact_phone_gated").notNull().default(true),
+    imageUrls: jsonb("image_urls").$type<string[] | null>(),
+    featured: boolean("featured").notNull().default(false),
+    status: stayListingStatusEnum("status").notNull().default("draft"),
+    publishedAt: timestamp("published_at", { withTimezone: true }),
+    expiresAt: timestamp("expires_at", { withTimezone: true }),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => ({
+    citySlug: uniqueIndex("stay_listings_city_slug_uidx").on(t.cityId, t.slug),
+    cityKindStatus: index("stay_listings_city_kind_status_idx").on(
+      t.cityId,
+      t.kind,
+      t.status,
+    ),
+  }),
+);
+
+/** Name and mobile collected before a gated stay contact is shown. */
+export const stayPhoneReveals = pgTable(
+  "stay_phone_reveals",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    listingId: uuid("listing_id")
+      .notNull()
+      .references(() => stayListings.id, { onDelete: "cascade" }),
+    enquirerPhone: text("enquirer_phone").notNull(),
+    enquirerName: text("enquirer_name"),
+    followedUpAt: timestamp("followed_up_at", { withTimezone: true }),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => ({
+    listingPhone: uniqueIndex("stay_phone_reveals_listing_phone_uidx").on(
       t.listingId,
       t.enquirerPhone,
     ),

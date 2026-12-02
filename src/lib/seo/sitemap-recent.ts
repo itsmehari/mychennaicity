@@ -71,6 +71,10 @@ const DAILY_HUB_PATHS = [
  * Dates below are when the page was shipped or last rewritten, not “today”.
  */
 export const RECENT_LAUNCH_PATHS: { path: string; lastModified: string }[] = [
+  { path: "/chennai-stays", lastModified: "2026-12-02" },
+  { path: "/chennai-pg", lastModified: "2026-12-02" },
+  { path: "/chennai-hostels", lastModified: "2026-12-02" },
+  { path: "/chennai-homestays", lastModified: "2026-12-02" },
   { path: "/music", lastModified: "2026-11-26" },
   { path: "/music/llms.txt", lastModified: "2026-11-26" },
   { path: "/chennai-today-tamil", lastModified: "2026-08-14" },
