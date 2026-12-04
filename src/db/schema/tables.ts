@@ -575,3 +575,22 @@ export const goldRateSnapshots = pgTable(
     ),
   }),
 );
+
+/** Email or Indian mobile left before a gated guide PDF downloads. */
+export const guideDownloadLeads = pgTable(
+  "guide_download_leads",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    assetSlug: text("asset_slug").notNull(),
+    email: text("email"),
+    phoneE164: text("phone_e164"),
+    locale: text("locale").notNull().default("en"),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => ({
+    assetCreated: index("guide_download_leads_asset_created_idx").on(
+      t.assetSlug,
+      t.createdAt,
+    ),
+  }),
+);

@@ -46,6 +46,13 @@ import {
   SWM_RULES_AEO_SECTION_ID,
   isSwmRulesArticleSlug,
 } from "@/content/civic-swm/swm-rules-aeo";
+import {
+  BUTTER_GUIDE_AEO_ID,
+  BUTTER_GUIDE_KEYWORDS,
+  butterGuideHowToJsonLd,
+  butterGuideLocale,
+  isButterGuideSlug,
+} from "@/content/guides/homemade-butter-chennai";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -128,6 +135,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
           ? [heroAbsolute]
           : [defaultOgImageAbsoluteUrl()],
     },
+    ...(isButterGuideSlug(article.slug)
+      ? {
+          keywords: BUTTER_GUIDE_KEYWORDS,
+          category: "Consumer",
+        }
+      : {}),
   };
 }
 
@@ -143,17 +156,23 @@ export default async function ArticlePage({ params }: Props) {
     summaryLead && summaryLead !== dekTrim,
   );
   const swmSpeakable = isSwmRulesArticleSlug(article.slug);
+  const butterGuide = isButterGuideSlug(article.slug);
+  const speakableExtraSelectors = [
+    ...(swmSpeakable ? ['[data-speakable="swm-aeo-answer"]'] : []),
+    ...(butterGuide ? ['[data-speakable="butter-aeo-answer"]'] : []),
+  ];
   const newsLd = isReaderListingSlug(article.slug)
     ? buildReaderListingWebPageJsonLd(article)
     : buildNewsArticleJsonLd(article, {
         speakableSummaryLead,
-        speakableExtraSelectors: swmSpeakable
-          ? ['[data-speakable="swm-aeo-answer"]']
+        speakableExtraSelectors: speakableExtraSelectors.length
+          ? speakableExtraSelectors
           : undefined,
       });
   const reportBody = article.reportBody ?? article.body;
   const analysisBody = article.analysisBody ?? "";
-  const showToc = shouldShowArticleToc(reportBody, analysisBody) || swmSpeakable;
+  const showToc =
+    shouldShowArticleToc(reportBody, analysisBody) || swmSpeakable || butterGuide;
   const tocEntries = buildArticleTocEntries(reportBody, analysisBody);
   const tocEntriesWithAeo = swmSpeakable
     ? [
@@ -164,7 +183,19 @@ export default async function ArticlePage({ params }: Props) {
         },
         ...tocEntries,
       ]
-    : tocEntries;
+    : butterGuide
+      ? [
+          {
+            level: 2 as const,
+            text:
+              butterGuideLocale(article.slug) === "ta"
+                ? "விலை தேதி"
+                : "When these milk prices were checked",
+            domId: BUTTER_GUIDE_AEO_ID,
+          },
+          ...tocEntries,
+        ]
+      : tocEntries;
   const reportAnchors = extractMarkdownOutline(reportBody).map((o) => ({
     level: o.level,
     id: `report-${o.baseId}`,
@@ -181,10 +212,15 @@ export default async function ArticlePage({ params }: Props) {
     category: article.category,
     topicHref,
   });
-  const extraLd = buildArticleSupplementalJsonLd(article, {
-    articleUrl,
-    reportBody,
-  });
+  const extraLd = [
+    ...buildArticleSupplementalJsonLd(article, {
+      articleUrl,
+      reportBody,
+    }),
+    ...(butterGuide
+      ? [butterGuideHowToJsonLd(butterGuideLocale(article.slug), articleUrl)]
+      : []),
+  ];
   const tocItemListLd =
     showToc && tocEntriesWithAeo.length > 0
       ? buildArticleSectionItemListJsonLd(articleUrl, tocEntriesWithAeo)

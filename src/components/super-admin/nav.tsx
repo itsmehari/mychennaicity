@@ -103,6 +103,12 @@ const items: Item[] = [
     group: "Publish",
     active: (pathname) => pathname.startsWith("/super-admin/job-call-requests"),
   },
+  {
+    href: "/super-admin/guide-downloads",
+    label: "Guide downloads",
+    group: "Publish",
+    active: (pathname) => pathname.startsWith("/super-admin/guide-downloads"),
+  },
 ];
 
 function linkClass(on: boolean, compact: boolean): string {

@@ -5,6 +5,11 @@ import {
 } from "@/lib/article-hero-image";
 import { chennaiZones } from "@/lib/chennai-zones";
 import { isSwmRulesArticleSlug } from "@/content/civic-swm/swm-rules-aeo";
+import {
+  BUTTER_GUIDE_KEYWORDS,
+  BUTTER_PRICES_CHECKED_ON,
+  isButterGuideSlug,
+} from "@/content/guides/homemade-butter-chennai";
 import { getSiteUrl } from "@/lib/env";
 import { normalizeAreaHubSlug } from "@/lib/news-area-hint";
 import { articleInLanguage } from "@/lib/seo/article-language";
@@ -106,6 +111,12 @@ export function buildNewsArticleJsonLd(
     article.category != null && article.category.trim()
       ? [article.category.trim(), "Chennai", "Tamil Nadu", "Greater Chennai"]
       : ["Chennai", "Tamil Nadu", "Greater Chennai"];
+  if (isButterGuideSlug(article.slug)) {
+    for (const word of BUTTER_GUIDE_KEYWORDS) {
+      if (!keywords.includes(word)) keywords.push(word);
+    }
+    keywords.push(`prices checked ${BUTTER_PRICES_CHECKED_ON}`);
+  }
 
   const author = (() => {
     const byline = article.authorByline?.trim();
@@ -222,6 +233,16 @@ export function buildNewsArticleJsonLd(
       {
         "@type": "Thing",
         name: "Tamil Nadu IAS cadre transfer and posting order",
+      },
+    ];
+  } else if (isButterGuideSlug(article.slug)) {
+    newsArticle.about = [
+      { "@type": "Thing", name: "Homemade butter" },
+      { "@type": "Thing", name: "Non-homogenized milk in Chennai" },
+      {
+        "@type": "Place",
+        name: "Chennai",
+        address: { "@type": "PostalAddress", addressLocality: "Chennai", addressRegion: "Tamil Nadu", addressCountry: "IN" },
       },
     ];
   } else if (isSwmRulesArticleSlug(article.slug)) {

@@ -475,6 +475,8 @@
     "db:seed:easwari-startup-peravai-october-2026:live": "tsx scripts/seed-easwari-startup-peravai-october-2026.ts --live",
     "db:seed:gst-rules-december-1-2026": "tsx scripts/seed-gst-rules-december-1-2026.ts",
     "db:seed:gst-rules-december-1-2026:live": "tsx scripts/seed-gst-rules-december-1-2026.ts --live",
+    "db:seed:homemade-butter-chennai": "tsx scripts/seed-homemade-butter-chennai.ts",
+    "db:seed:homemade-butter-chennai:live": "tsx scripts/seed-homemade-butter-chennai.ts --live",
     "db:seed:tn-building-plan-third-party-october-2026": "tsx scripts/seed-tn-building-plan-third-party-approval-october-2026.ts",
     "db:seed:tn-building-plan-third-party-october-2026:live": "tsx scripts/seed-tn-building-plan-third-party-approval-october-2026.ts --live",
     "db:seed:bni-vetri-crore-mindset-november-2026": "tsx scripts/seed-bni-vetri-crore-mindset-november-2026.ts",

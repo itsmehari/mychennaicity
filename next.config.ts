@@ -1,6 +1,11 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  outputFileTracingIncludes: {
+    "/api/downloads/homemade-butter-mistakes": [
+      "./private/downloads/homemade-butter-20-mistakes-tamil.pdf",
+    ],
+  },
   async headers() {
     return [
       {

@@ -51,6 +51,8 @@ import { OfficialDocumentBanner } from "./official-document-banner";
 import { SwmRulesAeoSection } from "./swm-rules-aeo-section";
 import { ArticleChennaiContextCluster } from "./article-chennai-context-cluster";
 import { isSwmRulesArticleSlug } from "@/content/civic-swm/swm-rules-aeo";
+import { isButterGuideSlug } from "@/content/guides/homemade-butter-chennai";
+import { ButterGuideShelf } from "./butter-guide-shelf";
 import { readArticleCountdown } from "@/lib/article-countdown";
 import { isTamilArticleSlug } from "@/lib/seo/article-language";
 
@@ -177,6 +179,14 @@ export async function EditorialArticle({
     <SwmRulesAeoSection slug={article.slug} />
   ) : null;
 
+  const butterShelf = isButterGuideSlug(article.slug) ? (
+    <ButterGuideShelf
+      slug={article.slug}
+      title={article.title}
+      summary={article.summary ?? article.dek ?? article.title}
+    />
+  ) : null;
+
   const alsoReadArticle = relatedRows[0] ?? null;
   const alsoReadLabel = isTamilArticleSlug(article.slug)
     ? "இதையும் படிக்க:"
@@ -187,6 +197,7 @@ export async function EditorialArticle({
 
   const mainBody = (
     <>
+      {butterShelf}
       {swmAeoBlock}
       <section className="civic-body-section" aria-labelledby="report-heading">
         <span className="civic-body-section__label">Report</span>
