@@ -79,6 +79,10 @@ export const SWM_RULES_SERIES_LINKS: SwmRulesRelatedLink[] = [
     slug: "chennai-ngt-gcc-wet-dry-waste-separate-collection-days",
     title: "NGT direction on wet and dry waste collection days",
   },
+  {
+    slug: "gcc-source-segregation-fines-698-december-2026",
+    title: "Source-segregation fines: ₹24.63 lakh and the ₹58.80 lakh quarter",
+  },
 ];
 
 const BY_SLUG: Record<string, SwmRulesAeoContent> = {
@@ -208,6 +212,32 @@ const BY_SLUG: Record<string, SwmRulesAeoContent> = {
         term: "What this page is not",
         definition:
           "Not a finding of wrongdoing against any vendor, concessionaire or official. Prefer primary GCC orders and notices for authoritative text.",
+      },
+    ],
+  },
+
+  "gcc-source-segregation-fines-698-december-2026": {
+    slug: "gcc-source-segregation-fines-698-december-2026",
+    directAnswer:
+      "From 1 November to 3 December 2026, Greater Chennai Corporation reported fines of ₹24.63 lakh on 698 households and establishments for failing to segregate waste at source. A separate release for 1 September to 30 November reported ₹58.80 lakh from 2,929 cases. November falls in both windows, so the two amounts stay in separate columns.",
+    contextParagraphs: [
+      "The December note also says 71,265 dry-waste bags and an equal number of stickers went out, and that conservancy workers in all 200 wards are to collect only segregated waste. The September–November release splits the ₹58.80 lakh across houses, apartments, shops, and bulk waste generators. The ₹24.63 lakh note does not.",
+    ],
+    facts: [
+      {
+        term: "1 November–3 December",
+        definition:
+          "₹24.63 lakh on 698 premises. No category split in the reports of that note. Dividing the total gives about ₹3,529 a case, which is arithmetic, not a printed slab.",
+      },
+      {
+        term: "1 September–30 November",
+        definition:
+          "₹58.80 lakh from 2,929 cases: 105 houses (₹1.05 lakh), 29 apartments (₹1.95 lakh), 519 bulk generators (₹25.95 lakh), 709 shops for mixed handover (₹14.18 lakh), and 1,567 shops without two bins (₹15.67 lakh).",
+      },
+      {
+        term: "What this page is not",
+        definition:
+          "Not a challan. A ward notice or a receipt is the record for a particular premises. Do not add ₹24.63 lakh to ₹58.80 lakh.",
       },
     ],
   },
