@@ -9,6 +9,7 @@ import {
   SUBHASREE_MAHA_UTSAVAM_EVENT_SLUG,
 } from "@/content/music/artists/subhasree-thanikachalam";
 import { sreeranjaneKaushik } from "@/content/music/artists/sreeranjane-kaushik";
+import { shrutheRaammohan } from "@/content/music/artists/shruthe-raammohan";
 import { concertEventDescription, concertEventTitle } from "@/content/music/event-copy";
 import {
   artistAnswer,
@@ -51,7 +52,7 @@ describe("music artists", () => {
         .filter((slug): slug is string => Boolean(slug)),
     );
     expect(new Set(eventSlugs).size).toBe(eventSlugs.length);
-    expect(eventSlugs).toHaveLength(67);
+    expect(eventSlugs).toHaveLength(71);
     expect(artistForEventSlug(eventSlugs[0])?.slug).toBe("charumathi-raghuraman");
     expect(getMusicArtist("jayanthi-kumaresh")?.name).toBe("Dr Jayanthi Kumaresh");
   });
@@ -335,6 +336,64 @@ describe("music artists", () => {
     expect(json).not.toContain("endDate");
     expect(musicSitemapEntries().map((entry) => entry.path)).toContain(
       "/music/artist/subhasree-thanikachalam",
+    );
+  });
+
+  it("keeps Shruthe Raammohan’s five printed lines and leaves the untimed festival off the calendar", () => {
+    expect(shrutheRaammohan.concerts).toHaveLength(5);
+    expect(shrutheRaammohan.name).toBe("Shruthe Raammohan");
+    expect(shrutheRaammohan.role).toBe("Dance");
+    expect(shrutheRaammohan.ticketUrl).toBeNull();
+    expect(shrutheRaammohan.summary).toContain("MARGAZHI");
+    expect(shrutheRaammohan.summary).toContain("Tirupugazh");
+    const listed = shrutheRaammohan.concerts.filter((concert) => concert.eventSlug);
+    expect(listed).toHaveLength(4);
+    expect(listed.every((concert) => concert.city === "Chennai")).toBe(true);
+    expect(listed.every((concert) => concert.withLine === null)).toBe(true);
+    const chinta = shrutheRaammohan.concerts.find((concert) => concert.id === "chinta");
+    expect(chinta?.eventSlug).toBeNull();
+    expect(chinta?.startHour).toBeNull();
+    expect(chinta?.venueName).toBe("Art Kin Centre");
+    expect(chinta?.note).toContain("DEC 11 - 13");
+    expect(chinta?.note).toContain("Curator");
+    const vizha = shrutheRaammohan.concerts.find(
+      (concert) => concert.id === "isai-natya-nataka-vizha",
+    );
+    expect(vizha?.startHour).toBe(13);
+    expect(vizha?.startMinute).toBe(0);
+    expect(vizha?.venueName).toBe("Narada Gana Sabha");
+    expect(vizha?.note).toContain("Solo Performance");
+    const mylapore = shrutheRaammohan.concerts.find(
+      (concert) => concert.id === "mylapore-festival",
+    );
+    expect(mylapore?.title).toContain("Tirupugazh");
+    expect(mylapore?.startHour).toBe(20);
+    expect(mylapore?.venueName).toBe("Kapali Temple");
+    expect(mylapore?.localityLabel).toBe("Mylapore");
+    expect(mylapore?.note).toContain("Group Production");
+    const tag = shrutheRaammohan.concerts.find((concert) => concert.id === "brahma-gana-sabha");
+    expect(tag?.venueName).toBe("P S Tag Auditorium");
+    expect(tag?.startHour).toBe(19);
+    expect(tag?.startMinute).toBe(30);
+    const yuva = shrutheRaammohan.concerts.find((concert) => concert.id === "yuva-kala-vaibhavam");
+    expect(yuva?.venueName).toBe("Bharat Kalachar");
+    expect(yuva?.startHour).toBe(19);
+    expect(yuva?.startMinute).toBe(15);
+    expect(yuva?.note).toContain("Group Performance");
+    const description = concertEventDescription(shrutheRaammohan, vizha!);
+    expect(description).toContain("does not print a ticket link");
+    expect(description).toContain("does not print a street");
+    expect(description).toContain("Solo Performance");
+    expect(description).not.toMatch(/₹/);
+    expect(artistAnswer(shrutheRaammohan)).toContain("5 Chennai concert dates");
+    expect(artistAnswer(shrutheRaammohan)).toContain("11 December 2026");
+    expect(artistAnswer(shrutheRaammohan)).toContain("17 January 2027");
+    const json = JSON.stringify(buildMusicArtistJsonLd(shrutheRaammohan));
+    expect(json).not.toContain("streetAddress");
+    expect(json).not.toContain("Offer");
+    expect(json).not.toContain("endDate");
+    expect(musicSitemapEntries().map((entry) => entry.path)).toContain(
+      "/music/artist/shruthe-raammohan",
     );
   });
 });

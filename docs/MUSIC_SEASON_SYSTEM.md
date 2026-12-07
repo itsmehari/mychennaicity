@@ -2,13 +2,14 @@
 
 This is the only music-season plan file. The prompts, the progress lines, and the version log are in this document. Do not open a second plan.
 
-Current version: **1.12**  
-Last updated: **2026-12-01 14:20 IST**
+Current version: **1.13**  
+Last updated: **2026-12-07 09:10 IST**
 
 ## Version log
 
 Add a new row at the top when this file changes. Bump the minor number for a prompt or a progress note. Bump the major number when the file is restructured.
 
+- **1.13** — 2026-12-07 09:10 IST — Shruthe Raammohan’s Margazhi schedule is `/music/artist/shruthe-raammohan`. Five lines. 11–13 Dec prints no clock time and stays on the artist page. Four timed lines are event rows.
 - **1.12** — 2026-12-01 14:20 IST — Subhasree Thanikachalam’s music season card is `/music/artist/subhasree-thanikachalam`. Nine lines. Only 11 Dec and 19 Dec print a start. 11 Dec links the existing Margazhi Maha Utsavam row and is not reseeded. The other seven dates stay on the artist page.
 - **1.11** — 2026-11-27 15:16 IST — Kiran & Nivi’s artist page is `/music/artist/sai-sisters-kiran-nivi`. `/music/artist/kiran-nivi` redirects there.
 - **1.10** — 2026-11-27 15:00 IST — Kiran & Nivi, Sai Sisters, have an artist page at `/music/artist/kiran-nivi`. The sheet prints ten lines. Mumbai and the 26 December MDND line (Location TBD, no hall) stay on that page. Eight Chennai lines are event rows.
@@ -32,6 +33,7 @@ Add a new row at the top when this file changes. Bump the minor number for a pro
 Record a published page here and under the prompt that supplied the facts.
 
 - No season page from these prompts has been published yet. The live artist sheets, sabha page, and concert rows listed below were published before this file.
+- **2026-12-07:** Shruthe Raammohan — `/music/artist/shruthe-raammohan`. Five lines from the Margazhi schedule 2026 - 27. The header prints MARGAZHI. 11–13 December, Chinta at Art Kin Centre, prints no clock time and stays on the artist page. Four timed lines are event rows.
 - **2026-12-01:** Subhasree Thanikachalam — `/music/artist/subhasree-thanikachalam`. Nine lines from her 2026 - 27 card. 19 December at Vani Mahal, 9 am, is the new event row. 11 December links the Margazhi Maha Utsavam listing. Seven lines print no start time and stay on the artist page.
 - **2026-11-27:** Kiran & Nivi, Sai Sisters — `/music/artist/sai-sisters-kiran-nivi`. Eight Chennai dates from the Margazhi Concert Schedule 2026-2027. Mumbai and the unplaced MDND line stay on the artist page.
 

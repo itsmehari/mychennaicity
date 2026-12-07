@@ -110,6 +110,8 @@
     "db:seed:event:kiran-nivi-margazhi:live": "tsx scripts/seed-event-kiran-nivi-margazhi-2026.ts --live",
     "db:seed:event:subhasree-thanikachalam": "tsx scripts/seed-event-subhasree-thanikachalam-2026.ts",
     "db:seed:event:subhasree-thanikachalam:live": "tsx scripts/seed-event-subhasree-thanikachalam-2026.ts --live",
+    "db:seed:event:shruthe-raammohan-margazhi": "tsx scripts/seed-event-shruthe-raammohan-margazhi-2026.ts",
+    "db:seed:event:shruthe-raammohan-margazhi:live": "tsx scripts/seed-event-shruthe-raammohan-margazhi-2026.ts --live",
     "db:seed:event:music-season-sheets": "tsx scripts/seed-event-music-season-sheets-2026.ts",
     "db:seed:event:music-season-sheets:live": "tsx scripts/seed-event-music-season-sheets-2026.ts --live",
     "db:seed:event:roots-resonance-gems-margazhi": "tsx scripts/seed-event-roots-resonance-gems-margazhi-november-2026.ts",
