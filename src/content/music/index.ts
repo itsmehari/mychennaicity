@@ -5,6 +5,7 @@ import { ramanaBalachandran } from "@/content/music/artists/ramana-balachandran"
 import { spoorthiRao } from "@/content/music/artists/spoorthi-rao";
 import { sreeranjaneKaushik } from "@/content/music/artists/sreeranjane-kaushik";
 import { shrutheRaammohan } from "@/content/music/artists/shruthe-raammohan";
+import { subhashreeSivaramakrishna } from "@/content/music/artists/subhashree-sivaramakrishna";
 import { subhasreeThanikachalam } from "@/content/music/artists/subhasree-thanikachalam";
 import { musicAcademy } from "@/content/music/sabhas/music-academy";
 import {
@@ -29,6 +30,7 @@ const ARTISTS: MusicArtist[] = [
   sreeranjaneKaushik,
   subhasreeThanikachalam,
   shrutheRaammohan,
+  subhashreeSivaramakrishna,
 ];
 
 const SABHAS: MusicSabha[] = [musicAcademy];

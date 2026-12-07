@@ -10,6 +10,7 @@ import {
 } from "@/content/music/artists/subhasree-thanikachalam";
 import { sreeranjaneKaushik } from "@/content/music/artists/sreeranjane-kaushik";
 import { shrutheRaammohan } from "@/content/music/artists/shruthe-raammohan";
+import { subhashreeSivaramakrishna } from "@/content/music/artists/subhashree-sivaramakrishna";
 import { concertEventDescription, concertEventTitle } from "@/content/music/event-copy";
 import {
   artistAnswer,
@@ -52,7 +53,7 @@ describe("music artists", () => {
         .filter((slug): slug is string => Boolean(slug)),
     );
     expect(new Set(eventSlugs).size).toBe(eventSlugs.length);
-    expect(eventSlugs).toHaveLength(71);
+    expect(eventSlugs).toHaveLength(103);
     expect(artistForEventSlug(eventSlugs[0])?.slug).toBe("charumathi-raghuraman");
     expect(getMusicArtist("jayanthi-kumaresh")?.name).toBe("Dr Jayanthi Kumaresh");
   });
@@ -394,6 +395,61 @@ describe("music artists", () => {
     expect(json).not.toContain("endDate");
     expect(musicSitemapEntries().map((entry) => entry.path)).toContain(
       "/music/artist/shruthe-raammohan",
+    );
+  });
+
+  it("keeps Dr. Subhashree Sivaramakrishna’s printed lines and leaves the TBA date off the calendar", () => {
+    expect(subhashreeSivaramakrishna.concerts).toHaveLength(33);
+    expect(subhashreeSivaramakrishna.name).toBe("Dr. Subhashree Sivaramakrishna");
+    expect(subhashreeSivaramakrishna.role).toBe("Violin");
+    expect(subhashreeSivaramakrishna.ticketUrl).toBeNull();
+    const listed = subhashreeSivaramakrishna.concerts.filter((concert) => concert.eventSlug);
+    expect(listed).toHaveLength(32);
+    expect(listed.every((concert) => concert.city === "Chennai")).toBe(true);
+    const tba = subhashreeSivaramakrishna.concerts.find(
+      (concert) => concert.id === "amrithavarshini",
+    );
+    expect(tba?.eventSlug).toBeNull();
+    expect(tba?.startHour).toBeNull();
+    expect(tba?.venueName).toBe("Arkay Convention Center");
+    expect(tba?.note).toContain("TBA");
+    const opening = subhashreeSivaramakrishna.concerts[0];
+    expect(opening?.startHour).toBe(17);
+    expect(opening?.withLine).toBe("Vid. Harihara Subramanian – Veena");
+    expect(opening?.title).toBe("Shrotovaham");
+    const rr = subhashreeSivaramakrishna.concerts.find((concert) => concert.id === "rr-sabha");
+    expect(rr?.startHour).toBe(14);
+    expect(rr?.startMinute).toBe(20);
+    const arun = subhashreeSivaramakrishna.concerts.find(
+      (concert) => concert.id === "periyava-arun",
+    );
+    const supriya = subhashreeSivaramakrishna.concerts.find(
+      (concert) => concert.id === "periyava-supriya",
+    );
+    expect(arun?.startHour).toBe(7);
+    expect(arun?.startMinute).toBe(15);
+    expect(arun?.withLine).toBe("Dr. V.K. Arun");
+    expect(supriya?.startHour).toBe(8);
+    expect(supriya?.withLine).toBe("Vid. Supriya Raja");
+    expect(supriya?.venueName).toBe("Periyava Kovil");
+    const closing = subhashreeSivaramakrishna.concerts.at(-1);
+    expect(closing?.title).toBe("Paddhati");
+    expect(closing?.startHour).toBe(15);
+    expect(closing?.startMinute).toBe(30);
+    const description = concertEventDescription(subhashreeSivaramakrishna, opening!);
+    expect(description).toContain("does not print a ticket link");
+    expect(description).toContain("does not print a street");
+    expect(description).toContain("Vid. Harihara Subramanian");
+    expect(description).not.toMatch(/₹/);
+    expect(artistAnswer(subhashreeSivaramakrishna)).toContain("33 Chennai concert dates");
+    expect(artistAnswer(subhashreeSivaramakrishna)).toContain("7 December 2026");
+    expect(artistAnswer(subhashreeSivaramakrishna)).toContain("10 January 2027");
+    const json = JSON.stringify(buildMusicArtistJsonLd(subhashreeSivaramakrishna));
+    expect(json).not.toContain("streetAddress");
+    expect(json).not.toContain("Offer");
+    expect(json).not.toContain("endDate");
+    expect(musicSitemapEntries().map((entry) => entry.path)).toContain(
+      "/music/artist/subhashree-sivaramakrishna",
     );
   });
 });
