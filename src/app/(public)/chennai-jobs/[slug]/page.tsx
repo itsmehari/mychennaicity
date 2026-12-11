@@ -9,10 +9,11 @@ import {
   interiorMainClassName,
 } from "@/components/site/interior-chrome";
 import { JobDetailResumeDoctorStrip } from "@/components/jobs/job-detail-resumedoctor-strip";
+import { JobDetailSidePeek } from "@/components/jobs/job-detail-side-peek";
 import { JobDetailWhatsAppCommunityStrip } from "@/components/jobs/job-detail-whatsapp-community-strip";
 import { FeaturedJobsRail } from "@/components/jobs/featured-jobs-rail";
 import { JobPostingDetail } from "@/components/jobs/job-posting-detail";
-import { extractEmployerPhoneFromApplyUrl } from "@/lib/jobs/job-call-phone";
+import { extractEmployerPhoneForJob } from "@/lib/jobs/job-call-phone";
 import { ChennaiJobsHubSafety } from "@/components/jobs/chennai-jobs-hub-sections";
 import { JobsDetailBackLink } from "@/components/jobs/chennai-jobs-detail-parts";
 import { getOpenJobPostingWithEmployerBySlug } from "@/domains/jobs";
@@ -198,7 +199,10 @@ export default async function ChennaiJobDetailPage({ params }: Props) {
     isTel || isMailto || isContactForm
       ? ({} as const)
       : ({ target: "_blank", rel: "noopener noreferrer" } as const);
-  const employerPhone = extractEmployerPhoneFromApplyUrl(applyHref);
+  const employerPhone = extractEmployerPhoneForJob({
+    applicationUrl: applyHref,
+    body: row.job.body,
+  });
 
   return (
     <>
@@ -229,11 +233,6 @@ export default async function ChennaiJobDetailPage({ params }: Props) {
             { label: row.job.title },
           ]}
         />
-        <JobDetailWhatsAppCommunityStrip />
-        <JobDetailResumeDoctorStrip
-          audience="employer-job"
-          isWhatsAppApply={isWhatsApp}
-        />
         <ContentEngagementScope kind="job" slug={row.job.slug}>
         <JobPostingDetail
           row={row}
@@ -250,6 +249,16 @@ export default async function ChennaiJobDetailPage({ params }: Props) {
                   label: tamil ? "Read in English" : "தமிழில் படிக்க",
                 }
               : null
+          }
+        />
+        <JobDetailSidePeek
+          group={<JobDetailWhatsAppCommunityStrip peek />}
+          resume={
+            <JobDetailResumeDoctorStrip
+              peek
+              audience="employer-job"
+              isWhatsAppApply={isWhatsApp}
+            />
           }
         />
         </ContentEngagementScope>

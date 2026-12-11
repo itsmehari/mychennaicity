@@ -9,6 +9,7 @@ import {
   interiorMainClassName,
 } from "@/components/site/interior-chrome";
 import { JobDetailResumeDoctorStrip } from "@/components/jobs/job-detail-resumedoctor-strip";
+import { JobDetailSidePeek } from "@/components/jobs/job-detail-side-peek";
 import { JobSeekerPostDetail } from "@/components/jobs/job-seeker-post-detail";
 import { ChennaiSeekersHubSafety } from "@/components/jobs/chennai-seekers-hub-sections";
 import { JobsDetailBackLink } from "@/components/jobs/chennai-jobs-detail-parts";
@@ -103,9 +104,11 @@ export default async function ChennaiJobSeekerDetailPage({ params }: Props) {
             { label: post.title },
           ]}
         />
-        <JobDetailResumeDoctorStrip audience="job-seeker" />
         <ContentEngagementScope kind="job_seeker" slug={post.slug}>
           <JobSeekerPostDetail post={post} />
+          <JobDetailSidePeek
+            resume={<JobDetailResumeDoctorStrip peek audience="job-seeker" />}
+          />
         </ContentEngagementScope>
         <ChennaiSeekersHubSafety />
         <JobsDetailBackLink href={CHENNAI_JOBS_LOOKING_PATH} label="All looking-for-work profiles" />

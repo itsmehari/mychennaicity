@@ -16,6 +16,31 @@ export function extractEmployerPhoneFromApplyUrl(
   return null;
 }
 
+/** First `tel:` link in listing text. Bare digits are ignored. */
+export function extractTelLinkPhone(
+  text: string | null | undefined,
+): string | null {
+  if (!text) return null;
+  const tel = text.match(/tel:\+?(?:91)?(\d{10})\b/i);
+  if (!tel) return null;
+  return normalizeIndianMobile(tel[1]);
+}
+
+/**
+ * Call button number. A tel: or WhatsApp apply link wins.
+ * An email apply link also unlocks Call when the body has a tel: link.
+ */
+export function extractEmployerPhoneForJob(input: {
+  applicationUrl: string | null | undefined;
+  body?: string | null;
+}): string | null {
+  const fromUrl = extractEmployerPhoneFromApplyUrl(input.applicationUrl);
+  if (fromUrl) return fromUrl;
+  const url = input.applicationUrl?.trim() ?? "";
+  if (!/^mailto:/i.test(url)) return null;
+  return extractTelLinkPhone(input.body);
+}
+
 /** Seeker contact mobile from stored fields. */
 export function extractSeekerContactPhone(post: {
   contactPhone: string | null;

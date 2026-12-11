@@ -955,10 +955,13 @@
 
 .mcc-jobs-detail__hero {
   margin-top: 0.5rem;
-  border: 1px solid #dbeee8;
   border-radius: 20px;
-  padding: 1.25rem 1.5rem;
-  background: linear-gradient(135deg, #f5fffb 0%, #ffffff 70%);
+}
+
+@media (max-width: 639px) {
+  .mcc-jobs-detail__hero {
+    padding: 1.125rem 1rem;
+  }
 }
 
 @media (min-width: 640px) {
@@ -995,10 +998,11 @@
 
 .mcc-jobs-detail__title {
   margin-top: 0.35rem;
-  font-size: clamp(1.5rem, 3.5vw, 2rem);
-  line-height: 1.2;
+  font-size: clamp(1.35rem, 3.5vw, 2rem);
+  line-height: 1.25;
   font-weight: 700;
   color: var(--mcj-text);
+  overflow-wrap: anywhere;
 }
 
 .mcc-jobs-detail__meta {
@@ -1006,6 +1010,7 @@
   font-size: 0.875rem;
   line-height: 1.55;
   color: var(--mcj-muted);
+  overflow-wrap: anywhere;
 }
 
 .mcc-jobs-detail__pay {
@@ -1124,8 +1129,10 @@
 
 .mcc-jobs-detail__glance-row dd {
   flex: 1;
+  min-width: 0;
   font-weight: 600;
   color: var(--mcj-text);
+  overflow-wrap: anywhere;
 }
 
 .mcc-jobs-detail__apply-band {
@@ -1545,6 +1552,12 @@
   color: #fff;
 }
 
+.mcc-jobs-detail__hero .mcc-jobs-detail__pay-badge {
+  color: #d9ffe8;
+  background: rgba(20, 108, 67, 0.55);
+  border-color: transparent;
+}
+
 .mcc-jobs-detail__glance {
   border-radius: 22px;
 }
@@ -1567,7 +1580,7 @@
 }
 
 .mcc-jobs-detail__apply-band p,
-.mcc-jobs-detail__cta-hint {
+.mcc-jobs-detail__apply-band .mcc-jobs-detail__cta-hint {
   color: rgba(255, 255, 255, 0.75);
 }
 
@@ -1602,5 +1615,87 @@
   .mcc-jobs-detail__title,
   .mcc-jobs-detail__apply-band h2 {
     color: #fff;
+  }
+}
+
+/* Right-edge peek: WhatsApp group and résumé offer stay off the first screen. */
+.job-side-peek {
+  position: fixed;
+  z-index: 45;
+  top: calc(var(--site-header-offset, 4.25rem) + 3.25rem);
+  right: 0;
+  display: flex;
+  align-items: flex-start;
+  max-width: calc(100vw - 0.5rem);
+}
+
+.job-side-peek__panels {
+  display: flex;
+}
+
+.job-side-peek__panel {
+  flex: 0 1 auto;
+  min-width: 0;
+  width: min(22.5rem, calc(100vw - 4.5rem));
+  max-width: min(22.5rem, calc(100vw - 4.5rem));
+  max-height: min(70vh, 36rem);
+  overflow: auto;
+  margin-right: 0.35rem;
+  filter: drop-shadow(-10px 12px 28px rgba(15, 23, 42, 0.16));
+}
+
+.job-side-peek__panel[hidden] {
+  display: none;
+}
+
+.job-side-peek__tabs {
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.job-side-peek__tab {
+  writing-mode: vertical-rl;
+  border: 0;
+  border-radius: 0.75rem 0 0 0.75rem;
+  padding: 0.9rem 0.45rem;
+  font: inherit;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1.1;
+  white-space: nowrap;
+  color: #fff;
+  cursor: pointer;
+  box-shadow: -2px 4px 14px rgba(15, 23, 42, 0.12);
+}
+
+.job-side-peek__tab:focus-visible {
+  outline: 2px solid #0e1324;
+  outline-offset: 2px;
+}
+
+.job-side-peek__tab--wa {
+  background: #128c7e;
+}
+
+.job-side-peek__tab--resume {
+  background: #1565c0;
+}
+
+.job-side-peek__tab[aria-expanded="true"] {
+  filter: brightness(0.92);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .job-side-peek__panel {
+    filter: none;
+  }
+}
+
+@media print {
+  .job-side-peek {
+    display: none;
   }
 }

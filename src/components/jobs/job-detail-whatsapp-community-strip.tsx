@@ -20,24 +20,31 @@ const joinBtnClass =
   "inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-[#25D366] px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:brightness-[0.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#128C7E] sm:min-h-[44px] sm:px-6";
 
 /**
- * Placement rule: first content band on job detail pages — immediately after
- * breadcrumbs, before the job title and apply flow.
+ * Full-width under the role, or inside the right-edge peek (`peek`).
  */
 export function JobDetailWhatsAppCommunityStrip({
   className = "",
+  peek = false,
 }: {
   className?: string;
+  peek?: boolean;
 }) {
   return (
     <section
-      className={`relative mt-6 overflow-hidden rounded-2xl border border-[color-mix(in_srgb,#25D366_28%,var(--border))] bg-[color-mix(in_srgb,var(--surface)_88%,#25D366_8%)] shadow-sm ring-1 ring-[color-mix(in_srgb,#25D366_12%,transparent)] ${className}`.trim()}
+      className={`relative overflow-hidden rounded-2xl border border-[color-mix(in_srgb,#25D366_28%,var(--border))] bg-[color-mix(in_srgb,var(--surface)_88%,#25D366_8%)] shadow-sm ring-1 ring-[color-mix(in_srgb,#25D366_12%,transparent)] ${peek ? "" : "mt-6"} ${className}`.trim()}
       aria-label="Join our WhatsApp group"
     >
       <div
         className="pointer-events-none absolute inset-y-0 left-0 w-1.5 bg-[#25D366]"
         aria-hidden
       />
-      <div className="flex flex-col gap-4 px-4 py-4 pl-5 sm:flex-row sm:items-center sm:justify-between sm:gap-6 sm:px-6 sm:py-5 sm:pl-7">
+      <div
+        className={
+          peek
+            ? "flex flex-col gap-3 px-4 py-4 pl-5"
+            : "flex flex-col gap-4 px-4 py-4 pl-5 lg:flex-row lg:items-center lg:justify-between lg:gap-6 lg:px-6 lg:py-5 lg:pl-7"
+        }
+      >
         <div className="flex min-w-0 items-start gap-3 sm:items-center sm:gap-4">
           <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#25D366] text-white shadow-sm">
             <WhatsAppMark className="h-6 w-6" />
@@ -55,7 +62,7 @@ export function JobDetailWhatsAppCommunityStrip({
             </p>
           </div>
         </div>
-        <p className="sm:shrink-0">
+        <p className="lg:shrink-0">
           <WhatsAppCommunityJoinLink utmContent="job-detail" className={joinBtnClass}>
             <WhatsAppMark className="h-4 w-4" />
             Join WhatsApp group

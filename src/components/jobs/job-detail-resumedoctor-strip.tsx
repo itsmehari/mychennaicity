@@ -46,17 +46,19 @@ const secondaryLinkClass =
   "mt-2 block text-center text-xs font-semibold hover:underline sm:mt-2";
 
 /**
- * Partner strip for job detail pages — rotates copy per page load.
- * Placed after breadcrumbs / WhatsApp community strip, before the job title.
+ * Partner strip for job pages. Full width after the role, or inside the
+ * right-edge peek (`peek`).
  */
 export function JobDetailResumeDoctorStrip({
   audience,
   isWhatsAppApply = false,
   className = "",
+  peek = false,
 }: {
   audience: ResumeDoctorStripAudience;
   isWhatsAppApply?: boolean;
   className?: string;
+  peek?: boolean;
 }) {
   const variant = selectResumeDoctorStripVariant({ audience, isWhatsAppApply });
   const primaryUrl = buildResumeDoctorStripUrl(variant.id);
@@ -74,14 +76,14 @@ export function JobDetailResumeDoctorStrip({
   if (isCompact) {
     return (
       <section
-        className={`mt-6 ${className}`.trim()}
+        className={`${peek ? "" : "mt-6"} ${className}`.trim()}
         aria-label="ResumeDoctor partner tip"
       >
         <a
           href={primaryUrl}
           target="_blank"
           rel="sponsored noopener noreferrer"
-          className="group flex items-center gap-3 rounded-2xl border px-4 py-3.5 shadow-sm transition hover:brightness-[0.99] sm:gap-4 sm:px-5"
+          className="group flex flex-wrap items-center gap-3 rounded-2xl border px-4 py-3.5 shadow-sm transition hover:brightness-[0.99] sm:gap-4 sm:px-5"
           style={{
             borderColor: `color-mix(in srgb, ${ACCENT} 28%, var(--border))`,
             background: `color-mix(in srgb, var(--surface) 92%, ${ACCENT} 6%)`,
@@ -121,7 +123,7 @@ export function JobDetailResumeDoctorStrip({
 
   return (
     <section
-      className={`relative mt-6 overflow-hidden rounded-2xl border shadow-sm ring-1 ${className}`.trim()}
+      className={`relative overflow-hidden rounded-2xl border shadow-sm ring-1 ${peek ? "" : "mt-6"} ${className}`.trim()}
       style={{
         borderColor: `color-mix(in srgb, ${ACCENT} 28%, var(--border))`,
         background: `color-mix(in srgb, var(--surface) 88%, ${ACCENT} 8%)`,
@@ -134,7 +136,13 @@ export function JobDetailResumeDoctorStrip({
         style={{ background: ACCENT }}
         aria-hidden
       />
-      <div className="flex flex-col gap-4 px-4 py-4 pl-5 sm:flex-row sm:items-center sm:justify-between sm:gap-6 sm:px-6 sm:py-5 sm:pl-7">
+      <div
+        className={
+          peek
+            ? "flex flex-col gap-3 px-4 py-4 pl-5"
+            : "flex flex-col gap-4 px-4 py-4 pl-5 lg:flex-row lg:items-center lg:justify-between lg:gap-6 lg:px-6 lg:py-5 lg:pl-7"
+        }
+      >
         <div className="flex min-w-0 items-start gap-3 sm:items-center sm:gap-4">
           <span
             className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-white shadow-sm"
@@ -181,7 +189,7 @@ export function JobDetailResumeDoctorStrip({
             ) : null}
           </div>
         </div>
-        <div className="sm:shrink-0">
+        <div className="lg:shrink-0">
           <a
             href={primaryUrl}
             target="_blank"
@@ -205,7 +213,7 @@ export function JobDetailResumeDoctorStrip({
               {variant.secondaryCtaLabel}
             </a>
           ) : null}
-          <p className="mt-2 text-center text-[11px] text-[var(--muted)] sm:text-end">
+          <p className="mt-2 max-w-full text-center text-[11px] leading-snug break-words text-[var(--muted)]">
             Partner · resumedoctor.in
           </p>
         </div>
