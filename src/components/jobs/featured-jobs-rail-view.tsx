@@ -211,12 +211,12 @@ export function FeaturedJobsRailView({
             </span>
           </p>
         </div>
-        <div className="flex flex-col gap-2 border-b border-[#e4dece] px-5 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+        <div className="flex flex-col gap-2 border-b border-[#e4dece] px-5 py-3 lg:flex-row lg:items-center lg:justify-between lg:px-6">
           <p className="min-w-0 text-sm leading-snug text-[#5c5648]">{copy.lede}</p>
           {placement === "jobs_hub" ? null : (
             <Link
               href={CHENNAI_JOBS_HUB_PATH}
-              className="shrink-0 text-sm font-semibold whitespace-nowrap text-[#0e1324] no-underline underline-offset-4 hover:underline"
+              className="shrink-0 text-sm font-semibold text-[#0e1324] no-underline underline-offset-4 hover:underline"
             >
               {allJobsLabel} →
             </Link>
@@ -227,7 +227,7 @@ export function FeaturedJobsRailView({
             <li key={card.slug}>
               <Link
                 href={card.href}
-                className="group grid grid-cols-1 gap-3 px-5 py-4 no-underline transition-colors hover:bg-white sm:grid-cols-[13.25rem_minmax(0,1fr)_auto] sm:items-center sm:gap-6 sm:px-6 sm:py-5"
+                className="group grid grid-cols-1 gap-3 px-5 py-4 no-underline transition-colors hover:bg-white lg:grid-cols-[minmax(0,14rem)_minmax(0,1fr)_auto] lg:items-center lg:gap-6 lg:px-6 lg:py-5"
               >
                 <span className="min-w-0">
                   <span className="block text-2xl leading-none font-semibold tabular-nums text-[#0e1324]">
@@ -237,26 +237,26 @@ export function FeaturedJobsRailView({
                     {openingsWord(card.openings, language)}
                   </span>
                   {card.pay ? (
-                    <span className="mt-2 block text-[13px] leading-snug font-semibold text-[#146c43]">
+                    <span className="mt-2 block text-[13px] leading-snug font-semibold break-words text-[#146c43]">
                       {card.pay}
                     </span>
                   ) : null}
                 </span>
                 <span className="min-w-0">
                   {titleNamesCompany(card.title, card.company) ? null : (
-                    <span className="block truncate text-[11px] font-medium tracking-wide text-[#6f6858] uppercase">
+                    <span className="block text-[11px] font-medium tracking-wide break-words text-[#6f6858] uppercase">
                       {card.company}
                     </span>
                   )}
-                  <span className="line-clamp-2 block text-base leading-snug font-semibold text-[#16161d] group-hover:underline">
+                  <span className="block text-base leading-snug font-semibold break-words text-[#16161d] group-hover:underline">
                     {card.title}
                   </span>
-                  <span className="mt-1 block truncate text-sm text-[#5c5648]">
+                  <span className="mt-1 block text-sm leading-snug break-words text-[#5c5648]">
                     {card.location}
                   </span>
                 </span>
-                <span className="inline-flex items-center gap-2 text-sm font-semibold text-[#0e1324] sm:justify-end">
-                  <span className="sm:sr-only">{viewLabel}</span>
+                <span className="inline-flex items-center gap-2 text-sm font-semibold text-[#0e1324] lg:justify-end">
+                  <span className="lg:sr-only">{viewLabel}</span>
                   <span
                     aria-hidden
                     className="grid size-9 place-items-center rounded-full border border-[#d9d1c0] bg-white text-[#0e1324] transition group-hover:border-[#0e1324] group-hover:bg-[#0e1324] group-hover:text-white"

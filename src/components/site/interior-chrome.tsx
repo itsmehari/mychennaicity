@@ -22,7 +22,7 @@ export function PageBreadcrumbs({ items }: { items: BreadcrumbItem[] }) {
     <nav aria-label="Breadcrumb" className="mb-6 text-xs text-[var(--muted)]">
       <ol className="flex flex-wrap items-center gap-x-1.5 gap-y-1">
         {items.map((c, i) => (
-          <li key={`${c.label}-${i}`} className="flex items-center gap-1.5">
+            <li key={`${c.label}-${i}`} className="flex min-w-0 max-w-full items-center gap-1.5">
             {i > 0 ? (
               <span className="text-[var(--border)]" aria-hidden>
                 /
@@ -36,7 +36,7 @@ export function PageBreadcrumbs({ items }: { items: BreadcrumbItem[] }) {
                 {c.label}
               </Link>
             ) : (
-              <span className="max-w-[min(100%,48ch)] truncate font-medium text-[var(--foreground)]">
+              <span className="min-w-0 max-w-full font-medium break-words text-[var(--foreground)]">
                 {c.label}
               </span>
             )}

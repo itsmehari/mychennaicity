@@ -52,6 +52,7 @@ Indexation rules: [`CONTENT_ARCHITECTURE.md`](CONTENT_ARCHITECTURE.md#events-and
 - DB rows → discovery cards; empty state points to Contact → Local events.
 - Category chips: All, Festivals, Culture & arts, Community, Business & talks, Featured.
 - Card image from festival rich gallery/OG or registered poster (`event-poster-image.ts`); else no image.
+- **Lead pin:** `HUB_LEAD_EVENT_SLUGS` in `event-hub-helpers.ts` sorts those slugs first on the browse grid, in Next up, and in the Local events menu. The rest of Next up stays in start-time order. Drop the slug after the run.
 - Status line: **See details** (on-site). No fake “Free” pricing.
 - Dynamic `generateMetadata` includes live upcoming count when available.
 
@@ -127,6 +128,7 @@ Use `istToUtcDate(y, m, d, hour, minute)` from `seed-event-shared.ts`, or explic
 
 | Script | npm (live) |
 |--------|------------|
+| `seed-event-fujifilm-spectrum-chennai-december-2026.ts` | `db:seed:event:fujifilm-spectrum-chennai:live` (lead pin in `HUB_LEAD_EVENT_SLUGS`; news twin `db:seed:fujifilm-spectrum-chennai-december-2026:live`) |
 | `seed-event-lions-champions-of-change-2026.ts` | `db:seed:event:lions-champions-of-change:live` |
 | `seed-event-mylapore-panguni-2026.ts` | `db:seed:event:mylapore-panguni:live` |
 | `seed-event-panguni.ts` | `db:seed:event:panguni:live` |
@@ -156,6 +158,7 @@ Use `istToUtcDate(y, m, d, hour, minute)` from `seed-event-shared.ts`, or explic
 | `seed-event-spoorthi-rao-margazhi-2026.ts` | `db:seed:event:spoorthi-rao-margazhi:live` (sixteen Chennai dates; 3 Dec links the existing Margazhi Maha Utsavam row and is not reseeded; artist page is code, not a DB row) |
 | `seed-event-kiran-nivi-margazhi-2026.ts` | `db:seed:event:kiran-nivi-margazhi:live` (eight Chennai dates; Mumbai and the MDND line with no hall stay on the artist page) |
 | `seed-event-shruthe-raammohan-margazhi-2026.ts` | `db:seed:event:shruthe-raammohan-margazhi:live` (four timed Chennai dates; 11–13 Dec Chinta prints no clock time and stays on the artist page) |
+| `seed-event-subhashree-sivaramakrishna-margazhi-2026.ts` | `db:seed:event:subhashree-sivaramakrishna-margazhi:live` (32 timed Chennai dates; 29 Dec TBA stays on the artist page) |
 | `seed-event-tricku-or-murukku-october-2026.ts` | `db:seed:event:tricku-or-murukku:live` |
 | `seed-event-gojobsync-mega-job-fair-december-2026.ts` | `db:seed:event:gojobsync-mega-job-fair:live` |
 | `seed-event-tiruvallur-farmers-grievance-day-october-2026.ts` | `db:seed:event:tiruvallur-farmers-grievance-day:live` |
@@ -196,6 +199,7 @@ Use `istToUtcDate(y, m, d, hour, minute)` from `seed-event-shared.ts`, or explic
 
 | Date | Change |
 |------|--------|
+| 2026-12-07 | Dr. Subhashree Sivaramakrishna Margazhi 2026 Concert Schedule (cover prints Violin; 33 lines, 7 Dec 2026–10 Jan 2027; each timed line names another artist; 29 Dec Amrithavarshini Global Academy for Carnatic Music at Arkay Convention Center prints TBA and stays on the artist page; 3 Jan prints Dr. V.K. Arun and Vid. Supriya Raja with 7:15 AM and 8:00 AM at Margazhi Sangeetha Upasana, Periyava Kovil, Mylapore, kept as two listings; no fare, finish, street, or ticket link; spellings kept: Shrotovaham, Yananthram, Arangam 360, Arkay Convention Center, Vedantha Desikar, Paddhati) via `db:seed:event:subhashree-sivaramakrishna-margazhi`. Artist page `/music/artist/subhashree-sivaramakrishna`. Poster `public/images/music/subhashree-sivaramakrishna-margazhi-concert-schedule-2026.jpg`. |
 | 2026-12-07 | Shruthe Raammohan Margazhi schedule 2026 - 27 (header prints MARGAZHI; script Shruthe, capitals RAAMMOHAN; five lines 11 Dec 2026–17 Jan 2027; 11–13 Dec is one line, Chinta, A Dance Experiments Festival, curator Art Kin Centre, no clock time, so it stays on the artist page; four timed lines: Isai Natya Nataka Vizha solo at Narada Gana Sabha 1:00 PM, Mylapore Festival Tirupugazh group production at Kapali Temple 8:00 PM, Brahma Gana Sabha solo at P S Tag Auditorium 7:30 PM, Yuva Kala Vaibhavam group at Bharat Kalachar 7:15 PM; no dance style, fare, finish, accompanists, street, or ticket link) via `db:seed:event:shruthe-raammohan-margazhi`. Artist page `/music/artist/shruthe-raammohan`. Poster `public/images/music/shruthe-raammohan-margazhi-schedule-2026-27.png`. |
 | 2026-12-01 | Subhasree Thanikachalam music season 2026 - 27 (nine lines, 11 Dec 2026–14 Jan 2027; portrait mark `#qfrlive`; no instrument word; only 11 Dec 6.45 pm and 19 Dec 9 am print a start; seven lines stay on the artist page; 11 Dec links the existing Margazhi Maha Utsavam row and is not overwritten; spellings kept: பார'தீ, SAMAVITHA, KALAYANRAMAN, KALAYANARAMAN, THRIUVAIYARU, Padhatti, RKAY Covention, Channaiyil) via `db:seed:event:subhasree-thanikachalam`. Artist page `/music/artist/subhasree-thanikachalam`. Poster `public/images/music/subhasree-thanikachalam-music-season-2026-27.png`. |
 | 2026-11-27 | Kiran & Nivi, Sai Sisters, Margazhi Concert Schedule 2026-2027 (eight Chennai lines 14 Dec 2026–5 Jan 2027; 12 Dec NMACC Mumbai at the Cube Auditorium stays off the city calendar; 26 Dec prints MDND — Location TBD and names no hall; no fare, finish, accompanists, or ticket link; spellings kept: Vani mahal, Umadri, Shollinganallur, Sastra Satsangh, Chrompet) via `db:seed:event:kiran-nivi-margazhi:live`. Artist page `/music/artist/sai-sisters-kiran-nivi`. The first address `/music/artist/kiran-nivi` redirects here. Poster `public/images/music/kiran-nivi-margazhi-concert-schedule-2026-27.png`. |

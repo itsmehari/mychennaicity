@@ -43,7 +43,7 @@ export function SiteHeader() {
           >
             MC
           </span>
-          <span className="hidden min-w-0 flex-col leading-tight sm:flex">
+          <span className="hidden min-w-0 flex-col leading-tight sm:flex md:hidden xl:flex">
             <span className="type-display text-base text-[var(--foreground)] md:text-lg">
               mychennaicity
             </span>
@@ -67,7 +67,7 @@ export function SiteHeader() {
           ) : null}
           <Link
             href="/contact"
-            className="focus-ring inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center gap-1.5 rounded-full border border-[color-mix(in_srgb,var(--accent)_28%,var(--border))] bg-[color-mix(in_srgb,var(--accent)_8%,var(--surface))] text-[var(--accent)] transition hover:border-[var(--accent)] lg:min-w-0 lg:px-3.5 lg:py-2"
+            className="focus-ring inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center gap-1.5 rounded-full border border-[color-mix(in_srgb,var(--accent)_28%,var(--border))] bg-[color-mix(in_srgb,var(--accent)_8%,var(--surface))] text-[var(--accent)] transition hover:border-[var(--accent)] xl:min-w-0 xl:px-3.5 xl:py-2"
             aria-label="Contact"
             title="Contact"
             onClick={closeMobile}
@@ -86,7 +86,7 @@ export function SiteHeader() {
               <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
               <path d="m22 6-10 7L2 6" />
             </svg>
-            <span className="hidden text-xs font-bold lg:inline">Contact</span>
+            <span className="hidden text-xs font-bold xl:inline">Contact</span>
           </Link>
           {onJoinForm ? null : (
             <Link
@@ -101,7 +101,7 @@ export function SiteHeader() {
               onClick={closeMobile}
             >
               <HeaderWhatsAppMark className="h-[1.125rem] w-[1.125rem] sm:h-4 sm:w-4" />
-              <span className="hidden sm:inline">{headerWaLabel}</span>
+              <span className="hidden sm:inline md:hidden xl:inline">{headerWaLabel}</span>
             </Link>
           )}
           <SiteSearchForm />

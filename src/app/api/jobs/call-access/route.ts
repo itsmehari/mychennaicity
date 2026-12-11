@@ -10,7 +10,7 @@ import {
 import { getDb } from "@/db/client";
 import { normalizeIndianMobile } from "@/lib/classifieds/phone-gate";
 import {
-  extractEmployerPhoneFromApplyUrl,
+  extractEmployerPhoneForJob,
   extractSeekerContactPhone,
 } from "@/lib/jobs/job-call-phone";
 import { rateLimitConsume } from "@/lib/rate-limit";
@@ -115,6 +115,7 @@ export async function POST(request: NextRequest) {
       id: jobPostings.id,
       status: jobPostings.status,
       applicationUrl: jobPostings.applicationUrl,
+      body: jobPostings.body,
     })
     .from(jobPostings)
     .innerJoin(cities, eq(cities.id, jobPostings.cityId))
@@ -128,7 +129,10 @@ export async function POST(request: NextRequest) {
     );
   }
 
-  const employerPhone = extractEmployerPhoneFromApplyUrl(row.applicationUrl);
+  const employerPhone = extractEmployerPhoneForJob({
+    applicationUrl: row.applicationUrl,
+    body: row.body,
+  });
   if (!employerPhone) {
     return NextResponse.json(
       { error: "No call number on this listing." },

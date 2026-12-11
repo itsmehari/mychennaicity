@@ -25,7 +25,7 @@ export function SiteSearchForm({
     <div className={`flex items-center ${className}`.trim()}>
       <form
         onSubmit={onSubmit}
-        className="relative hidden lg:block"
+        className="relative hidden xl:block"
         role="search"
         aria-label="Search mychennaicity.in"
       >
@@ -52,7 +52,7 @@ export function SiteSearchForm({
       </form>
       <Link
         href="/search"
-        className="focus-ring inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--surface)] text-[var(--foreground)] shadow-sm transition hover:border-[var(--accent)] lg:hidden"
+        className="focus-ring inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--surface)] text-[var(--foreground)] shadow-sm transition hover:border-[var(--accent)] xl:hidden"
         aria-label="Search the site"
       >
         <SearchIcon />

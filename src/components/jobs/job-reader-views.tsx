@@ -39,7 +39,7 @@ export function JobReaderViews({ slug, initialCount, className = "" }: Props) {
 
   return (
     <p
-      className={`text-sm text-[var(--muted)] ${className}`.trim()}
+      className={`text-sm text-white/70 ${className}`.trim()}
       aria-live="polite"
     >
       {formatJobUniqueViewLabel(count)}

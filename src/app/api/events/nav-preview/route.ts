@@ -3,7 +3,10 @@ import {
   countPublicEventsForChennaiHub,
   listPublicEventsForChennaiHub,
 } from "@/domains/events";
-import { formatEventDateBadge } from "@/lib/events/event-hub-helpers";
+import {
+  compareEventsLeadThenStart,
+  formatEventDateBadge,
+} from "@/lib/events/event-hub-helpers";
 import type {
   EventsNavPreviewItem,
   EventsNavPreviewResponse,
@@ -15,22 +18,25 @@ export const dynamic = "force-dynamic";
 export async function GET() {
   try {
     const [rows, count] = await Promise.all([
-      listPublicEventsForChennaiHub(6),
+      listPublicEventsForChennaiHub(80),
       countPublicEventsForChennaiHub(),
     ]);
 
-    const upcoming: EventsNavPreviewItem[] = rows.map((e) => {
-      const venue = [e.venueName?.trim(), e.localityLabel?.trim()]
-        .filter(Boolean)
-        .join(", ");
-      return {
-        slug: e.slug,
-        title: e.title,
-        href: `/chennai-local-events/${e.slug}`,
-        dateBadge: formatEventDateBadge(e.startsAt),
-        venueLine: venue || "Chennai",
-      };
-    });
+    const upcoming: EventsNavPreviewItem[] = [...rows]
+      .sort(compareEventsLeadThenStart)
+      .slice(0, 6)
+      .map((e) => {
+        const venue = [e.venueName?.trim(), e.localityLabel?.trim()]
+          .filter(Boolean)
+          .join(", ");
+        return {
+          slug: e.slug,
+          title: e.title,
+          href: `/chennai-local-events/${e.slug}`,
+          dateBadge: formatEventDateBadge(e.startsAt),
+          venueLine: venue || "Chennai",
+        };
+      });
 
     const body: EventsNavPreviewResponse = {
       count,

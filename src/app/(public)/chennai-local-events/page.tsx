@@ -19,7 +19,10 @@ import { EventsHubThisWeekDigest } from "@/components/events/events-hub-this-wee
 import { FeaturedJobsRail } from "@/components/jobs/featured-jobs-rail";
 import { listPublicEventsForChennaiHub } from "@/domains/events";
 import { getSiteUrl } from "@/lib/env";
-import { buildHubCardFromDb } from "@/lib/events/event-hub-helpers";
+import {
+  buildHubCardFromDb,
+  compareEventsLeadThenStart,
+} from "@/lib/events/event-hub-helpers";
 import { buildEventsHubJsonLdGraph } from "@/lib/seo/events-hub-jsonld";
 import { CHENNAI_GEO_META } from "@/lib/seo/chennai-geo-meta";
 import { CHENNAI_JOBS_HUB_PATH } from "@/lib/routes/chennai-jobs";
@@ -34,7 +37,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const hubUrl = `${base}${canonicalPath}`;
   let count = 0;
   try {
-    const rows = await listPublicEventsForChennaiHub(80);
+    const rows = await listPublicEventsForChennaiHub(120);
     count = rows.length;
   } catch {
     count = 0;
@@ -81,14 +84,16 @@ export const dynamic = "force-dynamic";
 export default async function ChennaiLocalEventsPage() {
   let dbEvents: Awaited<ReturnType<typeof listPublicEventsForChennaiHub>> = [];
   try {
-    dbEvents = await listPublicEventsForChennaiHub(80);
+    dbEvents = await listPublicEventsForChennaiHub(120);
   } catch {
     dbEvents = [];
   }
   const useDb = dbEvents.length > 0;
   const hubLd = buildEventsHubJsonLdGraph(dbEvents);
   const hubCards = dbEvents.map(buildHubCardFromDb);
-  const nextEvents = dbEvents.slice(0, 5);
+  const nextEvents = [...dbEvents]
+    .sort(compareEventsLeadThenStart)
+    .slice(0, 5);
 
   return (
     <div className={interiorMainClassName}>

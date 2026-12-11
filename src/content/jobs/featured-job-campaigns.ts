@@ -21,6 +21,17 @@ export type FeaturedJobCampaign = {
 /** SOURCECORP Anna Nagar BDE and Team Leader through 29 Dec 2026. Assetowns Padur OMR six-pack through 17 Jan 2027. Casting studio through 13 Dec 2026. Guindy office assistant through 1 Dec 2026. Lenskart walk-in through 27 Nov 2026. Wedding Assist Guindy telesales through 23 Feb 2027. */
 export const FEATURED_JOB_CAMPAIGNS: readonly FeaturedJobCampaign[] = [
   {
+    id: "manali-carton-helper-manali-2026-12",
+    englishSlug: "helper-manali-carton-industries-manali-december-2026",
+    from: "2026-12-10",
+    until: "2027-03-10",
+    areaHubSlugs: ["tiruvottiyur-manali-belt"],
+    contextEn:
+      "Helper — Manali Carton Industries, Manali 600068. ₹18,000 a month. 10th, 12th, ITI, diploma, or any degree. Free food.",
+    contextTa:
+      "ஹெல்பர் — மணலி கார்டன் இண்டஸ்ட்ரீஸ், மணலி 600068. மாதம் ₹18,000. 10th, 12th, ITI, டிப்ளமோ அல்லது எந்த பட்டமும். உணவு இலவசம்.",
+  },
+  {
     id: "sourcecorp-bde-team-leader-anna-nagar-2026-11",
     englishSlug:
       "business-development-executive-team-leader-sourcecorp-anna-nagar-november-2026",

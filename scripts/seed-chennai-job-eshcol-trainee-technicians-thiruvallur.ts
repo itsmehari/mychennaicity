@@ -1,9 +1,10 @@
 /**
  * Eshcol Global Services — Trainee Technicians (on contract), Thiruvallur hydraulics plant.
  *
- * Flyer: `public/images/listings/eshcol-trainee-technicians-thiruvallur-november-2026.png`
- * Apply: https://www.eshcolglobal.com/jobs/trainee-technicians/ or resume@eshcolglobal.com
- * (Not WhatsApp — employer request.)
+ * Flyer (8 Dec 2026): `public/images/listings/eshcol-trainee-technicians-thiruvallur-december-2026.jpg`
+ * QR / scan: https://www.eshcolglobal.com/jobs/trainee-technicians/
+ * Also: WhatsApp CV 81228 12340, or resume@eshcolglobal.com
+ * Same URL as the November notice — refresh in place. 15 seats. Not featured.
  *
  * Dev:  `npm run db:seed:chennai-job:eshcol-trainee-technicians-thiruvallur`
  * Live: `npm run db:seed:chennai-job:eshcol-trainee-technicians-thiruvallur:live`
@@ -42,16 +43,20 @@ const db = drizzle(neon(url), { schema });
 const EMPLOYER_SLUG = "eshcol-global-services";
 const EMPLOYER_NAME = "Eshcol Global Services (P) Ltd";
 const WEBSITE = "https://www.eshcolglobal.com/";
-const APPLY_URL =
-  "https://www.eshcolglobal.com/jobs/trainee-technicians/";
+const APPLY_URL = "https://www.eshcolglobal.com/jobs/trainee-technicians/";
 const EMAIL = "resume@eshcolglobal.com";
 const EMAIL_APPLY = `mailto:${EMAIL}?subject=${encodeURIComponent(
   "Application — Trainee Technician (MyChennaiCity)",
 )}`;
+const PHONE = "8122812340";
+const PHONE_DISPLAY = "81228 12340";
+const WA_APPLY = `https://wa.me/91${PHONE}?text=${encodeURIComponent(
+  "Hi, I saw the Trainee Technician opening at the Thiruvallur hydraulics plant on MyChennaiCity. I would like to apply and can share my CV.",
+)}`;
 const JOB_SLUG =
   "trainee-technicians-eshcol-global-thiruvallur-hydraulics-november-2026";
 const FLYER_IMAGE =
-  "/images/listings/eshcol-trainee-technicians-thiruvallur-november-2026.png";
+  "/images/listings/eshcol-trainee-technicians-thiruvallur-december-2026.jpg";
 
 async function main() {
   const matches = await db
@@ -65,6 +70,7 @@ async function main() {
       or(
         ilike(jobPostings.body, "%resume@eshcolglobal.com%"),
         ilike(jobPostings.body, "%Trainee Technicians%Eshcol%"),
+        ilike(jobPostings.applicationUrl, `%${PHONE}%`),
         eq(jobPostings.slug, JOB_SLUG),
       ),
     );
@@ -132,34 +138,33 @@ async function main() {
   validThrough.setDate(validThrough.getDate() + 90);
 
   const body = `
-![Eshcol Global Services hiring flyer — Trainee Technicians on contract, Thiruvallur hydraulics plant](${FLYER_IMAGE})
+![Eshcol hiring flyer — 15 trainee technician jobs on contract, Thiruvallur hydraulics plant](${FLYER_IMAGE})
 
-**Eshcol Global Services (P) Ltd** is hiring **fresh engineering graduates as Trainee Technicians (on contract)** for a **global hydraulics plant in Thiruvallur**, near Chennai. You will be on **Eshcol’s payroll** and work at the **client’s plant** in **Assembly & Testing**, **Quality**, or **Warehouse**.
+**${EMPLOYER_NAME}** is hiring **15 Trainee Technicians (on contract)** for a **global hydraulics plant in Thiruvallur**, near Chennai. The role is on **Eshcol’s payroll**. The workplace is the **client’s plant**, in **Assembly & Testing**, **Quality**, or **Warehouse**.
 
-Most first shop-floor jobs ask for six days a week. This one asks for **five** — **Saturday and Sunday off, every week**.
+The week is **five days**. **Saturday and Sunday are off, every week.**
 
-This is a community listing from the employer’s hiring note and flyer. Confirm the plant address, contract terms, and package with Eshcol before you relocate.
+This is a community listing from the employer’s December 2026 flyer. Confirm the plant address, the contract, and the package with Eshcol before you relocate.
 
 ## Role at a glance
 
 | | |
 | --- | --- |
 | **Role** | Trainee Technician (on contract) |
-| **Employer** | Eshcol Global Services (P) Ltd |
+| **Openings** | 15 |
+| **Employer** | ${EMPLOYER_NAME} |
 | **Workplace** | Client’s global hydraulics plant, Thiruvallur (near Chennai) |
 | **Departments** | Assembly & Testing · Quality · Warehouse |
-| **Schedule** | Monday–Friday, **8:30 AM – 6:00 PM** (5 days only) |
-| **Pay (as printed)** | **₹21,500 / month** gross (~₹19,700 after PF); annual CTC **₹3 LPA+** |
+| **Schedule** | Monday–Friday, **8:30 AM – 6:00 PM** |
+| **Pay (as printed)** | **₹21,500 / month** gross (about **₹19,500** in hand); annual CTC **₹3 LPA+** |
 | **Job type** | Contract · onsite |
-
-Experienced candidates: pay is based on experience (confirm with Eshcol).
 
 ## Benefits (as printed)
 
-- Learning and skill development on precision hydraulic systems
+- Learning and skill development
 - Double wages for overtime
 - Free breakfast and lunch
-- Free transport from city pick-up points
+- Free transport from the city
 - Provident Fund and bonus
 - Medical insurance ₹1 lakh
 - Leave benefits
@@ -167,26 +172,45 @@ Experienced candidates: pay is based on experience (confirm with Eshcol).
 
 ## Who can apply
 
-- **B.E. / B.Tech:** freshers or 1 to 3 years
+- **B.E. / B.Tech:** freshers, or up to 2 years
 - **Diploma:** 3 to 5 years
-- Related experience is a plus
+- Experience in assembly, quality, or warehouse work is a plus
 
 **Branches:** Mechanical, EEE, Electrical, Mechatronics, Electromechanical, ECE, EIE, Electrical & Computer, Production / Manufacturing, Industrial.
 
-Open to candidates from **any district in Tamil Nadu** who are willing to **relocate to Chennai or Thiruvallur**.
+**Not for CS / IT / software graduates.**
+
+Open to candidates from **any district in Tamil Nadu** who are willing to **relocate**.
 
 ## How to apply
 
-Apply on the company page or email your CV. **Do not apply on WhatsApp** — Eshcol reads every CV that comes through the page and the inbox.
+The QR on the flyer opens the company form. You can also WhatsApp your CV, or email it.
 
 1. **Apply online:** [eshcolglobal.com/jobs/trainee-technicians](${APPLY_URL})
-2. **Email:** **[${EMAIL}](${EMAIL_APPLY})**
+2. **WhatsApp your CV:** **[${PHONE_DISPLAY}](${WA_APPLY})**
+3. **Email:** **[${EMAIL}](${EMAIL_APPLY})**
 
 Mention that you saw the opening on **MyChennaiCity jobs**.
 
-*Posted by Benjamin Basker, Director, Eshcol Global | SHRM-SCP.*
+**Safety note:** Do **not** pay any upfront “registration” or “security” fee to third parties — verify that you are dealing with the real Eshcol Global hiring desk (${EMAIL} or ${PHONE_DISPLAY}).
 
-**Safety note:** Do **not** pay any upfront “registration” or “security” fee to third parties — verify that you are dealing with the real Eshcol Global hiring desk (${EMAIL}).
+## Common questions
+
+### What is the pay?
+
+**₹21,500 per month** gross, about **₹19,500** in hand, as printed on the flyer. The company form says that in-hand figure is after PF (and ESI, if it applies). Annual CTC is **₹3 LPA+**. Bonus and the ₹1 lakh medical cover are named separately.
+
+### Who can apply?
+
+**B.E. / B.Tech** freshers or up to 2 years, or a **diploma** with 3 to 5 years. Branches on the flyer: Mechanical, EEE, Electrical, Mechatronics, Electromechanical, ECE, EIE, Electrical & Computer, Production / Manufacturing, and Industrial. **CS, IT, and software graduates are not eligible.**
+
+### Where is the job?
+
+A **global hydraulics plant in Thiruvallur**, near Chennai. The flyer does not print a street or a door number. Candidates from any district in Tamil Nadu can apply if they will relocate. The contract is on the payroll of ${EMPLOYER_NAME}, at the client’s plant.
+
+### How do I apply?
+
+Use the form at [eshcolglobal.com/jobs/trainee-technicians](${APPLY_URL}), WhatsApp your CV to **${PHONE_DISPLAY}**, or email **${EMAIL}**.
 `.trim();
 
   const values = {
@@ -206,7 +230,8 @@ Mention that you saw the opening on **MyChennaiCity jobs**.
     salaryMin: 21_500,
     salaryMax: 21_500,
     salaryUnit: "MONTH",
-    openingsCount: 1,
+    schemaEligible: true,
+    openingsCount: 15,
     remotePolicy: "onsite" as const,
     updatedAt: now,
   };

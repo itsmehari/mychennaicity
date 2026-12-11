@@ -1,4 +1,5 @@
 import Link from "next/link";
+import type { ReactNode } from "react";
 import type { JobSeekerPostRow } from "@/domains/job-seekers";
 import { JobCallGate } from "@/components/jobs/job-call-gate";
 import { buildChennaiSeekerHubCard } from "@/lib/jobs/chennai-seekers-hub-helpers";
@@ -82,7 +83,14 @@ function buildGlanceRows(post: JobSeekerPostRow): { label: string; value: string
   return rows;
 }
 
-export function JobSeekerPostDetail({ post }: { post: JobSeekerPostRow }) {
+export function JobSeekerPostDetail({
+  post,
+  afterHero,
+}: {
+  post: JobSeekerPostRow;
+  /** Full-width bands after the profile write-up, on every screen size. */
+  afterHero?: ReactNode;
+}) {
   const contact = resolveContact(post);
   const seekerPhone = extractSeekerContactPhone(post);
   const callGate = seekerPhone ? (
@@ -202,6 +210,8 @@ export function JobSeekerPostDetail({ post }: { post: JobSeekerPostRow }) {
           </>
         }
       />
+
+      {afterHero}
     </article>
   );
 }

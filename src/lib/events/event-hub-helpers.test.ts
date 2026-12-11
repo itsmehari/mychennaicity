@@ -3,6 +3,8 @@ import type { PublicEventRow } from "@/domains/events";
 import {
   buildHubCardFromDb,
   buildHubCardFromMock,
+  compareEventsLeadThenStart,
+  compareHubCardsForDisplay,
   formatEventDateBadge,
 } from "./event-hub-helpers";
 
@@ -147,5 +149,33 @@ describe("buildHubCardFromMock", () => {
     expect(card.external).toBe(true);
     expect(card.statusLabel).toContain("Tickets");
     expect(card.tags).toContain("culture");
+  });
+});
+
+describe("hub lead pin", () => {
+  it("puts the pinned Spectrum slug ahead of an earlier featured event", () => {
+    const earlier = {
+      href: "/chennai-local-events/eyes-of-madras-8-the-chennai-photowalk-lalit-kala-akademi-december-2026",
+      featured: true,
+      sortKey: new Date("2026-12-07T00:00:00+05:30").getTime(),
+    };
+    const spectrum = {
+      href: "/chennai-local-events/fujifilm-spectrum-chennai-victoria-public-hall-december-2026",
+      featured: true,
+      sortKey: new Date("2026-12-11T11:00:00+05:30").getTime(),
+    };
+    expect(compareHubCardsForDisplay(spectrum, earlier)).toBeLessThan(0);
+    expect(
+      compareEventsLeadThenStart(
+        {
+          slug: "fujifilm-spectrum-chennai-victoria-public-hall-december-2026",
+          startsAt: new Date("2026-12-11T05:30:00.000Z"),
+        },
+        {
+          slug: "eyes-of-madras-8-the-chennai-photowalk-lalit-kala-akademi-december-2026",
+          startsAt: new Date("2026-12-06T18:30:00.000Z"),
+        },
+      ),
+    ).toBeLessThan(0);
   });
 });

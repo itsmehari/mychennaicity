@@ -6,6 +6,7 @@ import {
   EVENT_HUB_CATEGORIES,
   eventStartsThisWeekend,
   eventStartsToday,
+  compareHubCardsForDisplay,
   type EventHubCardData,
   type EventHubCategoryId,
 } from "@/lib/events/event-hub-helpers";
@@ -68,10 +69,7 @@ export function EventsHubListing({ cards }: { cards: EventHubCardData[] }) {
     } else if (activeCategory !== "all") {
       list = cards.filter((c) => c.tags.includes(activeCategory));
     }
-    return [...list].sort((a, b) => {
-      if (a.featured !== b.featured) return a.featured ? -1 : 1;
-      return a.sortKey - b.sortKey;
-    });
+    return [...list].sort(compareHubCardsForDisplay);
   }, [cards, activeCategory]);
 
   const sectionLabel =

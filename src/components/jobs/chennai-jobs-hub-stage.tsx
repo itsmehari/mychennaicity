@@ -87,18 +87,16 @@ export function ChennaiJobsHubStage({
                   <li key={card.id}>
                     <Link
                       href={card.href}
-                      className="flex items-center justify-between gap-3 rounded-2xl px-2.5 py-2 hover:bg-[#f7f7fb]"
+                      className="block rounded-2xl px-2.5 py-2 hover:bg-[#f7f7fb]"
                     >
-                      <span className="min-w-0">
-                        <span className="block truncate text-sm font-semibold text-[#1c1733]">
-                          {card.title}
-                        </span>
-                        <span className="block truncate text-xs text-[#6d6886]">
-                          {card.employerName}
-                          {card.location ? ` · ${card.location}` : ""}
-                        </span>
+                      <span className="line-clamp-2 block text-sm font-semibold leading-snug text-[#1c1733]">
+                        {card.title}
                       </span>
-                      <span className="shrink-0 text-xs font-semibold text-[#3d348f]">
+                      <span className="mt-0.5 line-clamp-2 block text-xs leading-snug text-[#6d6886]">
+                        {card.employerName}
+                        {card.location ? ` · ${card.location}` : ""}
+                      </span>
+                      <span className="mt-1 block text-xs font-semibold leading-snug text-[#3d348f]">
                         {card.compensation ?? "Salary not shared"}
                       </span>
                     </Link>

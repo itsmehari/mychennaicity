@@ -16,6 +16,42 @@ export const EVENT_HUB_CATEGORIES = [
 
 export type EventHubCategoryId = (typeof EVENT_HUB_CATEGORIES)[number]["id"];
 
+/**
+ * Slugs that lead the events hub, the Next up list, and the Local events menu.
+ * First entry is the top card. Drop a slug after the run ends.
+ */
+export const HUB_LEAD_EVENT_SLUGS = [
+  "fujifilm-spectrum-chennai-victoria-public-hall-december-2026",
+] as const;
+
+export function eventHubLeadRank(slugOrHref: string): number {
+  const i = HUB_LEAD_EVENT_SLUGS.findIndex(
+    (slug) => slugOrHref === slug || slugOrHref.endsWith(`/${slug}`),
+  );
+  return i === -1 ? HUB_LEAD_EVENT_SLUGS.length : i;
+}
+
+/** Lead pins, then featured, then start time. Used by the browse grid. */
+export function compareHubCardsForDisplay(
+  a: Pick<EventHubCardData, "href" | "featured" | "sortKey">,
+  b: Pick<EventHubCardData, "href" | "featured" | "sortKey">,
+): number {
+  const lead = eventHubLeadRank(a.href) - eventHubLeadRank(b.href);
+  if (lead !== 0) return lead;
+  if (a.featured !== b.featured) return a.featured ? -1 : 1;
+  return a.sortKey - b.sortKey;
+}
+
+/** Lead pins, then start time. Next up and the menu stay chronological apart from the pin. */
+export function compareEventsLeadThenStart(
+  a: { slug: string; startsAt: Date },
+  b: { slug: string; startsAt: Date },
+): number {
+  const lead = eventHubLeadRank(a.slug) - eventHubLeadRank(b.slug);
+  if (lead !== 0) return lead;
+  return a.startsAt.getTime() - b.startsAt.getTime();
+}
+
 export type EventHubCardData = {
   id: string;
   title: string;

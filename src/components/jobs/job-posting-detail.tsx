@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import type { JobPostingWithEmployer } from "@/domains/jobs";
 import { formatJobCompensation } from "@/lib/jobs/format-compensation";
 import { buildChennaiJobsHubCard } from "@/lib/jobs/chennai-jobs-hub-helpers";
@@ -73,7 +74,11 @@ function buildGlanceRows(
   if (job.salaryDisclosed && job.salaryMin != null && job.salaryMax != null) {
     rows.push({
       label: tamil ? "சம்பளம்" : "Pay band",
-      value: formatJobCompensation(job.salaryMin, job.salaryMax),
+      value: formatJobCompensation(
+        job.salaryMin,
+        job.salaryMax,
+        job.salaryUnit,
+      ),
     });
   }
   if (job.openingsCount > 1) {
@@ -112,6 +117,7 @@ export function JobPostingDetail({
   uniqueViews,
   languageAlternate,
   employerPhone,
+  afterHero,
 }: {
   row: JobPostingWithEmployer;
   applyHref: string | null;
@@ -122,6 +128,8 @@ export function JobPostingDetail({
   languageAlternate?: { href: string; label: string } | null;
   /** When set, call uses the phone gate instead of a raw tel: link. */
   employerPhone?: string | null;
+  /** Full-width bands after role details, on every screen size. */
+  afterHero?: ReactNode;
 }) {
   const { job, employer } = row;
   const tamil = isTamilJobSlug(job.slug);
@@ -132,6 +140,7 @@ export function JobPostingDetail({
 
   const isContactForm = !!applyHref && /\/contact#jobs/i.test(applyHref);
   const applyIsTel = !!applyHref && applyHref.startsWith("tel:");
+  const isMailto = !!applyHref && applyHref.startsWith("mailto:");
   const callGate = employerPhone ? (
     <JobCallGate slug={job.slug} kind="job" tamil={tamil} compact />
   ) : null;
@@ -145,7 +154,9 @@ export function JobPostingDetail({
     ? callGate
       ? isWhatsApp
         ? "அழைப்புக்கு முன் உங்கள் மொபைல் சேமிக்கப்படும். WhatsApp புதிய தாவலில் திறக்கும்."
-        : "அழைப்புக்கு முன் உங்கள் மொபைல் சேமிக்கப்படும்."
+        : isMailto
+          ? "மின்னஞ்சல் செயலி திறக்கும். அழைப்புக்கு முன் உங்கள் மொபைல் சேமிக்கப்படும்."
+          : "அழைப்புக்கு முன் உங்கள் மொபைல் சேமிக்கப்படும்."
       : isWhatsApp
       ? "WhatsApp புதிய தாவலில் திறக்கும்."
       : applyHref?.startsWith("tel:")
@@ -156,7 +167,9 @@ export function JobPostingDetail({
     : callGate
       ? isWhatsApp
         ? "We save your mobile before the call button appears. WhatsApp still opens in a new tab."
-        : "We save your mobile before the call button appears."
+        : isMailto
+          ? "Email opens your mail app. We save your mobile before the call button appears."
+          : "We save your mobile before the call button appears."
       : isWhatsApp
       ? "Opens WhatsApp in a new tab."
       : applyHref?.startsWith("tel:")
@@ -177,7 +190,7 @@ export function JobPostingDetail({
         badge={hubCard.initials}
         meta={
           <>
-            <span className="font-semibold text-[var(--foreground)]">{employer.name}</span>
+            <span className="font-semibold">{employer.name}</span>
             {employer.verified ? (
               <span className="font-medium text-[var(--accent)]">
                 {tamil ? " · எங்களால் சரிபார்க்கப்பட்டது" : " · Checked by us"}
@@ -201,12 +214,14 @@ export function JobPostingDetail({
           </>
         }
       >
-        <p className="mt-2 text-sm leading-relaxed text-[var(--muted)]" data-speakable="job-listing-answer">
+        <p className="mt-2 text-sm leading-relaxed text-white/75" data-speakable="job-listing-answer">
           {jobListingCitation({
             title: job.title,
             employer: employer.name,
             place: job.locationLabel?.trim() || "Chennai",
-            pay: showPay ? formatJobCompensation(job.salaryMin!, job.salaryMax!) : null,
+            pay: showPay
+              ? formatJobCompensation(job.salaryMin!, job.salaryMax!, job.salaryUnit)
+              : null,
             applyBy: job.validThrough ? formatIndiaLongDate(job.validThrough) : null,
           })}
         </p>
@@ -227,8 +242,12 @@ export function JobPostingDetail({
             <span className="mcc-jobs-detail__pay-badge">
               {tamil ? "சம்பளம்" : "Pay disclosed"}
             </span>
-            <span className="font-semibold text-[var(--foreground)]">
-              {formatJobCompensation(job.salaryMin!, job.salaryMax!)}
+            <span className="font-semibold text-white">
+              {formatJobCompensation(
+                job.salaryMin!,
+                job.salaryMax!,
+                job.salaryUnit,
+              )}
             </span>
           </p>
         ) : null}
@@ -273,12 +292,20 @@ export function JobPostingDetail({
                 description={
                   tamil
                     ? callGate
-                      ? "WhatsApp அல்லது கீழே அழைப்பு — அழைப்புக்கு முன் உங்கள் மொபைல் சேமிக்கப்படும்."
+                      ? isWhatsApp
+                        ? "WhatsApp அல்லது கீழே அழைப்பு — அழைப்புக்கு முன் உங்கள் மொபைல் சேமிக்கப்படும்."
+                        : isMailto
+                          ? "ரெஸ்யூமேவை மின்னஞ்சல் செய்யுங்கள், அல்லது கீழே அழையுங்கள். அழைப்புக்கு முன் உங்கள் மொபைல் சேமிக்கப்படும்."
+                          : "கீழே அழையுங்கள் — அழைப்புக்கு முன் உங்கள் மொபைல் சேமிக்கப்படும்."
                       : isWhatsApp
                       ? "இந்த அறிவிப்பு WhatsApp வழியாக. எங்களிடம் சுயவிவரம் அனுப்ப வேண்டாம்."
                       : "பதவி, சம்பளம், இடம் ஆகியவற்றை உறுதி செய்த பிறகு விண்ணப்பியுங்கள்."
                     : callGate
-                      ? "WhatsApp or call below — we save your mobile before the call button unlocks."
+                      ? isWhatsApp
+                        ? "WhatsApp or call below — we save your mobile before the call button unlocks."
+                        : isMailto
+                          ? "Email your resume, or call below. We save your mobile before the call button appears."
+                          : "Call below — we save your mobile before the call button unlocks."
                       : isWhatsApp
                       ? "This listing uses WhatsApp — message the poster; we do not process CVs."
                       : applyHref?.startsWith("tel:")
@@ -331,6 +358,8 @@ export function JobPostingDetail({
           </>
         }
       />
+
+      {afterHero}
     </article>
   );
 }
