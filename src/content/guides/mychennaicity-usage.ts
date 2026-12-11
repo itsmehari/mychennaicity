@@ -182,9 +182,9 @@ export const MYCHENNAICITY_USAGE_AUDIENCES: UsageAudience[] = [
       "Defend your RWA, jobs, alumni, or neighbourhood group from invite-link spam — and point members to trusted city pages.",
     startHere: [
       {
-        href: "/chennai-whatsapp-spammers",
-        label: "WhatsApp spammers list",
-        hint: "Flagged numbers for admins",
+        href: "/whatsapp-group-spammers-chennai-tamilnadu",
+        label: "WhatsApp group spammers, Chennai",
+        hint: "Check a number before you add them",
       },
       {
         href: "/chennai-local-news/whatsapp-spam-report-platform-chennai-group-admins-august-2026",
@@ -205,7 +205,7 @@ export const MYCHENNAICITY_USAGE_AUDIENCES: UsageAudience[] = [
     tips: [
       "Turn on admin approval before you share an invite widely.",
       "Reject self-added clusters; rotate the invite after a flood.",
-      "Share the spammers list with co-admins — private chats alone are too slow.",
+      "Share the public spammers page with co-admins — private chats alone are too slow.",
     ],
   },
   {

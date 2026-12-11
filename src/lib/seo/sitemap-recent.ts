@@ -38,8 +38,13 @@ import {
 } from "@/lib/routes/chennai-jobs";
 import { directoryDetailPath } from "@/lib/routes/directory";
 import {
+  WHATSAPP_NUMBER_WATCH,
+  whatsappNumberWatchPath,
+} from "@/content/whatsapp-community/number-watch";
+import {
   WHATSAPP_ADMINS_TOOLKIT_PATH,
   WHATSAPP_COMMUNITY_THIS_WEEK_PATH,
+  WHATSAPP_NUMBER_WATCH_PATH,
 } from "@/lib/whatsapp-community";
 
 export const RECENT_SITEMAP_WINDOW_DAYS = 30;
@@ -71,6 +76,11 @@ const DAILY_HUB_PATHS = [
  * Dates below are when the page was shipped or last rewritten, not “today”.
  */
 export const RECENT_LAUNCH_PATHS: { path: string; lastModified: string }[] = [
+  { path: WHATSAPP_NUMBER_WATCH_PATH, lastModified: "2026-12-11" },
+  ...WHATSAPP_NUMBER_WATCH.map((row) => ({
+    path: whatsappNumberWatchPath(row.digits),
+    lastModified: row.flaggedOn,
+  })),
   { path: "/chennai-stays", lastModified: "2026-12-02" },
   { path: "/chennai-pg", lastModified: "2026-12-02" },
   { path: "/chennai-hostels", lastModified: "2026-12-02" },

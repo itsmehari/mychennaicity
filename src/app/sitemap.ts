@@ -10,6 +10,10 @@ import {
   listTopicKeysForChennai,
   type SitemapArticleRow,
 } from "@/domains/news";
+import {
+  WHATSAPP_NUMBER_WATCH,
+  whatsappNumberWatchPath,
+} from "@/content/whatsapp-community/number-watch";
 import { getSiteUrl } from "@/lib/env";
 import { chennaiZones } from "@/lib/chennai-zones";
 import { categoryToTopicSlug } from "@/lib/news-topics";
@@ -23,6 +27,7 @@ import { CHENNAI_JOBS_HUB_PATH, CHENNAI_JOBS_LOOKING_PATH, CHENNAI_JOBS_OPENINGS
 import { directoryDetailPath } from "@/lib/routes/directory";
 import {
   WHATSAPP_ADMINS_TOOLKIT_PATH,
+  WHATSAPP_NUMBER_WATCH_PATH,
   WHATSAPP_COMMUNITY_GUIDE_PATH,
   WHATSAPP_COMMUNITY_JOIN_PATH,
   WHATSAPP_COMMUNITY_PAGE_PATH,
@@ -509,6 +514,18 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "monthly",
       priority: 0.62,
     },
+    {
+      url: `${base}${WHATSAPP_NUMBER_WATCH_PATH}`,
+      lastModified: new Date("2026-12-11"),
+      changeFrequency: "weekly",
+      priority: 0.7,
+    },
+    ...WHATSAPP_NUMBER_WATCH.map((row) => ({
+      url: `${base}${whatsappNumberWatchPath(row.digits)}`,
+      lastModified: new Date(row.flaggedOn),
+      changeFrequency: "monthly" as const,
+      priority: 0.64,
+    })),
     {
       url: `${base}/business-profile/abk-liaison-llp`,
       lastModified: now,

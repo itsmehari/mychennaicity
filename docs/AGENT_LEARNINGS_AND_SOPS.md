@@ -234,6 +234,16 @@ Three layers — do **not** paste one-off partner markup on a page:
 4. **Hide the button** when `WHATSAPP_BUSINESS_E164` is missing. Do not invent a phone number. Do not print `chat.whatsapp.com` on a public page. The join flow at `/whatsapp-community/join` is unchanged.
 5. **The older classified guide** `/guides/post-classified-ad-chennai` links into this cluster. It does not describe a second process.
 
+### SOP R — Public WhatsApp number watch list
+
+1. **URL:** `/whatsapp-group-spammers-chennai-tamilnadu` plus one child URL per number, digits only with the country code (`/whatsapp-group-spammers-chennai-tamilnadu/917010095990`). The hub title is “WhatsApp group spammers — Chennai, Tamil Nadu”.
+2. **Rows** live in `src/content/whatsapp-community/number-watch.ts`. Add a number only after the desk reviews a report. Print the 10-digit number, the `+91` display, and the country-code digits as text. No `tel:` and no `wa.me` to a listed person.
+3. **Tag** is the desk label. The first row is **Annoyance** (7010095990, Visanka, 11 December 2026, fake community spreader / WhatsApp spam). Do not upgrade the tag to a crime word the report did not use.
+4. **SEO:** hub and each number URL are `index, follow` and in `sitemap.ts`. JSON-LD is `WebPage`, `BreadcrumbList`, and `FAQPage` for the questions on the page. No `Person` schema.
+5. **The August flood file** `/chennai-whatsapp-spammers` stays `noindex` and out of the sitemap. A number on either list is rejected by the join form.
+6. **Ads:** no partner band and no AdSense script on the hub or a number URL.
+7. **Dispute:** a wrong number or a named dispute comes off the list the same day (remove the row, drop the URL from the sitemap, request a Search Console removal). Do not put the number back until the desk decides the flag stands.
+
 ---
 
 ## 5. Where to look next
@@ -251,6 +261,7 @@ Three layers — do **not** paste one-off partner markup on a page:
 | **Paid business listing**             | `/business-profile/[slug]`, SOP N (this file). First page: `/business-profile/visu-iyer-kolathur`                  |
 | **Super-admin analytics**             | `/super-admin`, `content_engagement_events`, SOP O (this file)                                                     |
 | **Free posting**                      | `/post-free`, SOP P (this file)                                                                                    |
+| **WhatsApp number watch**             | `/whatsapp-group-spammers-chennai-tamilnadu`, SOP R (this file)                                                    |
 | **Daily work logs**                   | §7 below (cross-chat day summaries)                                                                                |
 | Agent rules (short)                   | `AGENTS.md`                                                                                                        |
 | Initiative plans                      | `.cursor/plans/*.plan.md`                                                                                          |
@@ -260,6 +271,7 @@ Three layers — do **not** paste one-off partner markup on a page:
 
 ## 6. Changelog
 
+- **2026-12-11:** WhatsApp number watch — public list `/whatsapp-group-spammers-chennai-tamilnadu` and `/whatsapp-group-spammers-chennai-tamilnadu/917010095990` (7010095990, Visanka, tag annoyance). Indexable. August flood file stays noindex. Join form rejects the number. **Rule:** SOP R.
 - **2026-12-11:** Jobs template — the WhatsApp group card and the ResumeDoctor card no longer sit in the job-page flow. They are a right-edge peek (`JobDetailSidePeek`): **Jobs group** and **Resume ₹49**. A mouse or keyboard focus opens the card; a tap pins it until Escape, another tap, or a press outside. Same peek on looking-for-work, résumé tab only. **Rule:** the vacancy title, pay, and apply control stay the first content under the breadcrumb. Do not put those two offers back as full-width strips above or under the role.
 - **2026-12-11:** Jobs — **Tea Terminate**, Pallavan Salai, Perambur: **Staff**, male or female. Morning only **6:00 AM–11:00 AM** is **₹7,000 / month**. Split shift **6:00 AM–11:00 AM and 8:00 PM–10:00 PM** is **₹8,500 / month**. Phone icon: **89395 68061** and **88257 70324**. Call button uses the first number. No door number, qualification, or seat count. Open **90 days**. Not featured — Perambur has no area-hub page. Via `db:seed:chennai-job:tea-terminate-staff-perambur(:live)` → `/chennai-jobs/staff-tea-terminate-pallavan-salai-perambur-december-2026`. Flyer `public/images/listings/tea-terminate-staff-perambur-december-2026.png`. **Rule:** SOP L — one staff title stays one listing; the two rupee figures stay tied to their shifts and are not added together; keep the printed shop name.
 - **2026-12-10:** Jobs — **Manali Carton Industries** general shift for local workers is **9:00 AM**. The two printed shifts stay **6:00 AM–2:00 PM** and **2:00 PM–10:00 PM**. No finish time was given for the 9:00 shift, so none is stored. Same URL, reseed `db:seed:chennai-job:manali-carton-helper(:live)`. **Rule:** SOP L — when the publisher names the general-shift clock, replace the “not printed” line; do not invent the end time.

@@ -2,6 +2,7 @@ import {
   WHATSAPP_ADMINS_TOOLKIT_PATH,
   WHATSAPP_COMMUNITY_GUIDE_PATH,
   WHATSAPP_COMMUNITY_PAGE_PATH,
+  WHATSAPP_NUMBER_WATCH_PATH,
   WHATSAPP_SPAMMERS_PAGE_PATH,
   whatsappCommunityJoinHref,
 } from "@/lib/whatsapp-community";
@@ -32,6 +33,10 @@ export const WA_ADMIN_PLAYBOOK = [
 ];
 
 export const WA_ADMIN_LINKS = [
+  {
+    href: WHATSAPP_NUMBER_WATCH_PATH,
+    label: "WhatsApp group spammers, Chennai",
+  },
   { href: WHATSAPP_SPAMMERS_PAGE_PATH, label: "Flagged spam numbers (admins)" },
   { href: WHATSAPP_COMMUNITY_GUIDE_PATH, label: "WhatsApp community SEO / join guide" },
   { href: whatsappCommunityJoinHref("seo"), label: "Request to join the group" },

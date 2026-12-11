@@ -53,6 +53,7 @@ describe("whatsapp join phone", () => {
 
   it("rejects a known spam-list number", () => {
     expect(isWhatsappJoinSpamNumber("919717718323")).toBe(true);
+    expect(isWhatsappJoinSpamNumber("917010095990")).toBe(true);
     expect(whatsappJoinSavePlan(null, "919717718323")).toBe("reject-spam");
     expect(whatsappJoinSavePlan("spam", "919876543210")).toBe("reject-spam");
     expect(whatsappJoinSavePlan("approved", "919876543210")).toBe("keep-approved");

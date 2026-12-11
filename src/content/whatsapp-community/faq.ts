@@ -55,7 +55,7 @@ export const WHATSAPP_COMMUNITY_FAQ: FaqItem[] = [
   {
     question: "Do you publish a WhatsApp spammers list?",
     answer:
-      "We keep a flagged-number list for group admins. It is not linked from the public landing, nav, or sitemap. It is a moderation aid, not a police or court finding.",
+      "Yes. Group owners can check flagged numbers at https://mychennaicity.in/whatsapp-group-spammers-chennai-tamilnadu before adding someone. Each listing is a desk flag for moderation, not a police or court finding.",
   },
   {
     question: "Someone tagged me in a WhatsApp Status with this group. Can an admin remove it?",

@@ -5,6 +5,7 @@
 
 import { createHash, createHmac, timingSafeEqual } from "node:crypto";
 import { WHATSAPP_COMMUNITY_LOCALITIES } from "@/content/whatsapp-community/localities";
+import { WHATSAPP_NUMBER_WATCH } from "@/content/whatsapp-community/number-watch";
 import { WHATSAPP_SPAMMERS } from "@/content/whatsapp-community/spammers";
 
 export const WHATSAPP_JOIN_OTHER_AREA = "Other Chennai area";
@@ -42,7 +43,10 @@ export type NormalizedIndianMobile = {
 };
 
 const spamE164 = new Set(
-  WHATSAPP_SPAMMERS.map((row) => row.e164.replace(/\D/g, "")).filter(Boolean),
+  [
+    ...WHATSAPP_SPAMMERS.map((row) => row.e164.replace(/\D/g, "")),
+    ...WHATSAPP_NUMBER_WATCH.map((row) => row.digits),
+  ].filter(Boolean),
 );
 
 export function whatsappJoinLocalities(): string[] {

@@ -95,7 +95,8 @@ Stages 1–6 as in the merged plan. Decision log for this site:
 | `/chennai-whatsapp-community-guide` | Fix in place | Thin guide | none |
 | `/whatsapp-community/partners` | Fix | Partner kit | none |
 | `/whatsapp-community/this-week` | Add | Fresh proof | n/a |
-| `/chennai-whatsapp-spammers` | Hide | Internal list | none (URL kept, noindex, out of sitemap) |
+| `/chennai-whatsapp-spammers` | Hide | Internal invite-flood list | none (URL kept, noindex, out of sitemap) |
+| `/whatsapp-group-spammers-chennai-tamilnadu` | Add | Public desk flags for group owners. Index the hub and each number URL. First row: 7010095990, Visanka, annoyance. | none |
 | `/api/community/whatsapp` | Keep redirect | Old invite hop | 302 to join form |
 | Float | Keep and Fix | One Request float | n/a |
 | Nav + footer Join | Keep | Already live | n/a |

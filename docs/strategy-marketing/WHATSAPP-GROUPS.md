@@ -43,7 +43,7 @@ Links pasted **inside** the group later use `withWhatsappGroupShareUtms()` (`utm
 | Languages | English / Tamil on the same join page | Mobile-first |
 | Storage | `whatsapp_join_verifications` | Not `articles` |
 | Repeat number | Update contact fields; if already `approved`, keep that status | One row per `phone_e164` |
-| Spam | `src/content/whatsapp-community/spammers.ts`, plus status `spam` | Rejected on submit and on resubmit |
+| Spam | `src/content/whatsapp-community/spammers.ts` (hidden flood list) and `src/content/whatsapp-community/number-watch.ts` (public watch list), plus status `spam` | Rejected on submit and on resubmit |
 | Mail | No outbound mailer in this repo | Saving the row does not wait on email |
 | Old `/api/community/whatsapp` | Redirects to the form | It used to send people straight to the invite |
 | Status tags and new WhatsApp buttons | Forbidden until the rules page allows them | A mention notifies members. Admins cannot delete another person’s Status. See the playbook |

@@ -1,6 +1,6 @@
 ---
 description: Chennai WhatsApp community — join form, invite secrecy, admin queue, Indian mobiles only.
-globs: src/lib/whatsapp-*.ts,src/lib/whatsapp-*.tsx,src/components/community/**,src/app/(public)/whatsapp-community/**,src/app/(public)/chennai-whatsapp-*/**,src/app/admin/whatsapp-join-requests/**,src/app/super-admin/whatsapp-join-requests/**,src/content/whatsapp-community/**,docs/strategy-marketing/WHATSAPP-*.md
+globs: src/lib/whatsapp-*.ts,src/lib/whatsapp-*.tsx,src/components/community/**,src/app/(public)/whatsapp-community/**,src/app/(public)/chennai-whatsapp-*/**,src/app/(public)/whatsapp-group-spammers-chennai-tamilnadu/**,src/app/admin/whatsapp-join-requests/**,src/app/super-admin/whatsapp-join-requests/**,src/content/whatsapp-community/**,docs/strategy-marketing/WHATSAPP-*.md
 alwaysApply: false
 ---
 
@@ -18,3 +18,4 @@ Read **`docs/strategy-marketing/WHATSAPP-COMMUNITY-SYSTEM.md`** and **`docs/stra
 8. The Bengaluru invite on `/community/mybangalore-whatsapp-community-group` is a different city. Do not put it in the Chennai nav, footer, float, or join form.
 9. The public form always saves the request. The success screen does not show the group invite. The required step is **Message us for the group link**, which opens a chat to the desk. Send the invite only as a reply in that chat. Do not hide the form behind `WHATSAPP_COMMUNITY_ACCEPTING`.
 10. Free posting is separate. Public post buttons use `wa.me` and a `[MyChennaiCity]` starter (`src/content/free-posting.ts`). Do not send those clicks through the join form, and do not put the group invite on `/post-free`.
+11. The public watch list is `/whatsapp-group-spammers-chennai-tamilnadu`, with one indexable URL per number. The August flood file stays noindex. A listed number is also rejected on the join form. Show the number as text. No `tel:` or `wa.me` to a listed person. No ads on these URLs.

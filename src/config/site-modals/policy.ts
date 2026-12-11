@@ -25,6 +25,7 @@ export const siteModalPolicy: SiteModalPolicy = {
     "/chennai-whatsapp-group-tamil",
     "/chennai-whatsapp-community-guide",
     "/chennai-whatsapp-spammers",
+    "/whatsapp-group-spammers-chennai-tamilnadu",
     "/whatsapp-community",
     "/guides/bulk-waste-generator-readiness-checklist-2026",
     "/civic-tools/boundary-feedback",

@@ -20,8 +20,12 @@ export const WHATSAPP_COMMUNITY_PARTNERS_PATH = "/whatsapp-community/partners";
 /** Form gate. After submit, the person messages the desk. The invite is the reply. */
 export const WHATSAPP_COMMUNITY_JOIN_PATH = "/whatsapp-community/join";
 
-/** Flagged invite-flood / spam numbers for group admins */
+/** Flagged invite-flood / spam numbers for group admins. Stays noindex. */
 export const WHATSAPP_SPAMMERS_PAGE_PATH = "/chennai-whatsapp-spammers";
+
+/** Public, indexable list for Chennai and Tamil Nadu group owners. */
+export const WHATSAPP_NUMBER_WATCH_PATH =
+  "/whatsapp-group-spammers-chennai-tamilnadu";
 
 /** Neighbourhood admin toolkit (rules, spam workflow, links) */
 export const WHATSAPP_ADMINS_TOOLKIT_PATH = "/chennai-whatsapp-group-admins";

@@ -803,6 +803,7 @@ const BLOCKED_PREFIXES = [
   "/checkout",
   "/billing",
   "/business-profile/",
+  "/whatsapp-group-spammers-chennai-tamilnadu",
   "/dashboard",
 ];
 

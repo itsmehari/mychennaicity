@@ -202,6 +202,14 @@ describe("shouldShowSiteWideAd", () => {
     expect(shouldShowSiteWideAd("/business-profile/abk-liaison-llp")).toBe(
       false,
     );
+    expect(
+      shouldShowSiteWideAd("/whatsapp-group-spammers-chennai-tamilnadu"),
+    ).toBe(false);
+    expect(
+      shouldShowSiteWideAd(
+        "/whatsapp-group-spammers-chennai-tamilnadu/917010095990",
+      ),
+    ).toBe(false);
   });
 
   it("hides when the page already has an inline slot", () => {
