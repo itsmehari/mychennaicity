@@ -49,6 +49,8 @@ describe("featured job campaigns", () => {
     expect(isActiveFeaturedJobSlug(CAST, afterVv)).toBe(true);
     expect(isActiveFeaturedJobSlug(OFFICE, lastGuindyEvening)).toBe(true);
     expect(activeFeaturedJobCampaigns(afterGuindy).map((c) => c.englishSlug)).toEqual([
+      "business-development-executive-team-leader-sourcecorp-anna-nagar-november-2026",
+      "tele-sales-executive-wedding-assist-guindy-walk-in-november-2026",
       ...ASSETOWNS,
       CAST,
     ]);
@@ -61,6 +63,11 @@ describe("featured job campaigns", () => {
     const nextMorning = new Date("2026-12-13T18:30:00.000Z");
     expect(isActiveFeaturedJobSlug(CAST, lastEvening)).toBe(true);
     expect(activeFeaturedJobCampaigns(nextMorning).map((c) => c.englishSlug)).toEqual([
+      "warehouse-associate-ti-cycles-ambattur-december-2026",
+      "marketing-business-development-executive-a-power-associates-chennai-december-2026",
+      "helper-manali-carton-industries-manali-december-2026",
+      "business-development-executive-team-leader-sourcecorp-anna-nagar-november-2026",
+      "tele-sales-executive-wedding-assist-guindy-walk-in-november-2026",
       ...ASSETOWNS,
     ]);
     expect(isActiveFeaturedJobSlug(CAST, nextMorning)).toBe(false);

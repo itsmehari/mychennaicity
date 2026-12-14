@@ -18,8 +18,31 @@ export type FeaturedJobCampaign = {
   contextTa: string;
 };
 
-/** SOURCECORP Anna Nagar BDE and Team Leader through 29 Dec 2026. Assetowns Padur OMR six-pack through 17 Jan 2027. Casting studio through 13 Dec 2026. Guindy office assistant through 1 Dec 2026. Lenskart walk-in through 27 Nov 2026. Wedding Assist Guindy telesales through 23 Feb 2027. */
+/** TI Cycles Ambattur warehouse associate through 13 Mar 2027. A Power Associates St Thomas Mount through 12 Mar 2027. SOURCECORP Anna Nagar BDE and Team Leader through 29 Dec 2026. Assetowns Padur OMR six-pack through 17 Jan 2027. Casting studio through 13 Dec 2026. Guindy office assistant through 1 Dec 2026. Lenskart walk-in through 27 Nov 2026. Wedding Assist Guindy telesales through 23 Feb 2027. */
 export const FEATURED_JOB_CAMPAIGNS: readonly FeaturedJobCampaign[] = [
+  {
+    id: "ti-cycles-warehouse-associate-ambattur-2026-12",
+    englishSlug: "warehouse-associate-ti-cycles-ambattur-december-2026",
+    from: "2026-12-13",
+    until: "2027-03-13",
+    areaHubSlugs: ["ambattur-annanagar"],
+    contextEn:
+      "Warehouse Associate — TI Cycles, Ambattur. ₹18,000 take-home a month. 10th, 12th, or any degree. Male or female. Call 73974 24163.",
+    contextTa:
+      "வேர்ஹவுஸ் அசோசியேட் — TI Cycles, அம்பத்தூர். மாதம் ₹18,000 கைத்தொகை. 10th, 12th அல்லது எந்த பட்டமும். ஆண் அல்லது பெண். அழைப்பு 73974 24163.",
+  },
+  {
+    id: "a-power-associates-marketing-bde-st-thomas-mount-2026-12",
+    englishSlug:
+      "marketing-business-development-executive-a-power-associates-chennai-december-2026",
+    from: "2026-12-12",
+    until: "2027-03-12",
+    areaHubSlugs: ["saidapet-guindy-alandur"],
+    contextEn:
+      "Marketing and Business Development Executive — A Power Associates, Magazine Road, St Thomas Mount 600016. Office, 9:00 AM–6:00 PM. The flyer asks for a female candidate. Email apowerassociates.mktg@gmail.com.",
+    contextTa:
+      "மார்க்கெட்டிங் மற்றும் பிசினஸ் டெவலப்மென்ட் எக்ஸிக்யூட்டிவ் — A Power Associates, மாகசின் ரோடு, செயின்ட் தாமஸ் மவுண்ட் 600016. ஆபிஸ், காலை 9:00 – மாலை 6:00. விளம்பரம் பெண் விண்ணப்பதாரரைக் கேட்கிறது. மின்னஞ்சல் apowerassociates.mktg@gmail.com.",
+  },
   {
     id: "manali-carton-helper-manali-2026-12",
     englishSlug: "helper-manali-carton-industries-manali-december-2026",

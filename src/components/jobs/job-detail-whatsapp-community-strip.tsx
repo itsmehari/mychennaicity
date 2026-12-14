@@ -51,14 +51,14 @@ export function JobDetailWhatsAppCommunityStrip({
           </span>
           <div className="min-w-0">
             <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#128C7E]">
-              Chennai jobs community
+              MyChennaiCity community
             </p>
             <h2 className="mt-1 text-base font-semibold leading-snug text-[var(--foreground)] sm:text-lg">
-              Join our WhatsApp group
+              Join the Chennai group
             </h2>
             <p className="mt-1 text-sm leading-relaxed text-[var(--muted)]">
-              New Chennai jobs every Wednesday in the group. Same standards as
-              this listing. Request with your name and number.
+              The city group for people in Chennai — local news, jobs, events,
+              and neighbour updates. Request with your name and number.
             </p>
           </div>
         </div>

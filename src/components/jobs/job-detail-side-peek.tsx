@@ -61,7 +61,7 @@ export function JobDetailSidePeek({
   }, [pinned, rootId]);
 
   const tabs: { id: PanelId; label: string; tone: "wa" | "resume" }[] = [];
-  if (group) tabs.push({ id: "group", label: "Jobs group", tone: "wa" });
+  if (group) tabs.push({ id: "group", label: "City group", tone: "wa" });
   if (resume) tabs.push({ id: "resume", label: "Resume ₹49", tone: "resume" });
   if (tabs.length === 0) return null;
 
@@ -84,7 +84,7 @@ export function JobDetailSidePeek({
       id={rootId}
       className="job-side-peek"
       data-open={open ?? "closed"}
-      aria-label="Jobs group and resume help"
+      aria-label="City group and resume help"
       onMouseLeave={() => {
         if (finePointer) setHover(null);
       }}
