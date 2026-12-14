@@ -276,6 +276,8 @@
     "db:seed:chennai-job:pentabay-field-executive-clinic-property:live": "tsx scripts/seed-chennai-job-pentabay-field-executive-clinic-property.ts --live",
     "db:seed:chennai-job:manali-carton-helper": "tsx scripts/seed-chennai-job-manali-carton-industries-helper.ts",
     "db:seed:chennai-job:manali-carton-helper:live": "tsx scripts/seed-chennai-job-manali-carton-industries-helper.ts --live",
+    "db:seed:chennai-job:hitey-vadapalani": "tsx scripts/seed-chennai-job-hitey-vadapalani.ts",
+    "db:seed:chennai-job:hitey-vadapalani:live": "tsx scripts/seed-chennai-job-hitey-vadapalani.ts --live",
     "db:seed:chennai-job:ti-cycles-warehouse-associate-ambattur": "tsx scripts/seed-chennai-job-ti-cycles-warehouse-associate-ambattur.ts",
     "db:seed:chennai-job:ti-cycles-warehouse-associate-ambattur:live": "tsx scripts/seed-chennai-job-ti-cycles-warehouse-associate-ambattur.ts --live",
     "db:seed:chennai-job:a-power-associates-marketing-bde": "tsx scripts/seed-chennai-job-a-power-associates-marketing-bde.ts",

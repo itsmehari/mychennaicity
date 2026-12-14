@@ -18,8 +18,42 @@ export type FeaturedJobCampaign = {
   contextTa: string;
 };
 
-/** TI Cycles Ambattur warehouse associate through 13 Mar 2027. A Power Associates St Thomas Mount through 12 Mar 2027. SOURCECORP Anna Nagar BDE and Team Leader through 29 Dec 2026. Assetowns Padur OMR six-pack through 17 Jan 2027. Casting studio through 13 Dec 2026. Guindy office assistant through 1 Dec 2026. Lenskart walk-in through 27 Nov 2026. Wedding Assist Guindy telesales through 23 Feb 2027. */
+/** Hitey Vadapalani three roles through 15 Mar 2027. TI Cycles Ambattur warehouse associate through 13 Mar 2027. A Power Associates St Thomas Mount through 12 Mar 2027. SOURCECORP Anna Nagar BDE and Team Leader through 29 Dec 2026. Assetowns Padur OMR six-pack through 17 Jan 2027. Casting studio through 13 Dec 2026. Guindy office assistant through 1 Dec 2026. Lenskart walk-in through 27 Nov 2026. Wedding Assist Guindy telesales through 23 Feb 2027. */
 export const FEATURED_JOB_CAMPAIGNS: readonly FeaturedJobCampaign[] = [
+  {
+    id: "hitey-physiotherapist-vadapalani-2026-12",
+    englishSlug: "physiotherapist-hitey-vadapalani-december-2026",
+    from: "2026-12-15",
+    until: "2027-03-15",
+    areaHubSlugs: ["kodambakkam-t-nagar"],
+    contextEn:
+      "Physiotherapist — Hitey Rehabilitation & Wellness, Vadapalani. BPT or MPT. Full-time. Salary negotiable. Email office@hitey.in.",
+    contextTa:
+      "பிசியோதெரபிஸ்ட் — Hitey, வடபழனி. BPT அல்லது MPT. முழு நேரம். சம்பளம் பேசி முடிவு. மின்னஞ்சல் office@hitey.in.",
+  },
+  {
+    id: "hitey-occupational-therapist-vadapalani-2026-12",
+    englishSlug: "occupational-therapist-hitey-vadapalani-december-2026",
+    from: "2026-12-15",
+    until: "2027-03-15",
+    areaHubSlugs: ["kodambakkam-t-nagar"],
+    contextEn:
+      "Occupational Therapist — Hitey Rehabilitation & Wellness, Vadapalani. BOT or MOT. Full-time. Salary negotiable. Email office@hitey.in.",
+    contextTa:
+      "ஆக்குபேஷனல் தெரபிஸ்ட் — Hitey, வடபழனி. BOT அல்லது MOT. முழு நேரம். சம்பளம் பேசி முடிவு. மின்னஞ்சல் office@hitey.in.",
+  },
+  {
+    id: "hitey-clinic-support-vadapalani-2026-12",
+    englishSlug:
+      "clinic-support-staff-office-assistant-hitey-vadapalani-december-2026",
+    from: "2026-12-15",
+    until: "2027-03-15",
+    areaHubSlugs: ["kodambakkam-t-nagar"],
+    contextEn:
+      "Clinic Support Staff / Office Assistant — Hitey, Vadapalani. Basic computer work. Driving licence preferred. Full-time. Salary negotiable.",
+    contextTa:
+      "கிளினிக் சப்போர்ட் ஸ்டாஃப் / ஆபிஸ் அசிஸ்டென்ட் — Hitey, வடபழனி. அடிப்படை கணினி வேலை. ஓட்டுநர் உரிமம் விருப்பம். முழு நேரம். சம்பளம் பேசி முடிவு.",
+  },
   {
     id: "ti-cycles-warehouse-associate-ambattur-2026-12",
     englishSlug: "warehouse-associate-ti-cycles-ambattur-december-2026",
