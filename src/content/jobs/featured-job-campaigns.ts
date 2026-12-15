@@ -18,8 +18,20 @@ export type FeaturedJobCampaign = {
   contextTa: string;
 };
 
-/** Hitey Vadapalani three roles through 15 Mar 2027. TI Cycles Ambattur warehouse associate through 13 Mar 2027. A Power Associates St Thomas Mount through 12 Mar 2027. SOURCECORP Anna Nagar BDE and Team Leader through 29 Dec 2026. Assetowns Padur OMR six-pack through 17 Jan 2027. Casting studio through 13 Dec 2026. Guindy office assistant through 1 Dec 2026. Lenskart walk-in through 27 Nov 2026. Wedding Assist Guindy telesales through 23 Feb 2027. */
+/** Bollineni Group AGM/DGM Projects through 15 Mar 2027. Hitey Vadapalani three roles through 15 Mar 2027. TI Cycles Ambattur warehouse associate through 13 Mar 2027. A Power Associates St Thomas Mount through 12 Mar 2027. SOURCECORP Anna Nagar BDE and Team Leader through 29 Dec 2026. Assetowns Padur OMR six-pack through 17 Jan 2027. Casting studio through 13 Dec 2026. Guindy office assistant through 1 Dec 2026. Lenskart walk-in through 27 Nov 2026. Wedding Assist Guindy telesales through 23 Feb 2027. */
 export const FEATURED_JOB_CAMPAIGNS: readonly FeaturedJobCampaign[] = [
+  {
+    id: "bollineni-agm-dgm-projects-perumbakkam-2026-12",
+    englishSlug:
+      "agm-dgm-projects-bollineni-group-sithalapakkam-perumbakkam-december-2026",
+    from: "2026-12-15",
+    until: "2027-03-15",
+    areaHubSlugs: ["omr-perungudi-sholinganallur"],
+    contextEn:
+      "AGM/DGM — Projects at Bollineni Group, Sithalapakkam and Perumbakkam. B.Tech Civil, 20+ years, high-rise with Mivan. ₹20–25 LPA. Email hr@bscpl.net.",
+    contextTa:
+      "AGM/DGM — ப்ராஜெக்ட்ஸ், Bollineni Group, சித்தாலப்பாக்கம் மற்றும் பெரும்பாக்கம். B.Tech சிவில், 20+ ஆண்டுகள், Mivan உயரமான கட்டிடம். ஆண்டுக்கு ₹20–25 லட்சம். மின்னஞ்சல் hr@bscpl.net.",
+  },
   {
     id: "hitey-physiotherapist-vadapalani-2026-12",
     englishSlug: "physiotherapist-hitey-vadapalani-december-2026",
