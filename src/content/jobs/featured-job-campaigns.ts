@@ -18,8 +18,20 @@ export type FeaturedJobCampaign = {
   contextTa: string;
 };
 
-/** Bollineni Group AGM/DGM Projects through 15 Mar 2027. Hitey Vadapalani three roles through 15 Mar 2027. TI Cycles Ambattur warehouse associate through 13 Mar 2027. A Power Associates St Thomas Mount through 12 Mar 2027. SOURCECORP Anna Nagar BDE and Team Leader through 29 Dec 2026. Assetowns Padur OMR six-pack through 17 Jan 2027. Casting studio through 13 Dec 2026. Guindy office assistant through 1 Dec 2026. Lenskart walk-in through 27 Nov 2026. Wedding Assist Guindy telesales through 23 Feb 2027. */
+/** VIHANA ENTERPRISES Guindy office staff through 16 Mar 2027. Bollineni Group AGM/DGM Projects through 15 Mar 2027. Hitey Vadapalani three roles through 15 Mar 2027. TI Cycles Ambattur warehouse associate through 13 Mar 2027. A Power Associates St Thomas Mount through 12 Mar 2027. SOURCECORP Anna Nagar BDE and Team Leader through 29 Dec 2026. Assetowns Padur OMR six-pack through 17 Jan 2027. Casting studio through 13 Dec 2026. Guindy office assistant through 1 Dec 2026. Lenskart walk-in through 27 Nov 2026. Wedding Assist Guindy telesales through 23 Feb 2027. */
 export const FEATURED_JOB_CAMPAIGNS: readonly FeaturedJobCampaign[] = [
+  {
+    id: "vihana-enterprises-office-staff-guindy-2026-12",
+    englishSlug:
+      "office-staff-office-assistant-vihana-enterprises-guindy-december-2026",
+    from: "2026-12-16",
+    until: "2027-03-16",
+    areaHubSlugs: ["saidapet-guindy-alandur"],
+    contextEn:
+      "Office Staff / Office Assistant — VIHANA ENTERPRISES, Guindy. Tamil candidates. ₹23,000–₹45,000 a month. 10th, 12th, diploma, or any degree. Call or WhatsApp 86081 50560.",
+    contextTa:
+      "ஆபிஸ் ஸ்டாஃப் / ஆபிஸ் அசிஸ்டென்ட் — VIHANA ENTERPRISES, கிண்டி. தமிழ் விண்ணப்பதாரர்கள். மாதம் ₹23,000–₹45,000. 10th, 12th, டிப்ளமோ அல்லது எந்த பட்டமும். அழைப்பு அல்லது WhatsApp 86081 50560.",
+  },
   {
     id: "bollineni-agm-dgm-projects-perumbakkam-2026-12",
     englishSlug:
