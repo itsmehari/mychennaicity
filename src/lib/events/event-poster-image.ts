@@ -156,6 +156,10 @@ const POSTERS_BY_SLUG: Record<string, EventPosterSpec> = {
     src: "/images/events/farmers-grievance-day-meeting-tiruvallur-october-2026.jpg",
     alt: "Tamil Nadu DIPR poster — farmers' welfare grievance day meeting at the Tiruvallur District Collectorate, Friday 30 October 2026, 10:00 AM",
   },
+  "prime-sabha-2026-geetham-auditorium-srm-prime-ramapuram": {
+    src: "/images/events/prime-sabha-2026-srm-prime-hospital-ramapuram.png",
+    alt: "Prime Sabha 2026 poster — SRM Prime Hospital Ramapuram, The Geetham Auditorium, 25 to 27 December 2026, 5 PM onwards, entry free",
+  },
   "fujifilm-spectrum-chennai-victoria-public-hall-december-2026": {
     src: "/images/events/fujifilm-spectrum-chennai-victoria-public-hall-december-2026.png",
     alt: "Fujifilm Spectrum poster — Imagine. Create. Inspire. Victoria Public Hall, Chennai, 11 to 13 December 2026, 11:00 AM onwards",

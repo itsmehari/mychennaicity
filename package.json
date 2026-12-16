@@ -126,6 +126,8 @@
     "db:seed:event:tiruvallur-farmers-grievance-day:live": "tsx scripts/seed-event-tiruvallur-farmers-grievance-day-october-2026.ts --live",
     "db:seed:event:eyes-of-madras-8": "tsx scripts/seed-event-eyes-of-madras-8-lalit-kala-akademi-december-2026.ts",
     "db:seed:event:eyes-of-madras-8:live": "tsx scripts/seed-event-eyes-of-madras-8-lalit-kala-akademi-december-2026.ts --live",
+    "db:seed:event:prime-sabha-2026": "tsx scripts/seed-event-prime-sabha-2026-ramapuram.ts",
+    "db:seed:event:prime-sabha-2026:live": "tsx scripts/seed-event-prime-sabha-2026-ramapuram.ts --live",
     "db:seed:event:fujifilm-spectrum-chennai": "tsx scripts/seed-event-fujifilm-spectrum-chennai-december-2026.ts",
     "db:seed:event:fujifilm-spectrum-chennai:live": "tsx scripts/seed-event-fujifilm-spectrum-chennai-december-2026.ts --live",
     "db:seed:fujifilm-spectrum-chennai-december-2026": "tsx scripts/seed-fujifilm-spectrum-chennai-december-2026.ts",
