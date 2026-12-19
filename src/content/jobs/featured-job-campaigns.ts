@@ -18,8 +18,20 @@ export type FeaturedJobCampaign = {
   contextTa: string;
 };
 
-/** Thambi Vilas Cafe Navalur four roles through 19 Mar 2027. SHANVI OKOK TAXI Guindy telecaller through 19 Mar 2027. Seyan Imaging T. Nagar document scanning through 17 Mar 2027. VIHANA ENTERPRISES Guindy office staff through 16 Mar 2027. Bollineni Group AGM/DGM Projects through 15 Mar 2027. Hitey Vadapalani three roles through 15 Mar 2027. TI Cycles Ambattur warehouse associate through 13 Mar 2027. A Power Associates St Thomas Mount through 12 Mar 2027. SOURCECORP Anna Nagar BDE and Team Leader through 29 Dec 2026. Assetowns Padur OMR six-pack through 17 Jan 2027. Casting studio through 13 Dec 2026. Guindy office assistant through 1 Dec 2026. Lenskart walk-in through 27 Nov 2026. Wedding Assist Guindy telesales through 23 Feb 2027. */
+/** Grandmoss Energy Porur front desk through 19 Mar 2027. Thambi Vilas Cafe Navalur four roles through 19 Mar 2027. SHANVI OKOK TAXI Guindy telecaller through 19 Mar 2027. Seyan Imaging T. Nagar document scanning through 17 Mar 2027. VIHANA ENTERPRISES Guindy office staff through 16 Mar 2027. Bollineni Group AGM/DGM Projects through 15 Mar 2027. Hitey Vadapalani three roles through 15 Mar 2027. TI Cycles Ambattur warehouse associate through 13 Mar 2027. A Power Associates St Thomas Mount through 12 Mar 2027. SOURCECORP Anna Nagar BDE and Team Leader through 29 Dec 2026. Assetowns Padur OMR six-pack through 17 Jan 2027. Casting studio through 13 Dec 2026. Guindy office assistant through 1 Dec 2026. Lenskart walk-in through 27 Nov 2026. Wedding Assist Guindy telesales through 23 Feb 2027. */
 export const FEATURED_JOB_CAMPAIGNS: readonly FeaturedJobCampaign[] = [
+  {
+    id: "grandmoss-energy-front-desk-porur-2026-12",
+    englishSlug:
+      "front-desk-admin-assistant-grandmoss-energy-porur-december-2026",
+    from: "2026-12-19",
+    until: "2027-03-19",
+    areaHubSlugs: ["valasaravakkam-porur"],
+    contextEn:
+      "Female Front Desk & Admin Assistant — Grandmoss Energy, Porur. ₹12,000–₹15,000 a month. Tally preferred; training provided. Call or WhatsApp 98404 94094.",
+    contextTa:
+      "பெண் ஃபிரண்ட் டெஸ்க் மற்றும் அட்மின் அசிஸ்டென்ட் — Grandmoss Energy, போரூர். மாதம் ₹12,000–₹15,000. Tally விருப்பம்; பயிற்சி தரப்படும். அழைப்பு அல்லது WhatsApp 98404 94094.",
+  },
   {
     id: "thambi-vilas-assistant-chef-navalur-2026-12",
     englishSlug: "assistant-chef-thambi-vilas-cafe-navalur-december-2026",
@@ -337,6 +349,28 @@ export function istCalendarDate(now: Date = new Date()): string {
     month: "2-digit",
     day: "2-digit",
   }).format(now);
+}
+
+/** Add whole days to an IST calendar date. `isoDate` is YYYY-MM-DD. */
+export function addIstCalendarDays(isoDate: string, days: number): string {
+  const [year, month, day] = isoDate.split("-").map(Number);
+  const next = new Date(Date.UTC(year, month - 1, day + days));
+  return next.toISOString().slice(0, 10);
+}
+
+/** Inclusive last day of a boost that starts on `from` and lasts `days` IST days. */
+export function featuredBoostUntilDate(from: string, days: number): string {
+  return addIstCalendarDays(from, Math.max(1, days) - 1);
+}
+
+export function featuredJobsPinnedThroughFrom(
+  campaigns: readonly FeaturedJobCampaign[],
+): string | null {
+  if (campaigns.length === 0) return null;
+  return campaigns.reduce(
+    (latest, campaign) => (campaign.until > latest ? campaign.until : latest),
+    campaigns[0].until,
+  );
 }
 
 export function isFeaturedJobCampaignActive(
