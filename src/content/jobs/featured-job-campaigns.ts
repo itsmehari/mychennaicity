@@ -18,8 +18,75 @@ export type FeaturedJobCampaign = {
   contextTa: string;
 };
 
-/** VIHANA ENTERPRISES Guindy office staff through 16 Mar 2027. Bollineni Group AGM/DGM Projects through 15 Mar 2027. Hitey Vadapalani three roles through 15 Mar 2027. TI Cycles Ambattur warehouse associate through 13 Mar 2027. A Power Associates St Thomas Mount through 12 Mar 2027. SOURCECORP Anna Nagar BDE and Team Leader through 29 Dec 2026. Assetowns Padur OMR six-pack through 17 Jan 2027. Casting studio through 13 Dec 2026. Guindy office assistant through 1 Dec 2026. Lenskart walk-in through 27 Nov 2026. Wedding Assist Guindy telesales through 23 Feb 2027. */
+/** Thambi Vilas Cafe Navalur four roles through 19 Mar 2027. SHANVI OKOK TAXI Guindy telecaller through 19 Mar 2027. Seyan Imaging T. Nagar document scanning through 17 Mar 2027. VIHANA ENTERPRISES Guindy office staff through 16 Mar 2027. Bollineni Group AGM/DGM Projects through 15 Mar 2027. Hitey Vadapalani three roles through 15 Mar 2027. TI Cycles Ambattur warehouse associate through 13 Mar 2027. A Power Associates St Thomas Mount through 12 Mar 2027. SOURCECORP Anna Nagar BDE and Team Leader through 29 Dec 2026. Assetowns Padur OMR six-pack through 17 Jan 2027. Casting studio through 13 Dec 2026. Guindy office assistant through 1 Dec 2026. Lenskart walk-in through 27 Nov 2026. Wedding Assist Guindy telesales through 23 Feb 2027. */
 export const FEATURED_JOB_CAMPAIGNS: readonly FeaturedJobCampaign[] = [
+  {
+    id: "thambi-vilas-assistant-chef-navalur-2026-12",
+    englishSlug: "assistant-chef-thambi-vilas-cafe-navalur-december-2026",
+    from: "2026-12-19",
+    until: "2027-03-19",
+    areaHubSlugs: ["omr-perungudi-sholinganallur"],
+    contextEn:
+      "Assistant Chef — Thambi Vilas Cafe, Navalur. Two seats. Gents accommodation and food provided. Call 87549 73833 or 81245 37432.",
+    contextTa:
+      "அசிஸ்டென்ட் செஃப் — Thambi Vilas Cafe, நாவலூர். இரண்டு இடங்கள். ஆண்கள் தங்குமிடம் மற்றும் உணவு. அழைப்பு 87549 73833 அல்லது 81245 37432.",
+  },
+  {
+    id: "thambi-vilas-team-members-navalur-2026-12",
+    englishSlug: "team-member-south-indian-restaurant-navalur-chennai",
+    from: "2026-12-19",
+    until: "2027-03-19",
+    areaHubSlugs: ["omr-perungudi-sholinganallur"],
+    contextEn:
+      "Team Members (Kitchen & Service) — Thambi Vilas Cafe, Navalur. Eight seats. Gents accommodation and food provided. Call 87549 73833.",
+    contextTa:
+      "டீம் மெம்பர்கள் (சமையலறை மற்றும் சேவை) — Thambi Vilas Cafe, நாவலூர். எட்டு இடங்கள். ஆண்கள் தங்குமிடம் மற்றும் உணவு. அழைப்பு 87549 73833.",
+  },
+  {
+    id: "thambi-vilas-shift-incharge-navalur-2026-12",
+    englishSlug: "shift-in-charge-south-indian-restaurant-navalur-chennai",
+    from: "2026-12-19",
+    until: "2027-03-19",
+    areaHubSlugs: ["omr-perungudi-sholinganallur"],
+    contextEn:
+      "Shift Incharge — Thambi Vilas Cafe, Navalur. Two seats. Gents accommodation and food provided. Call 87549 73833 or 81245 37432.",
+    contextTa:
+      "ஷிப்ட் இன்சார்ஜ் — Thambi Vilas Cafe, நாவலூர். இரண்டு இடங்கள். ஆண்கள் தங்குமிடம் மற்றும் உணவு. அழைப்பு 87549 73833 அல்லது 81245 37432.",
+  },
+  {
+    id: "thambi-vilas-restaurant-manager-navalur-2026-12",
+    englishSlug: "restaurant-manager-south-indian-restaurant-navalur-chennai",
+    from: "2026-12-19",
+    until: "2027-03-19",
+    areaHubSlugs: ["omr-perungudi-sholinganallur"],
+    contextEn:
+      "Restaurant Manager — Thambi Vilas Cafe, Navalur. One seat. Gents accommodation and food provided. Call 87549 73833 or 81245 37432.",
+    contextTa:
+      "ரெஸ்டாரன்ட் மேலாளர் — Thambi Vilas Cafe, நாவலூர். ஒரு இடம். ஆண்கள் தங்குமிடம் மற்றும் உணவு. அழைப்பு 87549 73833 அல்லது 81245 37432.",
+  },
+  {
+    id: "shanvi-okok-taxi-telecaller-guindy-2026-12",
+    englishSlug: "telecaller-shanvi-okok-taxi-guindy-december-2026",
+    from: "2026-12-19",
+    until: "2027-03-19",
+    areaHubSlugs: ["saidapet-guindy-alandur"],
+    contextEn:
+      "Telecaller — SHANVI OKOK TAXI, Guindy. ₹15,000–₹20,000 a month plus weekly incentive. Freshers and 1–2 years. Call 73053 60999 or walk in.",
+    contextTa:
+      "டெலிகாலர் — SHANVI OKOK TAXI, கிண்டி. மாதம் ₹15,000–₹20,000, வாராந்திர ஊக்கத்தொகை. புதியவர்கள் மற்றும் 1–2 ஆண்டுகள். அழைப்பு 73053 60999 அல்லது நேரில்.",
+  },
+  {
+    id: "seyan-imaging-document-scanning-t-nagar-2026-12",
+    englishSlug:
+      "document-scanning-seyan-imaging-t-nagar-pondy-bazaar-december-2026",
+    from: "2026-12-17",
+    until: "2027-03-17",
+    areaHubSlugs: ["kodambakkam-t-nagar"],
+    contextEn:
+      "Document scanning — Seyan Imaging, T. Nagar Pondy Bazaar. ₹12,000 take-home a month. Minimum +2, any degree. WhatsApp Kannan on 86105 91712.",
+    contextTa:
+      "டாக்குமென்ட் ஸ்கேனிங் — Seyan Imaging, டி. நகர் பாண்டி பஜார். டேக் ஹோம் மாதம் ₹12,000. குறைந்தது +2, எந்த பட்டமும். கண்ணன் WhatsApp 86105 91712.",
+  },
   {
     id: "vihana-enterprises-office-staff-guindy-2026-12",
     englishSlug:

@@ -21,7 +21,7 @@ export type EventHubCategoryId = (typeof EVENT_HUB_CATEGORIES)[number]["id"];
  * First entry is the top card. Drop a slug after the run ends.
  */
 export const HUB_LEAD_EVENT_SLUGS = [
-  "fujifilm-spectrum-chennai-victoria-public-hall-december-2026",
+  "awesome-weekend-chennai-december-2026",
 ] as const;
 
 export function eventHubLeadRank(slugOrHref: string): number {

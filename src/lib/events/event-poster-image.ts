@@ -164,6 +164,18 @@ const POSTERS_BY_SLUG: Record<string, EventPosterSpec> = {
     src: "/images/events/fujifilm-spectrum-chennai-victoria-public-hall-december-2026.png",
     alt: "Fujifilm Spectrum poster — Imagine. Create. Inspire. Victoria Public Hall, Chennai, 11 to 13 December 2026, 11:00 AM onwards",
   },
+  "awesome-weekend-chennai-december-2026": {
+    src: "/images/events/awesome-weekend-chennai-december-2026.jpg",
+    alt: "Awesome Weekend poster — street music in front of Ripon Building, Chennai, 19 to 20 December 2026, 47 venues and 155 shows",
+  },
+  "madhuradhwani-adi-sankara-lec-dem-series-mylapore-december-2026": {
+    src: "/images/events/madhuradhwani-adi-sankara-lec-dem-series-mylapore-december-2026.png",
+    alt: "Madhuradhwani and Adi Sankara Fine Arts Lec Dem Series poster — Arkay Convention Center, Mylapore, 31 December 2026 to 5 January 2027, 6:30 pm",
+  },
+  "indian-dance-festival-shore-temple-mamallapuram-2026-27": {
+    src: "/images/events/indian-dance-festival-shore-temple-mamallapuram-2026-27.png",
+    alt: "Indian Dance Festival poster — Shore Temple, Mamallapuram, 18 December 2026 to 17 January 2027, 5:30 PM to 8:00 PM, free entry",
+  },
   "eyes-of-madras-8-the-chennai-photowalk-lalit-kala-akademi-december-2026": {
     src: "/images/events/eyes-of-madras-8-the-chennai-photowalk-lalit-kala-akademi-december-2026.png",
     alt: "Eyes of Madras 8.0 poster — The Chennai PhotoWalk annual photo exhibition, Lalit Kala Akademi, Chennai, 7–13 December 2026",
@@ -399,7 +411,34 @@ const POSTERS_BY_SLUG: Record<string, EventPosterSpec> = {
 };
 
 /** Extra flyers shown under the description. The hub and hero use POSTERS_BY_SLUG. */
-const EXTRA_POSTERS_BY_SLUG: Record<string, EventPosterSpec[]> = {};
+const EXTRA_POSTERS_BY_SLUG: Record<string, EventPosterSpec[]> = {
+  "awesome-weekend-chennai-december-2026": [
+    {
+      src: "/images/events/awesome-weekend-chennai-parks-part-1-december-2026.png",
+      alt: "Awesome Weekend parks part 1 of 2 — Infinity Park, Jeeva Park, Nageshwara Rao Park, Tower Park Anna Nagar, Independence Day Park Nungambakkam, 19–20 December 2026",
+    },
+    {
+      src: "/images/events/awesome-weekend-chennai-parks-part-2-december-2026.png",
+      alt: "Awesome Weekend parks part 2 of 2 — May Day Park, Sivan Park, B Canal Thiruvanmiyur Park, Natesan Park, Independence Day Park Nanganallur, 19–20 December 2026",
+    },
+    {
+      src: "/images/events/awesome-weekend-chennai-metro-blue-line-december-2026.png",
+      alt: "Awesome Weekend Metro Blue Line schedule — nine stations, ten shows, 19–20 December 2026",
+    },
+    {
+      src: "/images/events/awesome-weekend-chennai-ripon-museum-december-2026.png",
+      alt: "Awesome Weekend Ripon Building Periamet and Museum Egmore schedule, 19–20 December 2026",
+    },
+    {
+      src: "/images/events/awesome-weekend-chennai-pedestrian-plazas-december-2026.png",
+      alt: "Awesome Weekend pedestrian plazas schedule — Pondy Bazaar T Nagar spots 1 to 4 and KNK Road, 19–20 December 2026",
+    },
+    {
+      src: "/images/events/awesome-weekend-chennai-malls-december-2026.png",
+      alt: "Awesome Weekend malls schedule — Rotticious Royapettah, Spencers Plaza, Grand Square Velachery, VR Mall Anna Nagar, 19–20 December 2026",
+    },
+  ],
+};
 
 export function getRegisteredEventPoster(slug: string): EventPosterSpec | null {
   return POSTERS_BY_SLUG[slug.trim()] ?? null;

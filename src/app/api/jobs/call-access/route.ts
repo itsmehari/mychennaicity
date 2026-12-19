@@ -71,7 +71,8 @@ export async function POST(request: NextRequest) {
 
   const db = getDb();
 
-  if (kind === "job_seeker") {
+  try {
+    if (kind === "job_seeker") {
     const [row] = await db
       .select({
         id: jobSeekerPosts.id,
@@ -149,4 +150,11 @@ export async function POST(request: NextRequest) {
       .onConflictDoNothing();
 
   return NextResponse.json({ phone: employerPhone }, { headers: NO_STORE });
+  } catch (error) {
+    console.error("[call-access] save failed", error);
+    return NextResponse.json(
+      { error: "Could not save your number. Try again." },
+      { status: 500, headers: NO_STORE },
+    );
+  }
 }

@@ -269,6 +269,15 @@ export function JobPostingDetail({
       <JobsDetailLayout
         main={
           <>
+            {employer.name === "Thambi Vilas Cafe" ? (
+              <img
+                src="/images/listings/thambi-vilas-cafe-strip.jpg"
+                alt="Thambi Vilas Cafe dining room"
+                width={360}
+                height={168}
+                className="mcc-jobs-detail__strip"
+              />
+            ) : null}
             <JobsDetailBody
               title={
                 job.slug === SHAKZ_ODC_SLUG

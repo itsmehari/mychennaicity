@@ -14,6 +14,11 @@ import { finishListingSeedLive } from "./lib/seed-event-shared";
 import * as schema from "../src/db/schema";
 import { cities, employers, jobPostings } from "../src/db/schema/tables";
 
+console.error(
+  "Superseded by scripts/seed-chennai-job-thambi-vilas-cafe-navalur.ts. The December flyer names Thambi Vilas Cafe.",
+);
+process.exit(1);
+
 const live =
   process.env.SEED_LIVE === "1" || process.argv.includes("--live");
 
