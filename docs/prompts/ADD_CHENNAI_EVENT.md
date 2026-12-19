@@ -36,7 +36,7 @@
 | Address | Recommended | GST Road, Guindy, Chennai |
 | Area / locality | Recommended | Guindy |
 | Organiser | Recommended | Lions Council of India |
-| Description (markdown) | Yes | Programme, guests, dress code, contact |
+| Description (markdown) | Yes | Programme, guests, dress code, contact. Timed slots and labelled facts may stay as bullets; the standard detail page draws a table when two or more lines share that shape. |
 | Featured on hub? | Optional | true for flagship listings |
 | Ticket / registration URL | Optional | Not a DB field yet — put in description or WhatsApp CTA |
 | Official PDF | Optional | Upload to `public/documents/...` |

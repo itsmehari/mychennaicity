@@ -73,7 +73,10 @@ Indexation rules: [`CONTENT_ARCHITECTURE.md`](CONTENT_ARCHITECTURE.md#events-and
 | Mobile sticky actions (share, calendar, directions) | `src/components/events/event-mobile-actions.tsx` |
 | Share (Web Share API + copy fallback) | `src/components/events/event-share-button.tsx` |
 | Maps / calendar / organiser parse | `src/lib/events/event-detail-helpers.ts` |
+| Description + detected tables | `src/components/events/event-description.tsx` · `src/lib/events/detect-event-tables.ts` |
 | Styles | `src/styles/event-detail.css` |
+
+**Schedule tables (standard detail):** the stored `description` stays as printed. At render time, `splitEventDescription` upgrades a run of two or more matching lines into a responsive table: timed slots (`5:30–6:00 PM — …`), labelled facts (`**Violin:** …`), venue Day 1 / Day 2 lines, dated programme cards, or a written GFM table. A mixed run stays a list. Phone layout stacks each row; wide layout keeps columns. Do not rewrite live descriptions just to draw the table. Rich festival pages keep the day-wise accordion.
 
 **SEO:** `src/lib/seo/event-jsonld.ts` — Event + BreadcrumbList; `organizer` only when parsed from description. Rich festivals: `src/lib/seo/festival-event-jsonld.ts`.
 
@@ -202,6 +205,7 @@ Use `istToUtcDate(y, m, d, hour, minute)` from `seed-event-shared.ts`, or explic
 
 | Date | Change |
 |------|--------|
+| 2026-12-19 | Standard event detail detects tabular description blocks (timed slots, labelled facts, venue Day 1 / Day 2 lines, dated programme cards, GFM tables) and renders a responsive table. Stored markdown stays as printed. |
 | 2026-12-19 | Indian Dance Festival (Shore Temple, Mamallapuram; 18 Dec 2026–17 Jan 2027; poster 5:30–8:00 PM; tourism page 5:30–8:30 PM; free entry; inauguration card and 19 Dec official line-up) via `db:seed:event:indian-dance-festival-mamallapuram`. Poster `public/images/events/indian-dance-festival-shore-temple-mamallapuram-2026-27.png`. |
 | 2026-12-19 | Madhuradhwani / Adi Sankara Fine Arts Lec Dem Series (Arkay Convention Center, Mylapore; header prints daily 31 Dec 2026–5 Jan 2027 at 6:30 pm; five dated cards; 1 Jan is not listed; 4 Jan card prints 4:30–6:30 pm against the 6:30 pm header; poster prints no fare; Rasika.life lists 31 Dec as free) via `db:seed:event:madhuradhwani-lec-dem`. Poster `public/images/events/madhuradhwani-adi-sankara-lec-dem-series-mylapore-december-2026.png`. |
 | 2026-12-19 | Awesome Weekend 2026 street music (cover prints 47 venues and 155 shows; six supplied sheets list 31 venues and 114 shows across parks, Metro Blue Line, Ripon Building, Egmore museum, Pondy Bazaar, KNK Road, and four malls; 19–20 Dec; first slot 6:00 AM; last printed slot Rotticious 8:30–9:30 PM Saturday; sheets print no fare; Indulge Express says entry free; DT Next names Pondy Bazaar and Thiruvanmiyur open mics and a Marina finale with no clocks) via `db:seed:event:awesome-weekend-chennai`. News twin `db:seed:awesome-weekend-chennai-december-2026`. Poster `public/images/events/awesome-weekend-chennai-december-2026.jpg`. Lead pin replaces Fujifilm Spectrum. |

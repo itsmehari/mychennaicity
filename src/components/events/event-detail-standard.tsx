@@ -14,8 +14,8 @@ import {
   EventSummaryCard,
 } from "@/components/events/event-detail-parts";
 import { EventMobileActions } from "@/components/events/event-mobile-actions";
+import { EventDescription } from "@/components/events/event-description";
 import { EventReaderViews } from "@/components/events/event-reader-views";
-import { ArticleProse } from "@/components/news/article-prose";
 import {
   InteriorCrossNav,
   PageBreadcrumbs,
@@ -209,13 +209,13 @@ export function EventDetailStandard({
             <>
               {intro ? (
                 <div className="mcc-event-content-intro mcc-event-content mt-8">
-                  <ArticleProse content={intro} />
+                  <EventDescription content={intro} />
                 </div>
               ) : null}
               <EventHostingCta className="mt-8" />
               {rest ? (
                 <div className="mcc-event-content mt-8">
-                  <ArticleProse content={rest} />
+                  <EventDescription content={rest} />
                 </div>
               ) : null}
               {extraPosters.length ? (
