@@ -1,6 +1,7 @@
 import { isActiveFeaturedJobSlug } from "@/content/jobs/featured-job-campaigns";
 import type { JobPostingWithEmployer } from "@/domains/jobs";
 import { formatJobCompensation } from "@/lib/jobs/format-compensation";
+import { jobEnglishSlug } from "@/lib/jobs/job-language";
 import { CHENNAI_JOBS_HUB_PATH } from "@/lib/routes/chennai-jobs";
 
 export type ChennaiJobsHubCard = {
@@ -293,7 +294,10 @@ function quickChipMatches(chipId: string, card: ChennaiJobsHubCard): boolean {
   }
 }
 
-export function buildChennaiJobsHubCard(row: JobPostingWithEmployer): ChennaiJobsHubCard {
+export function buildChennaiJobsHubCard(
+  row: JobPostingWithEmployer,
+  featuredEnglishSlugs?: ReadonlySet<string>,
+): ChennaiJobsHubCard {
   const { job, employer } = row;
   const hay = `${job.title} ${job.body}`;
   const hasTamil = /tamil/i.test(hay);
@@ -334,7 +338,9 @@ export function buildChennaiJobsHubCard(row: JobPostingWithEmployer): ChennaiJob
     sortDate: (job.publishedAt ?? job.createdAt).getTime(),
     isWalkIn,
     isFresherFriendly,
-    featured: isActiveFeaturedJobSlug(job.slug),
+    featured: featuredEnglishSlugs
+      ? featuredEnglishSlugs.has(jobEnglishSlug(job.slug))
+      : isActiveFeaturedJobSlug(job.slug),
     hasTamil,
     hasEnglish,
     salaryMin: job.salaryDisclosed ? job.salaryMin : null,
@@ -343,8 +349,9 @@ export function buildChennaiJobsHubCard(row: JobPostingWithEmployer): ChennaiJob
 
 export function buildChennaiJobsHubCards(
   rows: JobPostingWithEmployer[],
+  featuredEnglishSlugs?: ReadonlySet<string>,
 ): ChennaiJobsHubCard[] {
-  return rows.map(buildChennaiJobsHubCard);
+  return rows.map((row) => buildChennaiJobsHubCard(row, featuredEnglishSlugs));
 }
 
 export function filterChennaiJobsHubCards(

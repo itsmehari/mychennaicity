@@ -32,6 +32,7 @@ import {
   filtersFromHubQuery,
   hubQueryIsFiltered,
 } from "@/lib/jobs/chennai-jobs-hub-helpers";
+import { loadActiveFeaturedEnglishSlugs } from "@/lib/jobs/featured-jobs";
 
 const titleSegment = "Open jobs in Chennai";
 const ALL_JOBS_LIMIT = 200;
@@ -95,7 +96,13 @@ export default async function ChennaiJobsOpeningsPage({ searchParams }: Props) {
     seekingTotal = 0;
   }
 
-  const hubCards = buildChennaiJobsHubCards(dbJobs);
+  let featuredEnglishSlugs: Set<string> | undefined;
+  try {
+    featuredEnglishSlugs = await loadActiveFeaturedEnglishSlugs();
+  } catch {
+    featuredEnglishSlugs = undefined;
+  }
+  const hubCards = buildChennaiJobsHubCards(dbJobs, featuredEnglishSlugs);
 
   return (
     <div className={interiorMainClassName}>

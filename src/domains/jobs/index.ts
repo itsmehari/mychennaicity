@@ -29,3 +29,15 @@ export {
   loadCategoryLanding,
   loadLocalityLanding,
 } from "./landings";
+export {
+  clearBoostFollowUpSent,
+  defaultBoostContext,
+  endPaidFeaturedBoost,
+  getActivePaidBoostForJob,
+  getBoostFollowUpSentAt,
+  listActivePaidFeaturedCampaigns,
+  markBoostFollowUpSent,
+  parseAreaHubSlugs,
+  startPaidFeaturedBoost,
+  type JobFeaturedBoostRow,
+} from "./featured-boosts";

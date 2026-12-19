@@ -6,6 +6,10 @@ import {
   type FreePostKind,
   freePostGuide,
 } from "@/content/free-posting";
+import {
+  JOB_POSTING_PLANS_PATH,
+  JOB_POSTING_PLANS_TA_PATH,
+} from "@/content/jobs/job-posting-plans";
 import { DeskPostAnchor } from "@/components/free-posting/desk-post-context";
 import {
   freePostFaqJsonLd,
@@ -66,6 +70,25 @@ export function FreePostGuidePage({ kind }: { kind: FreePostKind }) {
       <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[var(--muted)]">
         {guide.sendLine}
       </p>
+      {kind === "job" ? (
+        <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[var(--muted)]">
+          More than one vacancy, or a featured boost?{" "}
+          <Link
+            href={JOB_POSTING_PLANS_PATH}
+            className="font-semibold text-[var(--accent)] underline-offset-4 hover:underline"
+          >
+            See job posting plans
+          </Link>
+          {" · "}
+          <Link
+            href={JOB_POSTING_PLANS_TA_PATH}
+            className="font-semibold text-[var(--accent)] underline-offset-4 hover:underline"
+          >
+            தமிழ் திட்டங்கள்
+          </Link>
+          .
+        </p>
+      ) : null}
 
       <section className="mt-10" aria-labelledby="who-for">
         <h2 id="who-for" className="text-2xl font-semibold tracking-tight">

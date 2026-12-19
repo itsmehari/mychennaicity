@@ -30,7 +30,9 @@ function parseFilter(raw: string | undefined): Filter {
 }
 
 function noticeText(code: string | undefined): string | null {
-  if (code === "open") return "Published.";
+  if (code === "open") {
+    return "Published. Open the job and copy “Boost this role for ₹49” if this was a free post.";
+  }
   if (code === "draft") return "Unpublished.";
   if (code === "closed") return "Closed.";
   if (code === "closed-expired") return "Expired open roles are now closed.";
@@ -73,7 +75,7 @@ export default async function AdminJobsPage({
     <div className="mx-auto w-full max-w-6xl space-y-4 px-4 py-6">
       <DeskPageHeader
         title="Job listings"
-        lede="Create or edit a listing, then publish (open), unpublish (draft), or close. The public hub only includes open rows whose valid-through date is empty or still ahead. Do not invent an employer phone or a salary band."
+        lede="Create or edit a listing, then publish (open), unpublish (draft), or close. The public hub only includes open rows whose valid-through date is empty or still ahead. After a free post goes live, open the job and copy “Boost this role for ₹49”. A paid boost is started on that same page after WhatsApp payment. Do not invent an employer phone or a salary band."
         actions={
           <Link href="/super-admin/jobs/new" className={deskSolidButton}>
             New job
@@ -150,6 +152,14 @@ export default async function AdminJobsPage({
                         <Link href={`/super-admin/jobs/${row.id}`} className={deskGhostButton}>
                           Edit
                         </Link>
+                        {row.status === "open" ? (
+                          <Link
+                            href={`/super-admin/jobs/${row.id}#boost`}
+                            className={deskGhostButton}
+                          >
+                            Boost
+                          </Link>
+                        ) : null}
                         {row.status !== "open" ? (
                           <DeskActionForm action={setJobStatus}>
                             <input type="hidden" name="id" value={row.id} />

@@ -250,6 +250,11 @@ export const MEGA_NAV_SECTIONS: MegaNavSection[] = [
             description: "WhatsApp the desk. We publish after a check.",
           },
           {
+            href: "/job-posting-plans-in-chennai",
+            label: "Job posting plans",
+            description: "Free monthly post, ₹299 pack, and ₹49 boost.",
+          },
+          {
             href: "/chennai-jobs/feed.xml",
             label: "Jobs RSS",
             description: "Subscribe for new openings.",

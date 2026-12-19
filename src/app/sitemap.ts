@@ -22,6 +22,10 @@ import { CHENNAI_GOLD_RATE_HUB_PATH, CHENNAI_GOLD_RATE_HISTORY_PATH, CHENNAI_BUY
 import { CHENNAI_CLASSIFIEDS_HUB_PATH, chennaiClassifiedDetailPath } from "@/lib/routes/chennai-classifieds";
 import { STAY_HUB_PATHS, stayDetailPath } from "@/lib/routes/chennai-stays";
 import { FREE_POST_SITEMAP_PATHS } from "@/content/free-posting";
+import {
+  JOB_POSTING_PLANS_PATH,
+  JOB_POSTING_PLANS_TA_PATH,
+} from "@/content/jobs/job-posting-plans";
 import { bilingualJobSitemapLanguages } from "@/lib/jobs/job-language";
 import { CHENNAI_JOBS_HUB_PATH, CHENNAI_JOBS_LOOKING_PATH, CHENNAI_JOBS_OPENINGS_PATH, chennaiJobsDetailPath, chennaiJobSeekerDetailPath } from "@/lib/routes/chennai-jobs";
 import { directoryDetailPath } from "@/lib/routes/directory";
@@ -286,6 +290,18 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "monthly" as const,
       priority: path === "/post-free" ? 0.72 : 0.66,
     })),
+    {
+      url: `${base}${JOB_POSTING_PLANS_PATH}`,
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.7,
+    },
+    {
+      url: `${base}${JOB_POSTING_PLANS_TA_PATH}`,
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.66,
+    },
     {
       url: `${base}${CHENNAI_GOLD_RATE_HUB_PATH}`,
       lastModified: goldRateLastModified ?? now,

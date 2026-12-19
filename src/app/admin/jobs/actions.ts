@@ -7,6 +7,13 @@ import { and, eq, ne } from "drizzle-orm";
 import { getDb } from "@/db/client";
 import { cities, employers, jobPhoneReveals, jobPostings, jobSeekerPhoneReveals } from "@/db/schema/tables";
 import { closeStaleOpenJobPostings } from "@/domains/jobs/admin";
+import {
+  clearBoostFollowUpSent,
+  endPaidFeaturedBoost,
+  markBoostFollowUpSent,
+  parseAreaHubSlugs,
+  startPaidFeaturedBoost,
+} from "@/domains/jobs/featured-boosts";
 import { CHENNAI_CITY_SLUG } from "@/domains/jobs/queries";
 import { notifyJobIndexing, notifyJobIndexingBatch } from "@/lib/jobs/google-indexing";
 import { revalidateListingsSurfaces } from "@/lib/revalidate-listings-surfaces";
@@ -217,7 +224,11 @@ export async function createJob(formData: FormData) {
     .returning({ id: jobPostings.id });
   bustJobSurfaces(slug);
   if (status === "open") await pingJobIndex(slug, "URL_UPDATED");
-  redirect(`/super-admin/jobs/${ins.id}`);
+  redirect(
+    status === "open"
+      ? `/super-admin/jobs/${ins.id}?notice=published`
+      : `/super-admin/jobs/${ins.id}`,
+  );
 }
 
 export async function updateJob(formData: FormData) {
@@ -270,7 +281,12 @@ export async function updateJob(formData: FormData) {
     if (current.publishedAt) await pingJobIndex(current.slug, "URL_DELETED");
   }
   await pingJobIndex(fields.slug, status === "open" ? "URL_UPDATED" : "URL_DELETED");
-  redirect(`/super-admin/jobs/${id}`);
+  const becameOpen = status === "open" && current.publishedAt == null;
+  redirect(
+    becameOpen
+      ? `/super-admin/jobs/${id}?notice=published`
+      : `/super-admin/jobs/${id}`,
+  );
 }
 
 const JOB_CALLS = "/super-admin/job-call-requests";
@@ -299,4 +315,52 @@ export async function setJobCallFollowed(formData: FormData) {
     if (!row) throw new Error("That request is no longer in the list.");
   }
   redirect(withDeskFlag(JOB_CALLS, returnTo, "notice", clear ? "cleared" : "followed"));
+}
+
+function bustBoostSurfaces(jobId: string, slug?: string) {
+  revalidatePath("/super-admin/jobs");
+  revalidatePath(`/super-admin/jobs/${jobId}`);
+  revalidateListingsSurfaces(slug ? { jobSlug: slug } : undefined);
+}
+
+export async function startJobFeaturedBoost(formData: FormData) {
+  await requireSuperAdmin();
+  const jobId = String(formData.get("jobId") ?? "").trim();
+  if (!jobId) throw new Error("Missing job id");
+  const boost = await startPaidFeaturedBoost({
+    jobPostingId: jobId,
+    areaHubSlugs: parseAreaHubSlugs(formData.getAll("areaHubSlug")),
+    contextEn: String(formData.get("contextEn") ?? ""),
+    contextTa: String(formData.get("contextTa") ?? ""),
+  });
+  bustBoostSurfaces(jobId, boost.englishSlug);
+  redirect(`/super-admin/jobs/${jobId}?notice=boost-started`);
+}
+
+export async function endJobFeaturedBoost(formData: FormData) {
+  await requireSuperAdmin();
+  const boostId = String(formData.get("boostId") ?? "").trim();
+  const jobId = String(formData.get("jobId") ?? "").trim();
+  if (!boostId || !jobId) throw new Error("Missing boost id");
+  await endPaidFeaturedBoost(boostId);
+  bustBoostSurfaces(jobId);
+  redirect(`/super-admin/jobs/${jobId}?notice=boost-ended`);
+}
+
+export async function markJobBoostFollowUpSent(formData: FormData) {
+  await requireSuperAdmin();
+  const jobId = String(formData.get("jobId") ?? "").trim();
+  if (!jobId) throw new Error("Missing job id");
+  await markBoostFollowUpSent(jobId);
+  revalidatePath(`/super-admin/jobs/${jobId}`);
+  redirect(`/super-admin/jobs/${jobId}?notice=follow-up-sent`);
+}
+
+export async function clearJobBoostFollowUp(formData: FormData) {
+  await requireSuperAdmin();
+  const jobId = String(formData.get("jobId") ?? "").trim();
+  if (!jobId) throw new Error("Missing job id");
+  await clearBoostFollowUpSent(jobId);
+  revalidatePath(`/super-admin/jobs/${jobId}`);
+  redirect(`/super-admin/jobs/${jobId}?notice=follow-up-cleared`);
 }

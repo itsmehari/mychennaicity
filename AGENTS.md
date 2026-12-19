@@ -54,7 +54,7 @@ Full narrative, agent habits, and **SOPs** (DB deploy, live empty home, ads/lega
 
 **Super-admin analytics:** `/super-admin` is the only desk. Page views, call / WhatsApp clicks, and partner banner clicks live in `content_engagement_events`. Job views (`?desk=jobs`) filters, pages, click-opens a row, and CSV-exports like the WhatsApp queue. Gated job Call buttons store enquirer mobiles in `job_phone_reveals` — desk **`/super-admin/job-call-requests`** (`drizzle/0018_job_phone_reveals.sql`). The same shell publishes articles, jobs, event listings, classifieds, the WhatsApp queue, and classified contact requests. SOP O in `docs/AGENT_LEARNINGS_AND_SOPS.md`. Never commit the password.
 
-**Jobs admin + hygiene:** `/super-admin/jobs` (same desk login). Public listings hide expired `valid_through`. Close stale rows with `npm run db:jobs:close-stale` or **Close expired**. SOP L in AGENT_LEARNINGS. Do not invent employer phones or JobPosting salary. Featured roles are a dated list in `src/content/jobs/featured-job-campaigns.ts` (SOP L item 8).
+**Jobs admin + hygiene:** `/super-admin/jobs` (same desk login). Public listings hide expired `valid_through`. Close stale rows with `npm run db:jobs:close-stale` or **Close expired**. SOP L in AGENT_LEARNINGS. Do not invent employer phones or JobPosting salary. Featured roles are a dated list in `src/content/jobs/featured-job-campaigns.ts` plus paid boosts in `job_featured_boosts` (SOP L item 8). Employer plans: `/job-posting-plans-in-chennai` and `/job-posting-plans-in-chennai-tamil` (SOP L item 16). After a free post goes live, copy “Boost this role for ₹49” from the job edit page.
 
 **WhatsApp number watch:** public list **`/whatsapp-group-spammers-chennai-tamilnadu`** (one indexable URL per number). First row: 7010095990, Visanka, tag annoyance. The August flood file `/chennai-whatsapp-spammers` stays noindex. SOP R in `docs/AGENT_LEARNINGS_AND_SOPS.md`.
 
@@ -68,6 +68,7 @@ Full narrative, agent habits, and **SOPs** (DB deploy, live empty home, ads/lega
 - **Plain, Chennai-first** copy on public hubs when the user asks to avoid “markety” internal labels.
 - **No fake JSON-LD** for mock data; match schema to real, stable rows.
 - **Production DB:** after env or schema changes, **redeploy Vercel**; use `docs/DATABASE_AND_VERCEL.md` for push/seed/check-live flows.
+- **Host move (Vercel → MilesWeb):** follow `docs/MIGRATE_VERCEL_TO_MILESWEB.md`. Keep the live site on Vercel until MilesWeb staging is proven. Keep Neon. Switch BigRock A/www last.
 - **Secrets:** never commit; rotate if exposed in chat.
 - **Browser steps** (GitHub/Vercel/registrar/Neon): coordinate with the user—they log in, then automate or guide the next clicks.
 - **Capture activities:** after substantive work (publish, new editorial habit, ops change), update existing docs — `docs/AGENT_LEARNINGS_AND_SOPS.md`, matching prompts, and `.cursor/rules/` — do not leave rules only in chat. See `.cursor/rules/activity-capture-and-news-ops.mdc`.

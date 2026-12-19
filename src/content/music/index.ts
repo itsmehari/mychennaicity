@@ -1,3 +1,4 @@
+import { akshaySridhar } from "@/content/music/artists/akshay-sridhar";
 import { charumathiRaghuraman } from "@/content/music/artists/charumathi-raghuraman";
 import { kiranNivi } from "@/content/music/artists/kiran-nivi";
 import { jayanthiKumaresh } from "@/content/music/artists/jayanthi-kumaresh";
@@ -31,6 +32,7 @@ const ARTISTS: MusicArtist[] = [
   subhasreeThanikachalam,
   shrutheRaammohan,
   subhashreeSivaramakrishna,
+  akshaySridhar,
 ];
 
 const SABHAS: MusicSabha[] = [musicAcademy];

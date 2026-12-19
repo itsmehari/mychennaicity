@@ -2,6 +2,10 @@ import Link from "next/link";
 import { DeskPostAnchor } from "@/components/free-posting/desk-post-context";
 import { CHENNAI_JOBS_CAREER_RESOURCES } from "@/lib/jobs/chennai-jobs-hub-helpers";
 import { JOBS_POSTER_PASSAGE } from "@/content/aeo/jobs-events-passages";
+import {
+  JOB_POSTING_PLANS_PATH,
+  JOB_POSTING_PLANS_TA_PATH,
+} from "@/content/jobs/job-posting-plans";
 
 export function ChennaiJobsHubSafety() {
   return (
@@ -48,6 +52,8 @@ export function ChennaiJobsHubEmployerCta() {
         </DeskPostAnchor>
       </div>
       <p className="mcc-jobs-hub__employer-quiet">
+        <Link href={JOB_POSTING_PLANS_PATH}>Job posting plans</Link>
+        <Link href={JOB_POSTING_PLANS_TA_PATH}>தமிழ் திட்டங்கள்</Link>
         <Link href="/contact">Contact page</Link>
         <DeskPostAnchor kind="job">WhatsApp</DeskPostAnchor>
       </p>

@@ -3,6 +3,7 @@
  * Contact numbers stay on the listing page.
  */
 import { activeFeaturedJobCampaigns } from "@/content/jobs/featured-job-campaigns";
+import { loadActiveFeaturedCampaigns } from "@/lib/jobs/featured-jobs";
 import { listPublicEventsForChennaiHub, countPublicEventsForChennaiHub } from "@/domains/events";
 import type { PublicEventRow } from "@/domains/events";
 import {
@@ -94,13 +95,16 @@ function tamilTwinSlug(englishSlug: string, openSlugs: Set<string>): string | nu
   return null;
 }
 
-export function jobRowsToLlmsDigests(rows: JobPostingWithEmployer[]): LlmsDigestItem[] {
+export function jobRowsToLlmsDigests(
+  rows: JobPostingWithEmployer[],
+  featuredCampaigns: { englishSlug: string; contextEn: string }[] = activeFeaturedJobCampaigns(),
+): LlmsDigestItem[] {
   const openSlugs = new Set(rows.map((row) => row.job.slug));
   const englishSlugs = new Set(
     rows.filter((row) => !isTamilJobSlug(row.job.slug)).map((row) => jobEnglishSlug(row.job.slug)),
   );
   const featured = new Map(
-    activeFeaturedJobCampaigns().map((campaign) => [campaign.englishSlug, campaign.contextEn]),
+    featuredCampaigns.map((campaign) => [campaign.englishSlug, campaign.contextEn]),
   );
 
   const visible = rows.filter((row) => {
@@ -182,7 +186,7 @@ export function eventRowsToLlmsDigests(rows: PublicEventRow[]): LlmsDigestItem[]
 }
 
 export async function loadLlmsLiveCatalog(): Promise<LlmsLiveCatalog> {
-  const [jobRows, jobCount, eventRows, eventCount, seekerRows, seekerCount] =
+  const [jobRows, jobCount, eventRows, eventCount, seekerRows, seekerCount, featuredCampaigns] =
     await Promise.all([
       listOpenJobPostingsForChennaiHub(LLMS_CATALOG_LIMIT, 0),
       countOpenJobPostingsForChennaiHub(),
@@ -190,10 +194,11 @@ export async function loadLlmsLiveCatalog(): Promise<LlmsLiveCatalog> {
       countPublicEventsForChennaiHub(),
       listOpenJobSeekerPostsForChennaiHub(LLMS_CATALOG_LIMIT, 0),
       countOpenJobSeekerPostsForChennaiHub(),
+      loadActiveFeaturedCampaigns().catch(() => activeFeaturedJobCampaigns()),
     ]);
 
   return {
-    jobs: jobRowsToLlmsDigests(jobRows),
+    jobs: jobRowsToLlmsDigests(jobRows, featuredCampaigns),
     seekers: seekerRowsToLlmsDigests(seekerRows),
     events: eventRowsToLlmsDigests(eventRows),
     jobsOmitted: Math.max(0, jobCount - jobRows.length),

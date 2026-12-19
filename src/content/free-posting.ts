@@ -73,14 +73,14 @@ export const FREE_POST_GUIDES: Record<FreePostKind, FreePostGuide> = {
     navLabel: "Post a job",
     cardTitle: "Post a job",
     cardBody:
-      "Free job post for Chennai. Send the role, company, area, and contact on WhatsApp.",
-    title: "Post a job for free in Chennai",
+      "One free job post every 30 days. Extra vacancies and boosts are on the job posting plans page.",
+    title: "Post a job vacancy in Chennai",
     description:
-      "Post a job for free in Chennai. Send a WhatsApp message to MyChennaiCity with the role, company, and area. No form. We publish it on the jobs board.",
+      "Post a job vacancy in Chennai. One post is free every 30 days. Send a WhatsApp message with the role, company, and area. Plans and boosts are on the job posting plans page.",
     kicker: "Jobs · Chennai",
-    h1: "Post a job for free in Chennai",
+    h1: "Post a job vacancy in Chennai",
     lede:
-      "Employers post a job on MyChennaiCity by sending a WhatsApp message. The role goes on the Chennai jobs board for people who live and work in the city, from T. Nagar and Anna Nagar to Velachery, Adyar, Tambaram, and OMR. There is no public form and no fee.",
+      "Employers post a job on MyChennaiCity by sending a WhatsApp message. The role goes on the Chennai jobs board for people who live and work in the city, from T. Nagar and Anna Nagar to Velachery, Adyar, Tambaram, and OMR. One live post is free every 30 days for each company or institution. Extra vacancies and featured boosts are on the job posting plans page. There is no public form.",
     sendLine:
       "Send the role, company name, area, and how candidates should reach you. WhatsApp opens with a starter message.",
     who: [
@@ -104,7 +104,7 @@ export const FREE_POST_GUIDES: Record<FreePostKind, FreePostGuide> = {
       {
         question: "Is posting a job on MyChennaiCity free?",
         answer:
-          "Yes. A standard job post is free. Signed-in employers can still use the job form. There is no fee taken from candidates for a standard listing.",
+          "One live job post is free every 30 days for each company or institution. Two to ten vacancies use the ₹299 monthly pack. A featured boost is ₹49 per post for 30 days. See https://mychennaicity.in/job-posting-plans-in-chennai. Tamil: https://mychennaicity.in/job-posting-plans-in-chennai-tamil. There is no fee taken from candidates.",
       },
       {
         question: "Who sees the job?",
@@ -522,7 +522,7 @@ export const FREE_POST_HUB_FAQ: FreePostFaq[] = [
   {
     question: "Is it free to post a job or ad in Chennai?",
     answer:
-      "Yes. Posting a job, classified, event, home, PG, hostel, homestay, or item for sale on MyChennaiCity is free for Chennai.",
+      "A standard classified, event, home, PG, hostel, homestay, or item for sale is free. A job has one free post every 30 days per company or institution. Extra job vacancies and boosts are on https://mychennaicity.in/job-posting-plans-in-chennai.",
   },
   {
     question: "How do I list a house for rent in Chennai?",

@@ -11,6 +11,7 @@ import {
 import { sreeranjaneKaushik } from "@/content/music/artists/sreeranjane-kaushik";
 import { shrutheRaammohan } from "@/content/music/artists/shruthe-raammohan";
 import { subhashreeSivaramakrishna } from "@/content/music/artists/subhashree-sivaramakrishna";
+import { akshaySridhar } from "@/content/music/artists/akshay-sridhar";
 import { concertEventDescription, concertEventTitle } from "@/content/music/event-copy";
 import {
   artistAnswer,
@@ -53,7 +54,7 @@ describe("music artists", () => {
         .filter((slug): slug is string => Boolean(slug)),
     );
     expect(new Set(eventSlugs).size).toBe(eventSlugs.length);
-    expect(eventSlugs).toHaveLength(103);
+    expect(eventSlugs).toHaveLength(106);
     expect(artistForEventSlug(eventSlugs[0])?.slug).toBe("charumathi-raghuraman");
     expect(getMusicArtist("jayanthi-kumaresh")?.name).toBe("Dr Jayanthi Kumaresh");
   });
@@ -450,6 +451,52 @@ describe("music artists", () => {
     expect(json).not.toContain("endDate");
     expect(musicSitemapEntries().map((entry) => entry.path)).toContain(
       "/music/artist/subhashree-sivaramakrishna",
+    );
+  });
+
+  it("keeps Akshay Sridhar’s three printed Mylapore dates and the two printed finishes", () => {
+    expect(akshaySridhar.concerts).toHaveLength(3);
+    expect(akshaySridhar.name).toBe("Akshay Sridhar");
+    expect(akshaySridhar.role).toBe("Carnatic Vocalist");
+    expect(akshaySridhar.ticketUrl).toBeNull();
+    const listed = akshaySridhar.concerts.filter((concert) => concert.eventSlug);
+    expect(listed).toHaveLength(3);
+    expect(listed.every((concert) => concert.city === "Chennai")).toBe(true);
+    const opening = akshaySridhar.concerts[0];
+    expect(opening?.date).toBe("2026-12-22");
+    expect(opening?.startHour).toBe(10);
+    expect(opening?.printedEndHour).toBe(11);
+    expect(opening?.printedEndMinute).toBe(25);
+    expect(opening?.venueName).toBe("Arkay Convention Center");
+    expect(opening?.withLine).toContain("Aakarsh Dhilip");
+    expect(opening?.venueAddress).toContain("GMS Lakshmanan");
+    const kartik = akshaySridhar.concerts[1];
+    expect(kartik?.date).toBe("2026-12-23");
+    expect(kartik?.startHour).toBe(16);
+    expect(kartik?.printedEndHour).toBe(18);
+    expect(kartik?.withLine).toContain("Ananthalakshmi");
+    expect(kartik?.venueAddress).toContain("East Mada Street");
+    const closing = akshaySridhar.concerts[2];
+    expect(closing?.date).toBe("2026-12-25");
+    expect(closing?.startHour).toBe(10);
+    expect(closing?.startMinute).toBe(15);
+    expect(closing?.printedEndHour).toBeUndefined();
+    expect(closing?.venueAddress).toContain("Kattukoil Garden");
+    const openingCopy = concertEventDescription(akshaySridhar, opening!);
+    expect(openingCopy).toContain("prints that finish");
+    expect(openingCopy).not.toContain("does not print a closing time");
+    const closingCopy = concertEventDescription(akshaySridhar, closing!);
+    expect(closingCopy).toContain("does not print a closing time");
+    expect(closingCopy).not.toMatch(/₹/);
+    expect(artistAnswer(akshaySridhar)).toContain("3 Chennai concert dates");
+    expect(artistAnswer(akshaySridhar)).toContain("22 December 2026");
+    expect(artistAnswer(akshaySridhar)).toContain("25 December 2026");
+    const json = JSON.stringify(buildMusicArtistJsonLd(akshaySridhar));
+    expect(json).toContain("streetAddress");
+    expect(json).toContain("endDate");
+    expect(json).not.toContain("Offer");
+    expect(musicSitemapEntries().map((entry) => entry.path)).toContain(
+      "/music/artist/akshay-sridhar",
     );
   });
 });

@@ -1,9 +1,10 @@
 import {
   activeFeaturedJobCampaigns,
+  featuredJobsPinnedThroughFrom,
   formatFeaturedUntilLabel,
-  featuredJobsPinnedThrough,
   type FeaturedJobCampaign,
 } from "@/content/jobs/featured-job-campaigns";
+import { listActivePaidFeaturedCampaigns } from "@/domains/jobs/featured-boosts";
 import { getOpenJobPostingWithEmployerBySlug } from "@/domains/jobs";
 import { formatJobCompensation } from "@/lib/jobs/format-compensation";
 import { jobEnglishSlug, jobTamilSlug } from "@/lib/jobs/job-language";
@@ -29,6 +30,31 @@ function campaignSlug(campaign: FeaturedJobCampaign, language: "en" | "ta"): str
   return language === "ta" ? jobTamilSlug(campaign.englishSlug) : campaign.englishSlug;
 }
 
+/** Paid boosts first, then editorial campaigns. A paid slug replaces the editorial row. */
+export async function loadActiveFeaturedCampaigns(
+  now: Date = new Date(),
+): Promise<FeaturedJobCampaign[]> {
+  let paid: FeaturedJobCampaign[] = [];
+  try {
+    paid = await listActivePaidFeaturedCampaigns(now);
+  } catch (err) {
+    console.error("[featured-jobs] paid boosts unavailable:", err);
+    paid = [];
+  }
+  const paidSlugs = new Set(paid.map((campaign) => campaign.englishSlug));
+  const editorial = activeFeaturedJobCampaigns(now).filter(
+    (campaign) => !paidSlugs.has(campaign.englishSlug),
+  );
+  return [...paid, ...editorial];
+}
+
+export async function loadActiveFeaturedEnglishSlugs(
+  now: Date = new Date(),
+): Promise<Set<string>> {
+  const campaigns = await loadActiveFeaturedCampaigns(now);
+  return new Set(campaigns.map((campaign) => campaign.englishSlug));
+}
+
 export async function loadFeaturedJobsRail(options: {
   language?: "en" | "ta";
   areaHubSlug?: string;
@@ -37,14 +63,15 @@ export async function loadFeaturedJobsRail(options: {
 }): Promise<FeaturedJobsRailModel | null> {
   const language = options.language ?? "en";
   const now = options.now ?? new Date();
-  const until = featuredJobsPinnedThrough(now);
+  const active = await loadActiveFeaturedCampaigns(now);
+  const until = featuredJobsPinnedThroughFrom(active);
   if (!until) return null;
 
   const excludeEnglish = options.excludeSlug
     ? jobEnglishSlug(options.excludeSlug)
     : null;
 
-  const campaigns = activeFeaturedJobCampaigns(now).filter((campaign) => {
+  const campaigns = active.filter((campaign) => {
     if (excludeEnglish && campaign.englishSlug === excludeEnglish) return false;
     if (
       options.areaHubSlug &&

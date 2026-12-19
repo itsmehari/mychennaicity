@@ -576,6 +576,46 @@ export const goldRateSnapshots = pgTable(
   }),
 );
 
+/**
+ * Paid ₹49 featured boosts. Super-admin writes a dated row after WhatsApp
+ * payment. The public rail merges these with editorial campaigns.
+ */
+export const jobFeaturedBoosts = pgTable(
+  "job_featured_boosts",
+  {
+    id: uuid("id").defaultRandom().primaryKey(),
+    jobPostingId: uuid("job_posting_id")
+      .notNull()
+      .references(() => jobPostings.id, { onDelete: "cascade" }),
+    englishSlug: text("english_slug").notNull(),
+    /** Inclusive first IST day, YYYY-MM-DD. */
+    fromDate: text("from_date").notNull(),
+    /** Inclusive last IST day, YYYY-MM-DD. */
+    untilDate: text("until_date").notNull(),
+    areaHubSlugs: jsonb("area_hub_slugs").$type<string[]>().notNull().default([]),
+    contextEn: text("context_en").notNull(),
+    contextTa: text("context_ta").notNull(),
+    feeInr: integer("fee_inr").notNull().default(49),
+    endedAt: timestamp("ended_at", { withTimezone: true }),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => ({
+    jobIdx: index("job_featured_boosts_job_idx").on(t.jobPostingId),
+    slugIdx: index("job_featured_boosts_slug_idx").on(t.englishSlug),
+    untilIdx: index("job_featured_boosts_until_idx").on(t.untilDate),
+  }),
+);
+
+/** Desk marked the “Boost this role for ₹49” follow-up as sent. */
+export const jobBoostFollowUps = pgTable("job_boost_follow_ups", {
+  jobPostingId: uuid("job_posting_id")
+    .primaryKey()
+    .references(() => jobPostings.id, { onDelete: "cascade" }),
+  sentAt: timestamp("sent_at", { withTimezone: true }).notNull().defaultNow(),
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+});
+
 /** Email or Indian mobile left before a gated guide PDF downloads. */
 export const guideDownloadLeads = pgTable(
   "guide_download_leads",

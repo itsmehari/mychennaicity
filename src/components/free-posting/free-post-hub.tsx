@@ -9,6 +9,10 @@ import {
   FREE_POST_KINDS,
   freePostGuide,
 } from "@/content/free-posting";
+import {
+  JOB_POSTING_PLANS_PATH,
+  JOB_POSTING_PLANS_TA_PATH,
+} from "@/content/jobs/job-posting-plans";
 import { DeskPostAnchor } from "@/components/free-posting/desk-post-context";
 import {
   freePostFaqJsonLd,
@@ -140,6 +144,23 @@ export function FreePostHubPage() {
             );
           })}
         </ul>
+        <p className="mt-4 max-w-3xl text-sm leading-relaxed text-[var(--muted)]">
+          Hiring for more than one vacancy, or want a featured job?{" "}
+          <Link
+            href={JOB_POSTING_PLANS_PATH}
+            className="font-semibold text-[var(--accent)] underline-offset-4 hover:underline"
+          >
+            See job posting plans
+          </Link>
+          {" · "}
+          <Link
+            href={JOB_POSTING_PLANS_TA_PATH}
+            className="font-semibold text-[var(--accent)] underline-offset-4 hover:underline"
+          >
+            தமிழ் திட்டங்கள்
+          </Link>
+          .
+        </p>
       </section>
 
       <section className="mt-10" aria-labelledby="post-faq">

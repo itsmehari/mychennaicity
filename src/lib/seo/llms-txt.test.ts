@@ -26,6 +26,8 @@ describe("llms.txt builders", () => {
     expect(md).toContain("https://mychennaicity.in/madras-university-exam-timetable-2026");
     expect(md).toContain("https://mychennaicity.in/community/mybangalore-whatsapp-community-group");
     expect(md).toContain("/post-a-job-in-chennai");
+    expect(md).toContain("/job-posting-plans-in-chennai");
+    expect(md).toContain("/job-posting-plans-in-chennai-tamil");
     expect(md).toContain("/llms-full.txt");
     const primary = md.slice(0, md.indexOf("## Optional"));
     expect(primary).toContain("madras-university-exam-timetable-2026");

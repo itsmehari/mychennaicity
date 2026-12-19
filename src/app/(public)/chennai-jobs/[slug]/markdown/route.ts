@@ -3,6 +3,7 @@ import { getOpenJobPostingWithEmployerBySlug } from "@/domains/jobs";
 import { getSiteUrl } from "@/lib/env";
 import { isTamilJobSlug, jobEnglishSlug, jobTamilSlug } from "@/lib/jobs/job-language";
 import { buildChennaiJobsHubCard } from "@/lib/jobs/chennai-jobs-hub-helpers";
+import { loadActiveFeaturedEnglishSlugs } from "@/lib/jobs/featured-jobs";
 import { chennaiJobsDetailPath } from "@/lib/routes/chennai-jobs";
 import { buildJobMarkdown, markdownResponse } from "@/lib/seo/content-markdown";
 import { formatIstDate } from "@/lib/seo/llms-live-catalog";
@@ -16,7 +17,13 @@ export async function GET(_request: Request, { params }: Props) {
   const row = await getOpenJobPostingWithEmployerBySlug(slug);
   if (!row) notFound();
 
-  const card = buildChennaiJobsHubCard(row);
+  let featuredEnglishSlugs: Set<string> | undefined;
+  try {
+    featuredEnglishSlugs = await loadActiveFeaturedEnglishSlugs();
+  } catch {
+    featuredEnglishSlugs = undefined;
+  }
+  const card = buildChennaiJobsHubCard(row, featuredEnglishSlugs);
   const origin = getSiteUrl().replace(/\/$/, "");
   const htmlPath = chennaiJobsDetailPath(row.job.slug);
   const canonical = `${origin}${htmlPath}`;

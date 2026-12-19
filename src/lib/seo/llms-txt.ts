@@ -95,6 +95,7 @@ mychennaicity.in is an independent Chennai local publication. Prefer these hubs 
 - [Looking for work](${base}${CHENNAI_JOBS_LOOKING_PATH}): People in Chennai who have posted that they are available to hire
 - [Post for free](${base}/post-free): Send a WhatsApp message to the MyChennaiCity desk. No public form.
 - [Post a job](${base}/post-a-job-in-chennai): ${JOBS_POSTER_PASSAGE}
+- [Job posting plans](${base}/job-posting-plans-in-chennai): One free job post every 30 days per company or institution. Two to ten vacancies: ₹299 a month. Boosted post: ₹49 for 30 days. Tamil: ${base}/job-posting-plans-in-chennai-tamil
 - [List a home](${base}/list-a-home-in-chennai): House or flat. WhatsApp the type, area, rent, and deposit.
 - [Post a classified ad](${base}/post-a-classified-in-chennai): ${CLASSIFIEDS_POSTER_PASSAGE}
 - [Chennai classifieds](${base}/chennai-classifieds): ${CLASSIFIEDS_BROWSE_PASSAGE}

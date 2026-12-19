@@ -57,6 +57,7 @@ const workLinks: { href: string; label: string; postKind?: FreePostKind }[] = [
   { href: CHENNAI_SALARY_GUIDE_PATH, label: "Salary guide 2026" },
   { href: "/post-free", label: "Post for free" },
   { href: "/advertise/jobs", label: "Post a job", postKind: "job" },
+  { href: "/job-posting-plans-in-chennai", label: "Job posting plans" },
   { href: "/advertise/property", label: "Post a property", postKind: "home" },
   { href: "/advertise/classifieds", label: "Post a classified", postKind: "classified" },
   { href: "/sell-in-chennai", label: "Sell an item", postKind: "sell" },

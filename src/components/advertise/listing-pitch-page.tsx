@@ -180,7 +180,7 @@ export function ListingPitchPage({
           {kind === "jobs"
             ? ta
               ? "பொதுப் பக்கமும் பகிரக்கூடிய இணைப்பும். விண்ணப்பம் உங்கள் தளத்திலோ படிவத்திலோ. பலகை ஏற்கனவே இலவசப் பதிவைச் சொல்கிறது."
-              : "A public page and a link you can share. Applications stay on your site or form. The jobs board already invites employers to list for free."
+              : "A public page and a link you can share. Applications stay on your site or form. One job post is free every 30 days. Extra vacancies and boosts are on the job posting plans page."
             : propertyPackageSentence(locale)}
         </p>
         <h3 className="mt-5 text-[11px] font-semibold tracking-[0.14em] text-[#8b87a8] uppercase">

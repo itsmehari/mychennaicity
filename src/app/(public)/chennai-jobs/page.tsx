@@ -27,6 +27,7 @@ import {
   countWalkInJobs,
   hubQueryIsFiltered,
 } from "@/lib/jobs/chennai-jobs-hub-helpers";
+import { loadActiveFeaturedEnglishSlugs } from "@/lib/jobs/featured-jobs";
 
 const hubTitleSegment = "Jobs in Chennai";
 
@@ -48,7 +49,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const hasLive = total > 0;
   const description = hasLive
     ? `${total} open jobs in Chennai. Find a role, or see people who are available. Apply only on the employer’s own page or form.`
-    : "Jobs in Chennai: a community job notice board for local hiring, walk-ins, internships and office roles. Employers can list for free — always read the ad and apply on the employer’s site.";
+    : "Jobs in Chennai: a community job notice board for local hiring, walk-ins, internships and office roles. Employers get one free post every 30 days — always read the ad and apply on the employer’s site.";
 
   return {
     title: hubTitleSegment,
@@ -105,7 +106,13 @@ export default async function ChennaiJobsHubPage({ searchParams }: HubProps) {
   }
 
   const hubLd = buildJobsHubJsonLd(dbJobs);
-  const hubCards = buildChennaiJobsHubCards(dbJobs);
+  let featuredEnglishSlugs: Set<string> | undefined;
+  try {
+    featuredEnglishSlugs = await loadActiveFeaturedEnglishSlugs();
+  } catch {
+    featuredEnglishSlugs = undefined;
+  }
+  const hubCards = buildChennaiJobsHubCards(dbJobs, featuredEnglishSlugs);
 
   return (
     <div className={interiorMainClassName}>

@@ -2,13 +2,14 @@
 
 This is the only music-season plan file. The prompts, the progress lines, and the version log are in this document. Do not open a second plan.
 
-Current version: **1.14**  
-Last updated: **2026-12-07 16:40 IST**
+Current version: **1.15**  
+Last updated: **2026-12-19 14:40 IST**
 
 ## Version log
 
 Add a new row at the top when this file changes. Bump the minor number for a prompt or a progress note. Bump the major number when the file is restructured.
 
+- **1.15** — 2026-12-19 14:40 IST — Akshay Sridhar’s Chennai December Music Season 2026 sheet is `/music/artist/akshay-sridhar`. The sheet prints Carnatic Vocalist. Three Mylapore dates. 22 and 23 December print a finish. 25 December prints 10:15 AM and no finish. Each hall prints a street.
 - **1.14** — 2026-12-07 16:40 IST — Dr. Subhashree Sivaramakrishna’s Margazhi 2026 sheet is `/music/artist/subhashree-sivaramakrishna`. The cover prints Violin. 33 lines. 29 Dec prints TBA and stays on the artist page. 32 timed lines are event rows. The 3 Jan line prints two names and two times.
 - **1.13** — 2026-12-07 09:10 IST — Shruthe Raammohan’s Margazhi schedule is `/music/artist/shruthe-raammohan`. Five lines. 11–13 Dec prints no clock time and stays on the artist page. Four timed lines are event rows.
 - **1.12** — 2026-12-01 14:20 IST — Subhasree Thanikachalam’s music season card is `/music/artist/subhasree-thanikachalam`. Nine lines. Only 11 Dec and 19 Dec print a start. 11 Dec links the existing Margazhi Maha Utsavam row and is not reseeded. The other seven dates stay on the artist page.
@@ -34,6 +35,7 @@ Add a new row at the top when this file changes. Bump the minor number for a pro
 Record a published page here and under the prompt that supplied the facts.
 
 - No season page from these prompts has been published yet. The live artist sheets, sabha page, and concert rows listed below were published before this file.
+- **2026-12-19:** Akshay Sridhar — `/music/artist/akshay-sridhar`. Chennai December Music Season 2026 Concert Schedule. The sheet prints Carnatic Vocalist. Three Mylapore dates are event rows. 22 December Madhuradhwani at Arkay Convention Center prints 10 AM – 11:25 AM. 23 December Kartik Fine Arts at Bharatiya Vidya Bhavan Mini Hall prints 4 PM – 6 PM. 25 December Mylapore Fine Arts Club prints 10:15 AM and no finish.
 - **2026-12-07:** Dr. Subhashree Sivaramakrishna — `/music/artist/subhashree-sivaramakrishna`. Margazhi 2026 Concert Schedule. Cover prints Violin. 29 December, Amrithavarshini at Arkay Convention Center, prints TBA and stays on the artist page. 32 timed lines are event rows. The 3 January line is two listings, 7:15 AM and 8:00 AM.
 - **2026-12-07:** Shruthe Raammohan — `/music/artist/shruthe-raammohan`. Five lines from the Margazhi schedule 2026 - 27. The header prints MARGAZHI. 11–13 December, Chinta at Art Kin Centre, prints no clock time and stays on the artist page. Four timed lines are event rows.
 - **2026-12-01:** Subhasree Thanikachalam — `/music/artist/subhasree-thanikachalam`. Nine lines from her 2026 - 27 card. 19 December at Vani Mahal, 9 am, is the new event row. 11 December links the Margazhi Maha Utsavam listing. Seven lines print no start time and stay on the artist page.
